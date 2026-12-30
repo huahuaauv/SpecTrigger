@@ -5,10 +5,6 @@
 </p>
 
 <p align="center">
-  Xiaolin Ju &nbsp;·&nbsp; Xinhua Yu &nbsp;·&nbsp; Rongcun Wang &nbsp;·&nbsp; Chang Li &nbsp;·&nbsp; Xiang Chen
-</p>
-
-<p align="center">
   <img src="https://img.shields.io/badge/cases-90-1f6feb?style=flat-square" alt="cases" />
   <img src="https://img.shields.io/badge/projects-34-1f6feb?style=flat-square" alt="projects" />
   <img src="https://img.shields.io/badge/CVEs-62-1f6feb?style=flat-square" alt="CVEs" />

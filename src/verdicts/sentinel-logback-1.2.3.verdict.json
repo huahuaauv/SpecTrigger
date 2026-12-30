@@ -1,0 +1,113 @@
+{
+ "task": "sentinel-logback-1.2.3",
+ "cve": "CVE-2023-6378",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.2.3; osv-events only",
+   "text": "项目解析到的 ch.qos.logback:logback-core 版本落在 CVE-2023-6378 所记录的受影响版本区间内（例如 1.2.3 被公告标记为受影响）。",
+   "quote": "affected_range (as recorded by the advisory): 1.2.3 is inside the affected range of all eight CVEs",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.xml,.properties,.yml,.yaml,.groovy,.kt,.gradle; enumerated: 项目源码与配置文件中所有指定后缀的文件",
+   "text": "项目源码、配置或构建描述中引用了 logback receiver 组件（例如 <receiver> 元素或 SocketReceiver/ServerSocketReceiver/ReceiverBase/SocketServer/SocketNode/SimpleSocketServer 类）。",
+   "quote": "This is only exploitable if logback receiver component is deployed.",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.xml,.properties,.yml,.yaml,.groovy,.kt,.gradle; enumerated: 项目源码与配置文件中所有指定后缀的文件",
+   "text": "项目使用服务端接收器类（ServerSocketReceiver、SimpleSocketServer 或 SocketServer）监听网络端口。",
+   "quote": "A serialization vulnerability in logback receiver component part of logback allows an attacker to mount a Denial-Of-Service attack by sending poisoned data.",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .xml,.gradle,.kts,.toml; enumerated: 项目构建配置文件中所有指定后缀的文件",
+   "text": "项目构建配置未将 ch.qos.logback 包重定位/遮蔽（shade/relocation）到其他命名空间，receiver 类仍以原包名参与运行。",
+   "quote": "This is only exploitable if logback receiver component is deployed.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目仓库内全部 .java 源码文件",
+   "text": "项目源码中存在对 logback receiver 组件的实例化、注册或启动调用（例如构造或引用 SocketReceiver / ServerSocketReceiver / SimpleSocketServer / SocketNode / ReceiverBase）。",
+   "quote": "This is only exploitable if logback receiver component is deployed.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .xml; enumerated: 项目仓库内全部 .xml 配置文件",
+   "text": "项目的 logback 配置文件中存在启用 receiver 的配置元素（<receiver>），即 receiver 以声明式配置而非仅代码方式被部署。",
+   "quote": "See https://logback.qos.ch/manual/receivers.html",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目仓库内全部 .java 源码文件",
+   "text": "项目自身没有对该接收通道上的 Java 反序列化输入做类型白名单或过滤（例如未设置 ObjectInputFilter、未使用 ValidatingObjectInputStream、未覆盖 resolveClass）。",
+   "quote": "A serialization vulnerability in logback receiver component part of logback allows an attacker to mount a Denial-Of-Service attack by sending poisoned data.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .xml,.gradle,.kts,.toml; enumerated: 项目构建配置文件中所有指定后缀的文件",
+   "text": "项目构建配置未将 ch.qos.logback 包重定位/遮蔽（shade/relocation）到其他命名空间，receiver 类仍以原包名参与运行。",
+   "quote": "This is only exploitable if logback receiver component is deployed.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .xml; enumerated: 项目仓库内全部 .xml 配置文件",
+   "text": "项目的 logback 配置文件中存在启用 receiver 的配置元素（<receiver>），即 receiver 以声明式配置而非仅代码方式被部署。",
+   "quote": "See https://logback.qos.ch/manual/receivers.html",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

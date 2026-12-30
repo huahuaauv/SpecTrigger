@@ -1,0 +1,249 @@
+{
+ "task": "jeecg-commons-fileupload-1.5",
+ "cve": "CVE-2025-48976",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目构建解析得到的 commons-fileupload 版本落在受影响区间（1.x 小于 1.6.0，或 2.x 早于 2.0.0-M4）。",
+   "upstream_quote": "This issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "commons-fileupload:commons-fileupload",
+    "enumerates": "项目的依赖声明与依赖锁定文件解析出的该构件最终版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把请求内容交给该库 multipart 解析入口处理的调用点（代码里出现该库的解析类或其解析器实例）。",
+   "upstream_quote": "FileUpload DoS via part headers",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "FileUpload|ServletFileUpload|FileItemIterator|MultipartStream|FileUploadBase",
+    "exts": [
+     ".java",
+     ".kt",
+     ".jsp",
+     ".scala"
+    ],
+    "enumerates": "项目源码目录下所有 .java/.kt/.jsp/.scala 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目没有对该库设置任何显式的请求体/单文件/part 头部大小上限（未调用该库的上限设置方法，配置文件中也没有对应上限配置项）。",
+   "upstream_quote": "Allocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setSizeMax|setFileSizeMax|setFileCountMax|setPartHeadersMaxSize|setHeaderSizeMax",
+    "exts": [
+     ".java",
+     ".kt",
+     ".jsp",
+     ".scala",
+     ".xml",
+     ".properties",
+     ".yml",
+     ".yaml"
+    ],
+    "enumerates": "项目源码与配置文件（.java/.kt/.jsp/.scala/.xml/.properties/.yml/.yaml）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "运行时实际加载的 multipart 解析实现由该项目自身依赖树中的 commons-fileupload 构件提供，而不是被运行容器内部的同名实现替换。",
+   "upstream_quote": "from 1.0 before 1.6",
+   "gauge": {
+    "channel": "runtime_form",
+    "pattern": "org/apache/commons/fileupload",
+    "enumerates": "运行时 classpath 上提供该包的所有 jar",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把 multipart 请求交给 Apache Commons FileUpload 解析的调用点或配置项。",
+   "upstream_quote": "Apache Commons FileUpload",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ServletFileUpload|FileUploadBase|FileUpload|MultipartStream|DiskFileItemFactory",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "enumerates": "项目内所有 .java/.kt/.groovy 源码文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码中没有对 Apache Commons FileUpload 的 multipart 解析设置头部大小、部件数量或文件大小上限的调用。",
+   "upstream_quote": "insufficient limits",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setSizeMax|setFileSizeMax|setFileCountMax",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "enumerates": "项目内所有 .java/.kt/.groovy 源码文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目源码中直接调用了 Apache Commons FileUpload 的 multipart 解析方法（parseRequest 或 getItemIterator）。",
+   "upstream_quote": "Apache Commons FileUpload",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "parseRequest|parseParameterMap|getItemIterator",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "enumerates": "项目内所有 .java/.kt/.groovy 源码文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目依赖的 Apache Commons FileUpload jar 中包含 FileUploadBase 或 MultipartStream 类。",
+   "upstream_quote": "Apache Commons FileUpload",
+   "gauge": {
+    "channel": "bytecode",
+    "artifact": "commons-fileupload:commons-fileupload",
+    "enumerates": "项目依赖解析得到的 commons-fileupload jar",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 86.5,
+   "usage": {
+    "completion_tokens": 9841,
+    "completion_tokens_details": {
+     "reasoning_tokens": 8880,
+     "text_tokens": 961
+    },
+    "prompt_tokens": 1469,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1469
+    },
+    "total_tokens": 11310
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让该库以 multipart 请求解析器的身份处理一段由外部控制、且其 part 头部数量/总长度不受任何显式上限约束的 multipart 内容，从而触发资源过度分配。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"commons-fileupload\",\n    \"symbols\": [\"FileUploadBase\", \"FileItemIterator\", \"setSizeMax\", \"setFileSizeMax\", \"setFileCountMax\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目构建解析得到的 commons-fileupload 版本落在受影响区间（1.x 小于 1.6.0，或 2.x 早于 2.0.0-M4）。\",\n      \"upstream_quote\": \"This issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"commons-fileupload:commons-fileupload\",\n        \"enumerates\": \"项目的依赖声明与依赖锁定文件解析出的该构件最终版本\",\n        \"clo",
+   "shape": "攻击者必须能让该库以 multipart 请求解析器的身份处理一段由外部控制、且其 part 头部数量/总长度不受任何显式上限约束的 multipart 内容，从而触发资源过度分配。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 78.1,
+   "usage": {
+    "completion_tokens": 9603,
+    "completion_tokens_details": {
+     "reasoning_tokens": 8619,
+     "text_tokens": 983
+    },
+    "prompt_tokens": 1469,
+    "prompt_tokens_details": {
+     "cached_tokens": 1408,
+     "text_tokens": 1469
+    },
+    "total_tokens": 11072
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库接收到一个包含大量或超大 part 头部的 multipart 请求，且解析路径未设置足够的头部/部件资源上限。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"Apache Commons FileUpload\",\n    \"symbols\": [\"FileUploadBase\", \"ServletFileUpload\", \"MultipartStream\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码中存在把 multipart 请求交给 Apache Commons FileUpload 解析的调用点或配置项。\",\n      \"upstream_quote\": \"Apache Commons FileUpload\",\n      \"gauge\": {\n        \"channel\": \"grep_present\",\n        \"pattern\": \"ServletFileUpload|FileUploadBase|FileUpload|MultipartStream|DiskFileItemFactory\",\n        \"exts\": [\".java\", \".kt\", \".groovy\"],\n        \"enumerates\": \"项目内所有 .java/.kt/.groovy 源码文件\",\n        \"closed_enumeration\": false\n      }\n    },\n    {\n    ",
+   "shape": "攻击者必须让上游库接收到一个包含大量或超大 part 头部的 multipart 请求，且解析路径未设置足够的头部/部件资源上限。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 9841,
+   "completion_tokens_details": {
+    "reasoning_tokens": 8880,
+    "text_tokens": 961
+   },
+   "prompt_tokens": 1469,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1469
+   },
+   "total_tokens": 11310
+  },
+  {
+   "completion_tokens": 9603,
+   "completion_tokens_details": {
+    "reasoning_tokens": 8619,
+    "text_tokens": 983
+   },
+   "prompt_tokens": 1469,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408,
+    "text_tokens": 1469
+   },
+   "total_tokens": 11072
+  }
+ ]
+}

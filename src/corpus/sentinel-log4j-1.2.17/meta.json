@@ -1,0 +1,8 @@
+{
+ "id": "sentinel-log4j-1.2.17",
+ "cve": "CVE-2019-17571",
+ "osv_source": "local:D:\\4\\c3v3\\dataset\\osv\\CVE-2019-17571.json",
+ "osv_present": true,
+ "isolation_redactions": [],
+ "chars": 2800
+}

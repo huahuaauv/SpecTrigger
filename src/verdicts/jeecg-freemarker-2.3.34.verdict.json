@@ -1,0 +1,102 @@
+{
+ "task": "jeecg-freemarker-2.3.34",
+ "cve": "CVE-2026-84939",
+ "verdict": "suspend",
+ "driver": "c1",
+ "suspend_bucket": "suspend-evidence",
+ "files_seen": 3860,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'org.freemarker:freemarker' not declared in any build file",
+   "text": "项目解析到的 org.freemarker:freemarker 依赖版本落在 [2.2.0, 2.3.35) 区间内",
+   "quote": "This issue affects Apache FreeMarker from 2.2.0 through 2.3.34",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:70 Template mytpl = TPL_CONFIG.getTemplate(tplName, \"UTF-8\");",
+   "text": "项目源码里存在把 locale 交给 FreeMarker 模板加载/环境设置的调用（getTemplate 或 setLocale 形式的调用点）",
+   "quote": "the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.groovy,.xml,.properties,.yaml,.yml; enumerated: 项目自有源码与配置文件中对该开关的显式关闭语句",
+   "text": "项目源码中没有显式关闭 localized lookup（不存在 setLocalizedLookup(false) 这样的调用）",
+   "quote": "localized lookup configuration setting is enabled (it's by default enabled)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "9 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:6 import freemarker.template.Configuration;",
+   "text": "项目源码中确实使用了 FreeMarker 的模板加载机制（存在 freemarker.template.Configuration 或 Environment 相关的模板加载点）",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:3 import freemarker.cache.StringTemplateLoader;",
+   "text": "项目源码中存在调用 FreeMarker 模板加载入口的调用点（Configuration.getTemplate，或先 Configuration.setLocale 再取模板，或自定义 TemplateLoader）。",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.groovy,.properties,.yaml,.yml,.xml; enumerated: 项目源码与资源目录下的 .java/.kt/.groovy/.properties/.yaml/.yml/.xml 文件",
+   "text": "项目没有在任何源码或配置中把 FreeMarker 的 localized lookup 关闭（不存在 localized_lookup=false 之类的设置）。",
+   "quote": "the localized lookup configuration setting is enabled",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在由字符串构造 java.util.Locale 的调用点（Locale.forLanguageTag / new Locale / Locale.Builder）。",
+   "quote": "if the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "9 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:6 import freemarker.template.Configuration;",
+   "text": "项目源码中确实使用了 FreeMarker 的模板加载机制（存在 freemarker.template.Configuration 或 Environment 相关的模板加载点）",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

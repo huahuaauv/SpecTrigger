@@ -1,0 +1,223 @@
+{
+ "task": "dubbo-qos-netty-4.1.25",
+ "cve": "CVE-2024-29025",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "构建解析到的 io.netty:netty-codec-http 依赖版本低于 4.1.108.Final。",
+   "upstream_quote": "fixed_in: 4.1.108.Final",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "io.netty:netty-codec-http",
+    "enumerates": "项目的依赖解析结果（如 pom.xml、gradle.lockfile、依赖树输出）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在对 HttpPostRequestDecoder（或其 HttpPostStandardRequestDecoder / HttpPostMultipartRequestDecoder 子类）的构造或使用。",
+   "upstream_quote": "HttpPostRequestDecoder",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "HttpPostRequestDecoder|HttpPostStandardRequestDecoder|HttpPostMultipartRequestDecoder",
+    "exts": [
+     ".java",
+     ".kt",
+     ".scala"
+    ],
+    "enumerates": "项目源码根目录下所有具有所列后缀的源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中配置了服务端 HTTP 处理管线（包含 HttpServerCodec 或 HttpObjectAggregator），使远端请求体能到达该解码器。",
+   "upstream_quote": "chunked post",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "HttpServerCodec|HttpObjectAggregator",
+    "exts": [
+     ".java",
+     ".kt",
+     ".scala"
+    ],
+    "enumerates": "项目源码根目录下所有具有所列后缀的源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "解析到的 netty-codec-http jar 中，io.netty.handler.codec.http.HttpPostRequestDecoder 类声明了无上限的字段列表域 bodyListHttpData。",
+   "upstream_quote": "bodyListHttpData",
+   "gauge": {
+    "channel": "bytecode",
+    "artifact": "io.netty:netty-codec-http",
+    "enumerates": "解析到的 jar 内 io.netty.handler.codec.http.HttpPostRequestDecoder 的类文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在对 HttpPostRequestDecoder 或其子类的引用，说明该库的解码能力被项目使用。",
+   "upstream_quote": "Netty HttpPostRequestDecoder can OOM",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "HttpPost(Standard|Multipart)?RequestDecoder",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在 new HttpPostRequestDecoder(...) 或对应子类的实例化调用点，说明解码器会被实际构造并处理请求体。",
+   "upstream_quote": "The HttpPostRequestDecoder can be tricked to accumulate data",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+HttpPost(Standard|Multipart)?RequestDecoder",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中没有对该解码器可解析的表单字段数量施加任何上限（如 maxFields 之类的字段数限制配置）。",
+   "upstream_quote": "there are no limits to the number of fields the form can have",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "maxFields|maxFormFields|formFieldLimit|fieldCountLimit|maxParameters",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 59.6,
+   "usage": {
+    "completion_tokens": 6979,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6104,
+     "text_tokens": 874
+    },
+    "prompt_tokens": 1610,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1610
+    },
+    "total_tokens": 8589
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"CVE-2024-29025 触发条件：攻击者可控的 HTTP POST 请求体（chunked、由大量小字段组成）到达 Netty 的 HttpPostRequestDecoder 实例，该实例会把字段累积在无上限的 bodyListHttpData 列表中。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"io.netty:netty-codec-http\",\n    \"symbols\": [\"HttpPostRequestDecoder\", \"bodyListHttpData\", \"undecodedChunk\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"构建解析到的 io.netty:netty-codec-http 依赖版本低于 4.1.108.Final。\",\n      \"upstream_quote\": \"fixed_in: 4.1.108.Final\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"io.netty:netty-codec-http\",\n        \"enumerates\": \"项目的依赖解析结果（如 pom.xml、gradle.lockfile、依赖树输出）\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n  ",
+   "shape": "CVE-2024-29025 触发条件：攻击者可控的 HTTP POST 请求体（chunked、由大量小字段组成）到达 Netty 的 HttpPostRequestDecoder 实例，该实例会把字段累积在无上限的 bodyListHttpData 列表中。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 76.3,
+   "usage": {
+    "completion_tokens": 8004,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7098,
+     "text_tokens": 905
+    },
+    "prompt_tokens": 1610,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1610
+    },
+    "total_tokens": 9614
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者向项目发起 chunked POST（multipart 或 application/x-www-form-urlencoded）请求，使上游 HttpPostRequestDecoder 在 bodyListHttpData 列表和 undecodedChunk 缓冲区中无上限累积字段数据，最终内存耗尽。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"io.netty:netty-codec-http\",\n    \"symbols\": [\"HttpPostRequestDecoder\", \"bodyListHttpData\", \"undecodedChunk\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 io.netty:netty-codec-http 版本低于 4.1.108.Final，即落在受影响区间内。\",\n      \"upstream_quote\": \"This vulnerability is fixed in 4.1.108.Final.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"io.netty:netty-codec-http\",\n        \"enumerates\": \"Maven/Gradle 依赖声明、锁文件、",
+   "shape": "攻击者向项目发起 chunked POST（multipart 或 application/x-www-form-urlencoded）请求，使上游 HttpPostRequestDecoder 在 bodyListHttpData 列表和 undecodedChunk 缓冲区中无上限累积字段数据，最终内存耗尽。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 6979,
+   "completion_tokens_details": {
+    "reasoning_tokens": 6104,
+    "text_tokens": 874
+   },
+   "prompt_tokens": 1610,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1610
+   },
+   "total_tokens": 8589
+  },
+  {
+   "completion_tokens": 8004,
+   "completion_tokens_details": {
+    "reasoning_tokens": 7098,
+    "text_tokens": 905
+   },
+   "prompt_tokens": 1610,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1610
+   },
+   "total_tokens": 9614
+  }
+ ]
+}

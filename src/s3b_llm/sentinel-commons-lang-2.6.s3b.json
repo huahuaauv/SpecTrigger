@@ -1,0 +1,103 @@
+{
+ "eid": "sentinel-commons-lang-2.6",
+ "component": "commons-lang:commons-lang",
+ "version": "2.6",
+ "fixed": "none on the 2.x line; the fix exists only in commons-lang3 3.18.0",
+ "verdict": "not-triggered",
+ "attempts": [
+  {
+   "eid": "sentinel-commons-lang-2.6",
+   "attempt": 1,
+   "usage": {
+    "completion_tokens": 12952,
+    "completion_tokens_details": {
+     "reasoning_tokens": 12317,
+     "text_tokens": 634
+    },
+    "prompt_tokens": 1470,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "image_tokens": 0,
+     "text_tokens": 1470
+    },
+    "total_tokens": 14422
+   },
+   "finish_reason": "stop",
+   "elapsed": 77.6,
+   "plan": {
+    "surface": "org.apache.commons.lang.ClassUtils.getClass(String) with a non-literal, attacker-controlled very long class-name input (array-descriptor prefix)",
+    "files": [
+     {
+      "path": "Repro.java",
+      "content": "import org.apache.commons.lang.ClassUtils;\nimport java.util.concurrent.atomic.AtomicReference;\n\npublic class Repro {\n    public static void main(String[] args) throws Exception {\n        Package pkg = ClassUtils.class.getPackage();\n        String version = pkg.getImplementationVersion();\n        if (version == null) version = pkg.getSpecificationVersion();\n        if (version == null) version = \"unknown\";\n        System.out.println(\"LIBVERSION=\" + version);\n\n        final int n = 15000;\n        final String input = \"[\".repeat(n);\n        System.out.println(\"INPUT_LENGTH=\" + input.length());\n\n        AtomicReference<Throwable> ref = new AtomicReference<>();\n        Runnable task = new Runnable() {\n            public void run() {\n                try {\n                    ClassUtils.getClass(input);\n                } catch (Throwable t) {\n                    ref.set(t);\n                }\n            }\n        };\n        Thread th = new Thread(null, task, \"repro-stack\", 128L * 1024L);\n        th.start();\n        th.join();\n\n        Throwable t = ref.get();\n        String token;\n        if (t instanceof StackOverflowError) {\n            token = \"STACK_EXHAUSTED\";\n        } else if (t instanceof OutOfMemoryError) {\n            token = \"HEAP_EXHAUSTED\";\n        } else if (t instanceof ClassNotFoundException) {\n            token = \"REJECTED_BY_LIBRARY\";\n        } else if (t == null) {\n            token = \"NO_FAULT\";\n        } else {\n            token = \"RESOURCE_EXHAUSTED\";\n        }\n\n        System.out.println(\"THROWABLE=\" + (t == null ? \"none\" : t.getClass().getName()));\n        System.out.println(\"RESULT=\" + token);\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "Repro"
+    },
+    "expect": {
+     "fault_token": "STACK_EXHAUSTED",
+     "why": "Commons Lang 2.6 ClassUtils.getClass recursively strips array-descriptor prefixes one character at a time; a very long '[' string causes uncontrolled recursion until the thread stack is exhausted."
+    },
+    "rationale": "The reproduction calls the public ClassUtils.getClass(String) entry point with a runtime-generated long array descriptor rather than a literal. In 2.6 this drives the recursive array-class resolution path without a depth limit, so the observed StackOverflowError is reported from the actual library behavior."
+   },
+   "rc": 0,
+   "elapsed_run": 0.55,
+   "stdout": "LIBVERSION=2.6\r\nINPUT_LENGTH=15000\r\nTHROWABLE=java.lang.ClassNotFoundException\r\nRESULT=REJECTED_BY_LIBRARY\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "REJECTED_BY_LIBRARY",
+   "why": "the program reported safe handling"
+  },
+  {
+   "eid": "sentinel-commons-lang-2.6",
+   "attempt": 2,
+   "usage": {
+    "completion_tokens": 25987,
+    "completion_tokens_details": {
+     "reasoning_tokens": 24056,
+     "text_tokens": 1930
+    },
+    "prompt_tokens": 2626,
+    "prompt_tokens_details": {
+     "cached_tokens": 1280,
+     "image_tokens": 0,
+     "text_tokens": 2626
+    },
+    "total_tokens": 28613
+   },
+   "finish_reason": "stop",
+   "elapsed": 152.1,
+   "plan": {
+    "surface": "org.apache.commons.lang.ClassUtils.getClass(String) invoked with a run-time (non-literal), attacker-controlled long class name that uses the source-style array suffix '[][][]...' handled by Commons Lang's own class-name normalisation",
+    "files": [
+     {
+      "path": "Repro.java",
+      "content": "import org.apache.commons.lang.ClassUtils;\n\nimport java.util.concurrent.atomic.AtomicReference;\n\npublic class Repro {\n\n    private static String repeat(String unit, int times) {\n        StringBuilder sb = new StringBuilder(unit.length() * times);\n        for (int i = 0; i < times; i++) {\n            sb.append(unit);\n        }\n        return sb.toString();\n    }\n\n    private static String libVersion() {\n        String v = null;\n        try {\n            Package p = ClassUtils.class.getPackage();\n            if (p != null) {\n                v = p.getImplementationVersion();\n                if (v == null) {\n                    v = p.getSpecificationVersion();\n                }\n            }\n        } catch (Throwable t) {\n            v = \"unavailable\";\n        }\n        return v == null ? \"unknown\" : v;\n    }\n\n    private static String probe(String label, String input, long stackSize) throws Exception {\n        final AtomicReference<Throwable> err = new AtomicReference<Throwable>();\n        final AtomicReference<Object> loaded = new AtomicReference<Object>();\n        // the first argument is a value produced at run time, never a string literal\n        final String arg = input;\n        Runnable task = new Runnable() {\n            public void run() {\n                try {\n                    loaded.set(ClassUtils.getClass(arg));\n                } catch (Throwable t) {\n                    err.set(t);\n                }\n            }\n        };\n        long start = System.nanoTime();\n        Thread th = new Thread(null, task, \"probe-\" + label, stackSize);\n        th.setDaemon(true);\n        th.start();\n        th.join();\n        long ms = (System.nanoTime() - start) / 1000000L;\n\n        Throwable t = err.get();\n        String tc = t == null ? \"none\" : t.getClass().getName();\n        String detail;\n        if (t == null) {\n            detail = \"returned=\" + loaded.get();\n        } else {\n            String m = String.valueOf(t.getMessage());\n            if (m.length() > 60) {\n                m = m.substring(0, 60) + \"...\";\n            }\n            detail = \"message=\" + m;\n        }\n        System.out.println(\"PROBE label=\" + label\n                + \" stack=\" + (stackSize == 0L ? \"jvm-default\" : (stackSize / 1024L) + \"KB\")\n                + \" argLength=\" + arg.length() + \" elapsedMs=\" + ms\n                + \" throwable=\" + tc + \" \" + detail);\n        return tc;\n    }\n\n    private static void warmUp() {\n        // let the JIT compile the getClass code paths first so that the deep probes\n        // are not dominated by interpreted frames that each pin a string copy\n        String[] warm = {\"java.lang.String[]\", \"int[]\", \"no.such.Klass[]\"};\n        for (int i = 0; i < 20000; i++) {\n            for (int j = 0; j < warm.length; j++) {\n                try {\n                    ClassUtils.getClass(warm[j]);\n                } catch (Throwable ignored) {\n                    // ClassNotFoundException for the missing class is expected during warm-up\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(\"LIBVERSION=\" + libVersion());\n        warmUp();\n\n        final long def = 0L;\n        String suffix20k = repeat(\"[]\", 20000);\n        String brackets = repeat(\"[\", 20000);\n\n        String[] seen = new String[8];\n        int n = 0;\n\n        // controls: '[Ljava.lang.String;'-style and plain '[' prefixes go through Class.forName\n        seen[n++] = probe(\"control-bracket-prefix\", brackets, def);\n        seen[n++] = probe(\"control-bracket-prefix-valid\", repeat(\"[\", 4000) + \"Ljava.lang.String;\", def);\n        // source-style array suffixes, the shape Commons Lang itself normalises\n        seen[n++] = probe(\"array-suffix-default-stack\", \"java.lang.String\" + suffix20k, def);\n        seen[n++] = probe(\"array-suffix-512k-stack\", \"java.lang.String\" + suffix20k, 512L * 1024L);\n        seen[n++] = probe(\"primitive-array-suffix-512k\", \"int\" + suffix20k, 512L * 1024L);\n        seen[n++] = probe(\"array-suffix-256k-stack\", \"java.lang.String\" + repeat(\"[]\", 12000), 256L * 1024L);\n\n        boolean soe = false;\n        boolean oom = false;\n        int okCount = 0;\n        int cnfeCount = 0;\n        int otherCount = 0;\n        for (int i = 0; i < n; i++) {\n            String s = seen[i];\n            if (\"java.lang.StackOverflowError\".equals(s)) {\n                soe = true;\n            } else if (\"java.lang.OutOfMemoryError\".equals(s)) {\n                oom = true;\n            } else if (\"none\".equals(s)) {\n                okCount++;\n            } else if (\"java.lang.ClassNotFoundException\".equals(s)) {\n                cnfeCount++;\n            } else {\n                otherCount++;\n            }\n        }\n\n        String token;\n        if (soe) {\n            token = \"STACK_EXHAUSTED\";\n        } else if (oom) {\n            token = \"HEAP_EXHAUSTED\";\n        } else if (okCount > 0) {\n            token = \"NO_FAULT\";\n        } else {\n            token = \"REJECTED_BY_LIBRARY\";\n        }\n\n        System.out.println(\"SUMMARY probes=\" + n + \" stackOverflow=\" + soe + \" outOfMemory=\" + oom\n                + \" loaded=\" + okCount + \" classNotFound=\" + cnfeCount + \" other=\" + otherCount);\n        System.out.println(\"RESULT=\" + token);\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "Repro"
+    },
+    "expect": {
+     "fault_token": "STACK_EXHAUSTED",
+     "why": "Commons Lang's ClassUtils.getClass resolves source-style array names such as 'java.lang.String[][]...' by re-entering itself once per '[]' pair with no depth limit, so a long array-suffix class name drives the recursion depth with the attacker-controlled input length until the thread stack is exhausted; the control inputs that only use the '[L...;' binary-descriptor prefix are rejected by the JDK with ClassNotFoundException, matching the earlier run."
+    },
+    "rationale": "The advisory surface is ClassUtils.getClass(...) called with a non-literal, attacker controlled class name. The earlier run proved that the '[' binary-prefix shape is rejected by the JVM's Class.forName with ClassNotFoundException, so this reproduction targets the other shape the library itself normalises: the source-style array suffix. Each probe computes its argument at run time, calls the real ClassUtils.getClass entry point on a dedicated thread, and reports the throwable that actually escaped; the RESULT token is selected only from those observations (StackOverflowError -> STACK_EXHAUSTED, OutOfMemoryError -> HEAP_EXHAUSTED, a returned class -> NO_FAULT, otherwise REJECTED_BY_LIBRARY). Controls with the '[...' prefix and a bounded 256 KB / 512 KB stack variant are included so a '['-driven rejection cannot be mistaken for recursion, and the JIT is warmed first so deeply recursive frames do not pin one string copy per level and turn the case into a heap OOM."
+   },
+   "rc": 0,
+   "elapsed_run": 1.35,
+   "stdout": "LIBVERSION=2.6\r\nPROBE label=control-bracket-prefix stack=jvm-default argLength=20000 elapsedMs=0 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nPROBE label=control-bracket-prefix-valid stack=jvm-default argLength=4018 elapsedMs=0 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nPROBE label=array-suffix-default-stack stack=jvm-default argLength=40016 elapsedMs=93 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nPROBE label=array-suffix-512k-stack stack=512KB argLength=40016 elapsedMs=88 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nPROBE label=primitive-array-suffix-512k stack=512KB argLength=40003 elapsedMs=28 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nPROBE label=array-suffix-256k-stack stack=256KB argLength=24016 elapsedMs=30 throwable=java.lang.ClassNotFoundException message=[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...\r\nSUMMARY probes=6 stackOverflow=false outOfMemory=false loaded=0 classNotFound=6 other=0\r\nRESULT=REJECTED_BY_LIBRARY\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "REJECTED_BY_LIBRARY",
+   "why": "the program reported safe handling"
+  }
+ ],
+ "token": "REJECTED_BY_LIBRARY",
+ "attempt_used": 2,
+ "n_attempts": 2,
+ "wall_s": 231.6
+}

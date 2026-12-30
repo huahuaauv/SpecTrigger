@@ -1,0 +1,113 @@
+{
+ "task": "eladmin-freemarker-2.3.32",
+ "cve": "CVE-2026-84939",
+ "verdict": "suspend",
+ "driver": "c1",
+ "suspend_bucket": "suspend-evidence",
+ "files_seen": 300,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'org.freemarker:freemarker' not declared in any build file",
+   "text": "项目依赖解析到的 org.freemarker:freemarker 版本落在受影响区间 [2.2.0, 2.3.35) 内。",
+   "quote": "This issue affects Apache FreeMarker from 2.2.0 through 2.3.34.",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "8 hit(s); first eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:90 Template template = engine.getTemplate(\"admin/\" + templateName + \".ftl\");",
+   "text": "项目源码中存在调用 FreeMarker 模板加载 API（如 getTemplate 或等价入口）的调用点。",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.yml,.yaml,.xml; enumerated: 项目内这些后缀的源码与配置文件",
+   "text": "项目源码或配置中不存在将 localized lookup 配置项显式关闭的语句（如 setLocalizedLookup(false) 或 localized_lookup=false）。",
+   "quote": "the localized lookup configuration setting is enabled",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "control_point",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.properties,.yml,.yaml,.xml; enumerated: 项目内这些后缀的源码与配置文件",
+   "text": "项目源码或配置中存在 localized lookup 配置项的引用（显式启用、查询或设置）。",
+   "quote": "localized lookup configuration setting",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.xml,.yml,.yaml; enumerated: 所有构造或配置 FreeMarker Configuration 的源码与配置文件",
+   "text": "项目源码或配置中没有把 FreeMarker 的 localized lookup 设置显式关闭。",
+   "quote": "the localized lookup configuration setting is enabled",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "8 hit(s); first eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:90 Template template = engine.getTemplate(\"admin/\" + templateName + \".ftl\");",
+   "text": "项目源码中存在把外部传入的 locale 值交给 FreeMarker（setLocale 或带 locale 参数的 getTemplate）的调用点。",
+   "quote": "if the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中引用 FreeMarker 模板加载器的位置",
+   "text": "项目里存在 FreeMarker 的模板加载器（TemplateLoader 或其子类）的配置或引用。",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "control_point",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.properties,.yml,.yaml,.xml; enumerated: 项目内这些后缀的源码与配置文件",
+   "text": "项目源码或配置中存在 localized lookup 配置项的引用（显式启用、查询或设置）。",
+   "quote": "localized lookup configuration setting",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中引用 FreeMarker 模板加载器的位置",
+   "text": "项目里存在 FreeMarker 的模板加载器（TemplateLoader 或其子类）的配置或引用。",
+   "quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

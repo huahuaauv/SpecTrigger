@@ -1,0 +1,139 @@
+{
+ "task": "sentinel-netty-4.1.31",
+ "cve": "CVE-2024-29025",
+ "verdict": "not_exploitable",
+ "driver": "c3",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'io.netty:netty-codec-http' not declared in any build file",
+   "text": "项目解析到的 io.netty:netty-codec-http 版本落在受影响区间（低于 4.1.108.Final）。",
+   "quote": "fixed_in: 4.1.108.Final",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first sentinel-transport/sentinel-transport-netty-http/src/main/java/com/alibaba/csp/sentinel/transport/command/netty/HttpServerHandler.java:49 import io.netty.handler.codec.http.multipart.HttpPostRequestDecoder;",
+   "text": "项目源码中存在把 HTTP 请求体交给 HttpPostRequestDecoder 解析的调用点或构造点。",
+   "quote": "HttpPostRequestDecoder",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "11 code hit(s); first sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/log/ClusterServerStatLogUtil.java:42 .maxFileSizeMB(300)",
+   "text": "项目源码或配置中不存在针对表单字段数量或请求体/单字段缓冲总量的上限设置（如 maxFields、maxBodySize、maxBufferedBytes 等同类限制）。",
+   "quote": "there are no limits to the number of fields the form can have",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 1,
+    "code_hits": 11
+   }
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "8 hit(s); first sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/NettyTransportServer.java:29 import io.netty.bootstrap.ServerBootstrap;",
+   "text": "项目源码中存在 Netty 服务端 HTTP 编解码器（如 HttpServerCodec、HttpRequestDecoder 或 ServerBootstrap）的装配，使远程 HTTP 请求可进入该库的解码路径。",
+   "quote": "attacker can send a chunked post",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有出现 maxFields 或 MAX_FIELDS 这样的字段数上限配置标识符。",
+   "quote": "there are no limits to the number of fields the form can have",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有出现 maxBufferedBytes 或 MAX_BUFFERED_BYTES 这样的解码缓冲字节数上限配置标识符。",
+   "quote": "The decoder cumulates bytes in the `undecodedChunk` buffer until it can decode a field",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在为 HttpPostRequestDecoder 指定 HttpDataFactory（包括 DefaultHttpDataFactory、DiskFileUpload、DiskAttribute）的构造调用或配置项。",
+   "quote": "While the decoder can store items on the disk if configured so",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "8 hit(s); first sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/NettyTransportServer.java:29 import io.netty.bootstrap.ServerBootstrap;",
+   "text": "项目源码中存在 Netty 服务端 HTTP 编解码器（如 HttpServerCodec、HttpRequestDecoder 或 ServerBootstrap）的装配，使远程 HTTP 请求可进入该库的解码路径。",
+   "quote": "attacker can send a chunked post",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有出现 maxFields 或 MAX_FIELDS 这样的字段数上限配置标识符。",
+   "quote": "there are no limits to the number of fields the form can have",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有出现 maxBufferedBytes 或 MAX_BUFFERED_BYTES 这样的解码缓冲字节数上限配置标识符。",
+   "quote": "The decoder cumulates bytes in the `undecodedChunk` buffer until it can decode a field",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在为 HttpPostRequestDecoder 指定 HttpDataFactory（包括 DefaultHttpDataFactory、DiskFileUpload、DiskAttribute）的构造调用或配置项。",
+   "quote": "While the decoder can store items on the disk if configured so",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

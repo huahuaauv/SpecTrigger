@@ -1,0 +1,154 @@
+{
+ "task": "jeecg-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 3860,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 2.6; sources disagree (entry range says affected, osv-events says clear) -> not comparable",
+   "text": "项目依赖解析结果中的 commons-lang:commons-lang 版本落在 2.0 至 2.6（含 2.6）区间内",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 3.18.0; entry range and osv-events agree -> outside",
+   "text": "项目依赖解析结果中的 org.apache.commons:commons-lang3 版本低于 3.18.0",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/aspect/AutoLogAspect.java:158 if(value!=null && value.toString().length()>length){",
+   "text": "项目在把字符串交给 ClassUtils.getClass(...) 之前，没有对字符串长度设置上限或做字符白名单校验",
+   "quote": "StackOverflowError on very long inputs",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  },
+  {
+   "id": "c5",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 3.18.0; entry range and osv-events agree -> outside",
+   "text": "项目依赖解析到的 org.apache.commons:commons-lang3 版本落在 [3.0, 3.18.0) 区间内。",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目内全部 .java 源文件中的 ClassUtils.getClass 调用点",
+   "text": "项目源码中存在把类名交给 ClassUtils.getClass(...) 的调用点。",
+   "quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "control_point",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目内全部 .java 源文件中以非字面量实参调用 ClassUtils.getClass 的位置",
+   "text": "存在以非字符串字面量（变量或表达式）作为实参调用 ClassUtils.getClass(...) 的位置，即该入参不是写死的常量。",
+   "quote": "The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目内全部 .java 源文件中对 StackOverflowError 的引用",
+   "text": "项目源码中没有捕获 StackOverflowError 的处理逻辑（catch 或等价的错误处理器注册）。",
+   "quote": "Because an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c3",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 3.18.0; entry range and osv-events agree -> outside",
+   "text": "项目依赖解析结果中的 org.apache.commons:commons-lang3 版本低于 3.18.0",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/aspect/AutoLogAspect.java:158 if(value!=null && value.toString().length()>length){",
+   "text": "项目在把字符串交给 ClassUtils.getClass(...) 之前，没有对字符串长度设置上限或做字符白名单校验",
+   "quote": "StackOverflowError on very long inputs",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  },
+  {
+   "id": "c7",
+   "class": "control_point",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目内全部 .java 源文件中以非字面量实参调用 ClassUtils.getClass 的位置",
+   "text": "存在以非字符串字面量（变量或表达式）作为实参调用 ClassUtils.getClass(...) 的位置，即该入参不是写死的常量。",
+   "quote": "The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目内全部 .java 源文件中对 StackOverflowError 的引用",
+   "text": "项目源码中没有捕获 StackOverflowError 的处理逻辑（catch 或等价的错误处理器注册）。",
+   "quote": "Because an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

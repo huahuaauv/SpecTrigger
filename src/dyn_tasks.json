@@ -1,0 +1,1637 @@
+[
+ {
+  "eid": "PowerJob-CVE-2022-21724",
+  "component": "org.postgresql:postgresql",
+  "cve": "CVE-2022-21724",
+  "version": "42.2.25",
+  "fixed": "42.2.25 / 42.3.2",
+  "advisory": "summary: Unchecked Class Instantiation when providing Plugin Classes\npgjdbc is the offical PostgreSQL JDBC Driver. A security hole was found in the jdbc driver for postgresql database while doing security research. The system using the postgresql library will be attacked when attacker control the jdbc url or properties. pgjdbc instantiates plugin instances based on class names provided via `authenticationPluginClassName`, `sslhostnameverifier`, `socketFactory`, `sslfactory`, `sslpasswordcallback` connection properties. However, the driver did not verify if the class implements the expected interface before instantiating the class. This can lead to code execution loaded via arbitrary classes. Users using plugins are advised to upgrade. There are no known workarounds for this issue.\naliases: BIT-postgresql-jdbc-driver-2022-21724, GHSA-v7wg-cpwc-24m4",
+  "surface": "项目源码或配置中存在把 `authenticationPluginClassName`、`sslhostnameverifier`、`socketFactory`、`sslfactory`、`sslpasswordcallback` 中至少 | 项目源码或配置中存在把 authenticationPluginClassName、sslhostnameverifier、socketFactory、sslfactory 或 sslpasswordcallback 作为连接属性或 URL | 项目源码或配置中存在 PostgreSQL JDBC URL 字面量（jdbc:postgresql）或连接属性设置，表明应用会通过 pgjdbc 建立数据库连接。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\postgresql\\postgresql\\42.2.25\\postgresql-42.2.25.jar",
+   "org\\checkerframework\\checker-qual\\3.5.0\\checker-qual-3.5.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "alibaba-nacos-20caf99-CVE-2025-55752",
+  "component": "org.apache.tomcat:tomcat-annotations-api",
+  "cve": "CVE-2025-55752",
+  "version": "9.0.99",
+  "fixed": "9.0.109",
+  "advisory": "summary: Apache Tomcat: Directory traversal via rewrite with possible RCE if PUT is enabled\nRelative Path Traversal vulnerability in Apache Tomcat.\n\nThe fix for bug 60013 introduced a regression where the       rewritten URL was normalized before it was decoded. This introduced the       possibility that, for rewrite rules that rewrite query parameters to the       URL, an attacker could manipulate the request URI to bypass security       constraints including the protection for /WEB-INF/ and /META-INF/. If PUT requests were also enabled then malicious files could be uploaded leading to remote code execution. PUT requests are normally limited to trusted users and it is considered unlikely that PUT requests would be enabled in conjunction with a rewrite that manipulated the URI.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.10, from 10.1.0-M1 through 10.1.44, from 9.0.0.M11 through 9.0.108.\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: 8.5.6 though 8.5.100. Other, older, EOL versions may also be affected.\nUsers are recommended to upgrade to version 11.0.11 or later, 10.1.45 or later or 9.0.109 or later, which fix the issue.\naliases: BIT-tomcat-2025-55752, GHSA-wmwf-9ccg-fff5",
+  "surface": "项目的源码或配置里存在 Tomcat 的 rewrite 规则，且该规则把查询参数重写进 URL（RewriteValve/RewriteRule 形式的规则定义）。 | 项目里存在把 RewriteValve 挂载到 Tomcat Host/Context 的配置项或调用点，或存在 rewrite.config 之类的 rewrite 配置文件。 | 项目配置的 rewrite 规则集中存在把查询参数并入重写后 URL 的规则（规则文件里出现 RewriteRule，并伴随把查询串追加到替换目标的写法）。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\tomcat\\tomcat-annotations-api\\9.0.99\\tomcat-annotations-api-9.0.99.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-dubbo-1d1bb26-CVE-2023-6378",
+  "component": "ch.qos.logback:logback-classic",
+  "cve": "CVE-2023-6378",
+  "version": "1.2.11",
+  "fixed": "1.4.12",
+  "advisory": "summary: Logback \"receiver\" DOS vulnerability \nA serialization vulnerability in logback receiver component part of \nlogback version 1.4.11 allows an attacker to mount a Denial-Of-Service \nattack by sending poisoned data.\naliases: GHSA-vmq6-5m68-f53m",
+  "surface": "项目源码中存在把 logback 网络接收端（SimpleSocketServer / SocketReceiver / ServerSocketReceiver 之一）创建或启动的调用点。 | 项目源码或配置中不存在施加于反序列化流的 JEP-290 对象输入过滤器或类白名单（ObjectInputFilter / setObjectInputFilter / jdk.serialFilter / serialFilter）。 | 项目源码或 logback 配置中存在对 logback receiver 组件的实例化或引用（例如 SocketReceiver 或 ServerSocketReceiver 类名出现）。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "ch\\qos\\logback\\logback-classic\\1.2.11\\logback-classic-1.2.11.jar",
+   "ch\\qos\\logback\\logback-core\\1.2.11\\logback-core-1.2.11.jar",
+   "org\\slf4j\\slf4j-api\\1.7.32\\slf4j-api-1.7.32.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-flink-0630952-CVE-2022-42003",
+  "component": "com.fasterxml.jackson.core:jackson-databind",
+  "cve": "CVE-2022-42003",
+  "version": "2.13.2.2",
+  "fixed": "2.12.7.1",
+  "advisory": "In FasterXML jackson-databind before versions 2.13.4.1 and 2.12.17.1, resource exhaustion can occur because of a lack of a check in primitive value deserializers to avoid deep wrapper array nesting, when the UNWRAP_SINGLE_VALUE_ARRAYS feature is enabled.\naliases: GHSA-jjjh-jjxp-wpff",
+  "surface": "项目代码或配置中启用了 UNWRAP_SINGLE_VALUE_ARRAYS 特性，使反序列化时允许解开单元素包装数组 | 项目存在将外部可控输入交给 jackson-databind 反序列化的调用点（ObjectMapper 读值或 JsonParser 解析） | 项目对该反序列化入口没有施加嵌套深度限制或流读取上限（如 StreamReadConstraints 或自定义深度校验）",
+  "usages": [
+   "flink-clients/src/main/java/org/apache/flink/client/ClientUtils.java:134  Throwable t = throwable.get().deserializeError(userCodeClassloader);",
+   "flink-clients/src/main/java/org/apache/flink/client/deployment/application/EmbeddedJobClient.java:126  return AccumulatorHelper.deserializeAndUnwrapAccumulators(",
+   "flink-clients/src/main/java/org/apache/flink/client/program/MiniClusterClient.java:130  return AccumulatorHelper.deserializeAndUnwrapAccumulators(",
+   "flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java:538  .deserializeValue(getClass().getClassLoader());",
+   "flink-clients/src/main/java/org/apache/flink/client/program/rest/RestClusterClient.java:597  return AccumulatorHelper.deserializeAndUnwrapAccumulators(",
+   "flink-connectors/flink-connector-aws-kinesis-firehose/src/main/java/org/apache/flink/connector/firehose/sink/KinesisFirehoseStateSerializer.java:41  protected Record deserializeRequestFromStream(long requestSize, DataInputStream in)"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "com\\fasterxml\\jackson\\core\\jackson-databind\\2.13.2.2\\jackson-databind-2.13.2.2.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-annotations\\2.13.2\\jackson-annotations-2.13.2.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.13.2\\jackson-core-2.13.2.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-flink-46cbe8b-CVE-2025-12183",
+  "component": "org.lz4:lz4-java",
+  "cve": "CVE-2025-12183",
+  "version": "1.8.0",
+  "fixed": "1.10.3",
+  "advisory": "summary: org.lz4:lz4-java - Out-of-Bounds Memory Access\nOut-of-bounds memory operations in org.lz4:lz4-java 1.8.0 and earlier allow remote attackers to cause denial of service and read adjacent memory via untrusted compressed input.\naliases: GHSA-vqf4-7m7x-wgfc",
+  "surface": "项目源码中存在把压缩字节输入交给 lz4-java 解压入口的调用点。 | 项目源码中在调用 lz4-java 解压前不存在对压缩输入做长度或边界校验的过滤代码。 | 项目源码中存在至少一处把字节输入交给 lz4-java 解压 API（如 LZ4Factory / LZ4FastDecompressor / LZ4SafeDecompressor / LZ4BlockInputStream / LZ4F",
+  "usages": [
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:42  buildDecompressorMap(",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:64  public static InflaterInputStreamFactory<?> getDecompressorForExtension(String extension) {",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:73  public static InflaterInputStreamFactory<?> getDecompressorForFileName(String fileName) {",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:85  private static Map<String, InflaterInputStreamFactory<?>> buildDecompressorMap(",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:86  final InflaterInputStreamFactory<?>... decompressors) {",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:89  new LinkedHashMap<>(decompressors.length);",
+   "flink-connectors/flink-connector-files/src/main/java/org/apache/flink/connector/file/src/compression/StandardDeCompressors.java:90  for (InflaterInputStreamFactory<?> decompressor : decompressors) {",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockCompressor.java:22  import net.jpountz.lz4.LZ4Factory;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\lz4\\lz4-java\\1.8.0\\lz4-java-1.8.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-flink-46cbe8b-CVE-2025-66566",
+  "component": "org.lz4:lz4-java",
+  "cve": "CVE-2025-66566",
+  "version": "1.8.0",
+  "fixed": "1.10.3",
+  "advisory": "summary: yawkat LZ4 Java has a possible information leak in Java safe decompressor\nyawkat LZ4 Java provides LZ4 compression for Java. Insufficient clearing of the output buffer in Java-based decompressor implementations in lz4-java 1.10.0 and earlier allows remote attackers to read previous buffer contents via crafted compressed input. In applications where the output buffer is reused without being cleared, this may lead to disclosure of sensitive data. JNI-based implementations are not affected. This vulnerability is fixed in 1.10.1.\naliases: GHSA-cmp6-m4wj-q63q",
+  "surface": "项目源码中存在把压缩数据交给该库 Java 解压实现的调用点（出现 LZ4Factory / LZ4SafeDecompressor / LZ4FastDecompressor 或其 safeDecompressor、fastDecompr | 项目在调用该库解压方法时传入了一个预先分配、跨多次调用复用的输出缓冲区参数（而非每次调用新建的数组）。 | 项目在复用该输出缓冲区之前没有对其执行清零或整体覆盖（源码中不存在 Arrays.fill 等显式填充清空操作）。",
+  "usages": [
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockCompressor.java:22  import net.jpountz.lz4.LZ4Factory;",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockCompressor.java:41  this.compressor = LZ4Factory.fastestInstance().fastCompressor();",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockDecompressor.java:22  import net.jpountz.lz4.LZ4Factory;",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockDecompressor.java:23  import net.jpountz.lz4.LZ4FastDecompressor;",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockDecompressor.java:40  private final LZ4FastDecompressor decompressor;",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/Lz4BlockDecompressor.java:43  this.decompressor = LZ4Factory.fastestInstance().fastDecompressor();",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/AirBlockDecompressor.java:40  public int decompress(ByteBuffer src, int srcOff, int srcLen, ByteBuffer dst, int dstOff)",
+   "flink-runtime/src/main/java/org/apache/flink/runtime/io/compression/AirBlockDecompressor.java:62  internalDecompressor.decompress(src, dst);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\lz4\\lz4-java\\1.8.0\\lz4-java-1.8.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-hadoop-3bf43b4-CVE-2024-47535",
+  "component": "io.netty:netty-common",
+  "cve": "CVE-2024-47535",
+  "version": "4.1.100.Final",
+  "fixed": "4.1.115.Final",
+  "advisory": "summary: Denial of Service attack on windows app using Netty\nNetty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. An unsafe reading of environment file could potentially cause a denial of service in Netty. When loaded on an Windows application, Netty attempts to load a file that does not exist. If an attacker creates such a large file, the Netty application crashes. This vulnerability is fixed in 4.1.115.\naliases: GHSA-xq3w-v528-46rv",
+  "surface": "项目源代码或构建文件中存在对 io.netty 组件的依赖声明（netty-common 或任何间接引入 netty-common 的 netty 模块） | 项目代码中没有对 Netty 读取的环境文件路径做长度、大小或存在性校验（即没有在调用 Netty 之前拦截该读取） | 项目源码里有引用 Netty 类的调用点（如 import io.netty.* 或在代码中使用 Netty 类型），会在启动时触发 io.netty.util.internal.PlatformDependent 的类初始化。",
+  "usages": [
+   "hadoop-client-modules/hadoop-client/pom.xml:182  <groupId>io.netty</groupId>",
+   "hadoop-client-modules/hadoop-client/pom.xml:241  <groupId>io.netty</groupId>",
+   "hadoop-client-modules/hadoop-client/pom.xml:298  <groupId>io.netty</groupId>",
+   "hadoop-client-modules/hadoop-client/pom.xml:326  <groupId>io.netty</groupId>",
+   "hadoop-client-modules/hadoop-client-minicluster/pom.xml:120  <groupId>io.netty</groupId>",
+   "hadoop-client-modules/hadoop-client-minicluster/pom.xml:612  <!-- skipping io.netty:netty because it's in client -->",
+   "hadoop-client-modules/hadoop-client-minicluster/pom.xml:648  <!-- skipping io.netty:netty because it's in client -->",
+   "hadoop-client-modules/hadoop-client-minicluster/pom.xml:659  <!-- skipping io.netty:netty because it's in client -->"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\netty\\netty-common\\4.1.100.Final\\netty-common-4.1.100.Final.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-hadoop-5b1346f-CVE-2024-23944",
+  "component": "org.apache.zookeeper:zookeeper",
+  "cve": "CVE-2024-23944",
+  "version": "3.7.2",
+  "fixed": "3.8.4",
+  "advisory": "summary: Apache ZooKeeper: Information disclosure in persistent watcher handling\nInformation disclosure in persistent watchers handling in Apache ZooKeeper due to missing ACL check. It allows an attacker to monitor child znodes by attaching a persistent watcher (addWatch command) to a parent which the attacker has already access to. ZooKeeper server doesn't do ACL check when the persistent watcher is triggered and as a consequence, the full path of znodes that a watch event gets triggered upon is exposed to the owner of the watcher. It's important to note that only the path is exposed by this vulnerability, not the data of znode, but since znode path can contain sensitive information like user name or login ID, this issue is potentially critical.\n\nUsers are recommended to upgrade to version 3.9.2, 3.8.4 which fixes the issue.\naliases: BIT-zookeeper-2024-23944, GHSA-r978-9m6m-6gm6",
+  "surface": "项目源码中存在启动或内嵌 ZooKeeper 服务端的符号引用（如 ZooKeeperServerMain、QuorumPeerMain、NIOServerCnxnFactory、ZooKeeperServer），而不只是使用客户端类。 | 项目源码中存在启动或嵌入 ZooKeeper 服务端的调用点（如 ZooKeeperServer、QuorumPeerMain、ZooKeeperServerMain、QuorumPeer），而非仅使用客户端 API。 | 项目配置或源码中对外暴露了 ZooKeeper 服务端的客户端连接端口（如 clientPort、clientPortAddress、secureClientPort），使外部客户端能发送 addWatch 命令。",
+  "usages": [
+   "hadoop-common-project/hadoop-registry/src/main/java/org/apache/hadoop/registry/server/services/MicroZookeeperService.java:35  import org.apache.zookeeper.server.ZooKeeperServer;",
+   "hadoop-common-project/hadoop-registry/src/main/java/org/apache/hadoop/registry/server/services/MicroZookeeperService.java:137  ZooKeeperServer.DEFAULT_TICK_TIME);",
+   "hadoop-common-project/hadoop-registry/src/main/java/org/apache/hadoop/registry/server/services/MicroZookeeperService.java:232  ZooKeeperServer zkServer = new ZooKeeperServer(ftxn, tickTime, \"\");",
+   "hadoop-hdfs-project/hadoop-hdfs-nfs/src/main/java/org/apache/hadoop/hdfs/nfs/nfs3/PrivilegedNfsGatewayStarter.java:50  int clientPort = conf.getInt(NfsConfigKeys.DFS_NFS_REGISTRATION_PORT_KEY,",
+   "hadoop-hdfs-project/hadoop-hdfs-nfs/src/main/java/org/apache/hadoop/hdfs/nfs/nfs3/PrivilegedNfsGatewayStarter.java:52  if (clientPort < 1 || clientPort > 1023) {",
+   "hadoop-hdfs-project/hadoop-hdfs-nfs/src/main/java/org/apache/hadoop/hdfs/nfs/nfs3/PrivilegedNfsGatewayStarter.java:60  new InetSocketAddress(\"localhost\", clientPort);",
+   "hadoop-hdfs-project/hadoop-hdfs-nfs/src/main/java/org/apache/hadoop/hdfs/nfs/nfs3/PrivilegedNfsGatewayStarter.java:65  LOG.error(\"Init failed for port=\" + clientPort, e);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\zookeeper\\zookeeper\\3.7.2\\zookeeper-3.7.2.jar",
+   "org\\apache\\zookeeper\\zookeeper-jute\\3.7.2\\zookeeper-jute-3.7.2.jar",
+   "org\\apache\\yetus\\audience-annotations\\0.12.0\\audience-annotations-0.12.0.jar",
+   "io\\netty\\netty-handler\\4.1.94.Final\\netty-handler-4.1.94.Final.jar",
+   "io\\netty\\netty-common\\4.1.94.Final\\netty-common-4.1.94.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.94.Final\\netty-resolver-4.1.94.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.94.Final\\netty-buffer-4.1.94.Final.jar",
+   "io\\netty\\netty-transport\\4.1.94.Final\\netty-transport-4.1.94.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.94.Final\\netty-transport-native-unix-common-4.1.94.Final.jar",
+   "io\\netty\\netty-codec\\4.1.94.Final\\netty-codec-4.1.94.Final.jar",
+   "io\\netty\\netty-transport-native-epoll\\4.1.94.Final\\netty-transport-native-epoll-4.1.94.Final.jar",
+   "io\\netty\\netty-transport-classes-epoll\\4.1.94.Final\\netty-transport-classes-epoll-4.1.94.Final.jar",
+   "org\\slf4j\\slf4j-api\\1.7.35\\slf4j-api-1.7.35.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-hadoop-c528566-CVE-2025-14763",
+  "component": "software.amazon.encryption.s3:amazon-s3-encryption-client-java",
+  "cve": "CVE-2025-14763",
+  "version": "3.1.1",
+  "fixed": "4.0.0",
+  "advisory": "Missing cryptographic key commitment in the Amazon S3 Encryption Client for Java may allow a user with write access to the S3 bucket to introduce a new EDK that decrypts to different plaintext when the encrypted data key is stored in an \"instruction file\" instead of S3's metadata record.\n\n\nTo mitigate this issue, upgrade Amazon S3 Encryption Client for Java to version 4.0.0 or later.\naliases: GHSA-x44p-gvrj-pj2r",
+  "surface": "项目源码中存在将加密数据密钥写入 instruction file 而非 S3 对象 metadata 的配置或调用。 | 项目源码中存在调用 Amazon S3 Encryption Client for Java 进行解密或读取加密对象的调用点。 | 项目代码中存在将加密数据密钥存入 instruction file 的配置（例如启用 InstructionFile 的构建器调用或配置项）",
+  "usages": [
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/S3EncryptionInstructionSupport.java:16  public static final long INSTRUCTION_FILE_MAGIC = 0x00_ff_00_ff_00_ff_00_ffL;",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/S3EncryptionInstructionSupport.java:48  public static Properties readInstructionFile(InputStream in) throws IOException {",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/S3EncryptionInstructionSupport.java:57  if (magic != INSTRUCTION_FILE_MAGIC) {",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/S3EncryptionInstructionSupport.java:65  public static void writeInstructionFile(OutputStream out, Properties props) throws IOException {",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/S3EncryptionInstructionSupport.java:66  long magic = INSTRUCTION_FILE_MAGIC;",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3AUtils.java:84  import static org.apache.hadoop.fs.s3a.impl.ErrorTranslation.maybeProcessEncryptionClientException;",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/S3AUtils.java:189  exception = maybeProcessEncryptionClientException(exception);",
+   "hadoop-tools/hadoop-aws/src/main/java/org/apache/hadoop/fs/s3a/impl/EncryptionS3ClientFactory.java:29  import software.amazon.encryption.s3.S3AsyncEncryptionClient;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "software\\amazon\\encryption\\s3\\amazon-s3-encryption-client-java\\3.1.1\\amazon-s3-encryption-client-java-3.1.1.jar",
+   "software\\amazon\\awssdk\\s3\\2.20.38\\s3-2.20.38.jar",
+   "software\\amazon\\awssdk\\aws-xml-protocol\\2.20.38\\aws-xml-protocol-2.20.38.jar",
+   "software\\amazon\\awssdk\\aws-query-protocol\\2.20.38\\aws-query-protocol-2.20.38.jar",
+   "software\\amazon\\awssdk\\protocol-core\\2.20.38\\protocol-core-2.20.38.jar",
+   "software\\amazon\\awssdk\\arns\\2.20.38\\arns-2.20.38.jar",
+   "software\\amazon\\awssdk\\profiles\\2.20.38\\profiles-2.20.38.jar",
+   "software\\amazon\\awssdk\\crt-core\\2.20.38\\crt-core-2.20.38.jar",
+   "software\\amazon\\awssdk\\sdk-core\\2.20.38\\sdk-core-2.20.38.jar",
+   "org\\slf4j\\slf4j-api\\1.7.30\\slf4j-api-1.7.30.jar",
+   "org\\reactivestreams\\reactive-streams\\1.0.3\\reactive-streams-1.0.3.jar",
+   "software\\amazon\\awssdk\\auth\\2.20.38\\auth-2.20.38.jar",
+   "software\\amazon\\eventstream\\eventstream\\1.0.1\\eventstream-1.0.1.jar",
+   "software\\amazon\\awssdk\\http-client-spi\\2.20.38\\http-client-spi-2.20.38.jar",
+   "software\\amazon\\awssdk\\regions\\2.20.38\\regions-2.20.38.jar",
+   "software\\amazon\\awssdk\\annotations\\2.20.38\\annotations-2.20.38.jar",
+   "software\\amazon\\awssdk\\utils\\2.20.38\\utils-2.20.38.jar",
+   "software\\amazon\\awssdk\\aws-core\\2.20.38\\aws-core-2.20.38.jar",
+   "software\\amazon\\awssdk\\metrics-spi\\2.20.38\\metrics-spi-2.20.38.jar",
+   "software\\amazon\\awssdk\\json-utils\\2.20.38\\json-utils-2.20.38.jar",
+   "software\\amazon\\awssdk\\third-party-jackson-core\\2.20.38\\third-party-jackson-core-2.20.38.jar",
+   "software\\amazon\\awssdk\\endpoints-spi\\2.20.38\\endpoints-spi-2.20.38.jar",
+   "software\\amazon\\awssdk\\apache-client\\2.20.38\\apache-client-2.20.38.jar",
+   "org\\apache\\httpcomponents\\httpclient\\4.5.13\\httpclient-4.5.13.jar",
+   "org\\apache\\httpcomponents\\httpcore\\4.4.13\\httpcore-4.4.13.jar",
+   "commons-codec\\commons-codec\\1.15\\commons-codec-1.15.jar",
+   "software\\amazon\\awssdk\\netty-nio-client\\2.20.38\\netty-nio-client-2.20.38.jar",
+   "io\\netty\\netty-codec-http\\4.1.86.Final\\netty-codec-http-4.1.86.Final.jar",
+   "io\\netty\\netty-codec-http2\\4.1.86.Final\\netty-codec-http2-4.1.86.Final.jar",
+   "io\\netty\\netty-codec\\4.1.86.Final\\netty-codec-4.1.86.Final.jar",
+   "io\\netty\\netty-transport\\4.1.86.Final\\netty-transport-4.1.86.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.86.Final\\netty-resolver-4.1.86.Final.jar",
+   "io\\netty\\netty-common\\4.1.86.Final\\netty-common-4.1.86.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.86.Final\\netty-buffer-4.1.86.Final.jar",
+   "io\\netty\\netty-handler\\4.1.86.Final\\netty-handler-4.1.86.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.86.Final\\netty-transport-native-unix-common-4.1.86.Final.jar",
+   "io\\netty\\netty-transport-classes-epoll\\4.1.86.Final\\netty-transport-classes-epoll-4.1.86.Final.jar",
+   "joda-time\\joda-time\\2.8.1\\joda-time-2.8.1.jar",
+   "commons-logging\\commons-logging\\1.2\\commons-logging-1.2.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-hadoop-ff451f5-CVE-2025-66566",
+  "component": "at.yawk.lz4:lz4-java",
+  "cve": "CVE-2025-66566",
+  "version": "1.9.0",
+  "fixed": "1.10.2",
+  "advisory": "summary: yawkat LZ4 Java has a possible information leak in Java safe decompressor\nyawkat LZ4 Java provides LZ4 compression for Java. Insufficient clearing of the output buffer in Java-based decompressor implementations in lz4-java 1.10.0 and earlier allows remote attackers to read previous buffer contents via crafted compressed input. In applications where the output buffer is reused without being cleared, this may lead to disclosure of sensitive data. JNI-based implementations are not affected. This vulnerability is fixed in 1.10.1.\naliases: GHSA-cmp6-m4wj-q63q",
+  "surface": "项目源码中存在获取或调用 Java 版安全解压器的调用点，例如出现 safeDecompressor 或 LZ4SafeDecompressor 符号。 | 项目源码中不存在对复用输出缓冲区做显式清零的操作（例如 Arrays.fill、缓冲区 clear、批量写零）。 | 项目代码在解压前后没有对将要复用的输出缓冲区执行清零操作。",
+  "usages": [
+   "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/io/compress/lz4/Lz4Decompressor.java:26  import net.jpountz.lz4.LZ4SafeDecompressor;",
+   "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/io/compress/lz4/Lz4Decompressor.java:49  private LZ4SafeDecompressor lz4Decompressor;",
+   "hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/io/compress/lz4/Lz4Decompressor.java:61  lz4Decompressor = lz4Factory.safeDecompressor();",
+   "hadoop-cloud-storage-project/hadoop-cos/src/main/java/org/apache/hadoop/fs/cosn/BufferPool.java:232  byteBuffer.clear();",
+   "hadoop-cloud-storage-project/hadoop-cos/src/main/java/org/apache/hadoop/fs/cosn/ByteBufferOutputStream.java:38  this.byteBuffer.clear();",
+   "hadoop-cloud-storage-project/hadoop-cos/src/main/java/org/apache/hadoop/fs/cosn/ByteBufferWrapper.java:74  this.byteBuffer.clear();",
+   "hadoop-cloud-storage-project/hadoop-huaweicloud/src/main/java/org/apache/hadoop/fs/obs/OBSCommonUtils.java:572  keysToDelete.clear();",
+   "hadoop-cloud-storage-project/hadoop-huaweicloud/src/main/java/org/apache/hadoop/fs/obs/OBSObjectBucketUtils.java:331  copyfutures.clear();"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "at\\yawk\\lz4\\lz4-java\\1.9.0\\lz4-java-1.9.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-pulsar-137df29-CVE-2024-51504",
+  "component": "org.apache.zookeeper:zookeeper",
+  "cve": "CVE-2024-51504",
+  "version": "3.9.2",
+  "fixed": "3.9.3",
+  "advisory": "summary: Apache ZooKeeper: Authentication bypass with IP-based authentication in Admin Server\nWhen using IPAuthenticationProvider in ZooKeeper Admin Server there is a possibility of Authentication Bypass by Spoofing -- this only impacts IP based authentication implemented in ZooKeeper Admin Server. Default configuration of client's IP address detection in IPAuthenticationProvider, which uses HTTP request headers, is weak and allows an attacker to bypass authentication via spoofing client's IP address in request headers. Default configuration honors X-Forwarded-For HTTP header to read client's IP address. X-Forwarded-For request header is mainly used by proxy servers to identify the client and can be easily spoofed by an attacker pretending that the request comes from a different IP address. Admin Server commands, such as snapshot and restore arbitrarily can be executed on successful exploitation which could potentially lead to information leakage or service availability issues. Users are recommended to upgrade to version 3.9.3, which fixes this issue.\naliases: BIT-zookeeper-2024-51504, GHSA-g93m-8x6h-g5gv",
+  "surface": "代码库的源码或配置中存在对 IPAuthenticationProvider 的引用（即启用了该 IP 认证实现）。 | 代码库的源码或配置中存在对 AdminServer 的引用（即启用了 Admin Server 组件）。 | 项目的源码或配置中出现了 IPAuthenticationProvider，即 Admin Server 的认证被设置为基于 IP 的实现。",
+  "usages": [
+   "conf/global_zookeeper.conf:34  admin.enableServer=true",
+   "conf/zookeeper.conf:34  admin.enableServer=true"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\zookeeper\\zookeeper\\3.9.2\\zookeeper-3.9.2.jar",
+   "org\\apache\\zookeeper\\zookeeper-jute\\3.9.2\\zookeeper-jute-3.9.2.jar",
+   "org\\apache\\yetus\\audience-annotations\\0.12.0\\audience-annotations-0.12.0.jar",
+   "io\\netty\\netty-handler\\4.1.105.Final\\netty-handler-4.1.105.Final.jar",
+   "io\\netty\\netty-common\\4.1.105.Final\\netty-common-4.1.105.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.105.Final\\netty-resolver-4.1.105.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.105.Final\\netty-buffer-4.1.105.Final.jar",
+   "io\\netty\\netty-transport\\4.1.105.Final\\netty-transport-4.1.105.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.105.Final\\netty-transport-native-unix-common-4.1.105.Final.jar",
+   "io\\netty\\netty-codec\\4.1.105.Final\\netty-codec-4.1.105.Final.jar",
+   "io\\netty\\netty-transport-native-epoll\\4.1.105.Final\\netty-transport-native-epoll-4.1.105.Final-linux-x86_64.jar",
+   "io\\netty\\netty-transport-classes-epoll\\4.1.105.Final\\netty-transport-classes-epoll-4.1.105.Final.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final.jar",
+   "io\\netty\\netty-tcnative-classes\\2.0.61.Final\\netty-tcnative-classes-2.0.61.Final.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final-linux-x86_64.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final-linux-aarch_64.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final-osx-x86_64.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final-osx-aarch_64.jar",
+   "io\\netty\\netty-tcnative-boringssl-static\\2.0.61.Final\\netty-tcnative-boringssl-static-2.0.61.Final-windows-x86_64.jar",
+   "org\\slf4j\\slf4j-api\\1.7.30\\slf4j-api-1.7.30.jar",
+   "ch\\qos\\logback\\logback-core\\1.2.13\\logback-core-1.2.13.jar",
+   "ch\\qos\\logback\\logback-classic\\1.2.13\\logback-classic-1.2.13.jar",
+   "commons-io\\commons-io\\2.11.0\\commons-io-2.11.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "apache-pulsar-5e6e6ce-CVE-2023-2976",
+  "component": "com.google.guava:guava",
+  "cve": "CVE-2023-2976",
+  "version": "31.0.1-jre",
+  "fixed": "32.0.0-jre",
+  "advisory": "summary: Use of temporary directory for file creation in `FileBackedOutputStream` in Guava\nUse of Java's default temporary directory for file creation in `FileBackedOutputStream` in Google Guava versions 1.0 to 31.1 on Unix systems and Android Ice Cream Sandwich allows other users and apps on the machine with access to the default Java temporary directory to be able to access the files created by the class.\n\nEven though the security vulnerability is fixed in version 32.0.0, we recommend using version 32.0.1 as version 32.0.0 breaks some functionality under Windows.\naliases: GHSA-7g45-4rm6-3mm3",
+  "surface": "项目源码中存在对 FileBackedOutputStream 的引用（类型声明、构造或方法调用）。 | 项目源码中存在 new FileBackedOutputStream(...) 形式的实例化调用，即真正触发以默认临时目录写盘。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "com\\google\\guava\\guava\\31.0.1-jre\\guava-31.0.1-jre.jar",
+   "com\\google\\guava\\failureaccess\\1.0.1\\failureaccess-1.0.1.jar",
+   "com\\google\\guava\\listenablefuture\\9999.0-empty-to-avoid-conflict-with-guava\\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+   "com\\google\\code\\findbugs\\jsr305\\3.0.2\\jsr305-3.0.2.jar",
+   "org\\checkerframework\\checker-qual\\3.12.0\\checker-qual-3.12.0.jar",
+   "com\\google\\errorprone\\error_prone_annotations\\2.7.1\\error_prone_annotations-2.7.1.jar",
+   "com\\google\\j2objc\\j2objc-annotations\\1.3\\j2objc-annotations-1.3.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "dubbo-qos-netty-4.1.25",
+  "component": "io.netty:netty-codec-http",
+  "cve": "io.netty:netty-codec-http",
+  "version": "4.1.104.Final",
+  "fixed": "4.1.108.Final",
+  "advisory": "summary: Netty HttpPostRequestDecoder can OOM\nNetty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. The `HttpPostRequestDecoder` can be tricked to accumulate data. While the decoder can store items on the disk if configured so, there are no limits to the number of fields the form can have, an attacher can send a chunked post consisting of many small fields that will be accumulated in the `bodyListHttpData` list. The decoder cumulates bytes in the `undecodedChunk` buffer until it can decode a field, this field can cumulate data without limits. This vulnerability is fixed in 4.1.108.Final.\naliases: GHSA-5jpm-x58v-624v",
+  "surface": "项目源码中存在对 HttpPostRequestDecoder（或其 HttpPostStandardRequestDecoder / HttpPostMultipartRequestDecoder 子类）的构造或使用。 | 项目源码中配置了服务端 HTTP 处理管线（包含 HttpServerCodec 或 HttpObjectAggregator），使远端请求体能到达该解码器。 | 项目源码中存在对 HttpPostRequestDecoder 或其子类的引用，说明该库的解码能力被项目使用。",
+  "usages": [
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/command/decoder/HttpCommandDecoder.java:26  import io.netty.handler.codec.http.multipart.HttpPostRequestDecoder;",
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/command/decoder/HttpCommandDecoder.java:56  HttpPostRequestDecoder httpPostRequestDecoder = new HttpPostRequestDecoder(request);",
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/QosProcessHandler.java:25  import io.netty.handler.codec.http.HttpObjectAggregator;",
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/QosProcessHandler.java:26  import io.netty.handler.codec.http.HttpServerCodec;",
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/QosProcessHandler.java:84  p.addLast(new HttpServerCodec());",
+   "dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/QosProcessHandler.java:85  p.addLast(new HttpObjectAggregator(1048576));"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\netty\\netty-codec-http\\4.1.104.Final\\netty-codec-http-4.1.104.Final.jar",
+   "io\\netty\\netty-common\\4.1.104.Final\\netty-common-4.1.104.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.104.Final\\netty-buffer-4.1.104.Final.jar",
+   "io\\netty\\netty-transport\\4.1.104.Final\\netty-transport-4.1.104.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.104.Final\\netty-resolver-4.1.104.Final.jar",
+   "io\\netty\\netty-codec\\4.1.104.Final\\netty-codec-4.1.104.Final.jar",
+   "io\\netty\\netty-handler\\4.1.104.Final\\netty-handler-4.1.104.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.104.Final\\netty-transport-native-unix-common-4.1.104.Final.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "easyexcel-CVE-2025-31672",
+  "component": "org.apache.poi:poi-ooxml",
+  "cve": "CVE-2025-31672",
+  "version": "5.2.5",
+  "fixed": "5.4.0",
+  "advisory": "summary: Apache POI: parsing OOXML based files (xlsx, docx, etc.), poi-ooxml could read unexpected data if underlying zip has duplicate zip entry names\nImproper Input Validation vulnerability in Apache POI. The issue affects the parsing of OOXML format files like xlsx, docx and pptx. These file formats are basically zip files and it is possible for malicious users to add zip entries with duplicate names (including the path) in the zip. In this case, products reading the affected file could read different data because 1 of the zip entries with the duplicate name is selected over another but different products may choose a different zip entry.\nThis issue affects Apache POI poi-ooxml before 5.4.0. poi-ooxml 5.4.0 has a check that throws an exception if zip entries with duplicate file names are found in the input file.\nUsers are recommended to upgrade to version poi-ooxml 5.4.0, which fixes the issue. Please read  https://poi.apache.org/security.html  for recommendations about how to use the POI libraries securely.\naliases: GHSA-gmg8-593g-7mv3",
+  "surface": "项目源码中存在把 OOXML 文件交给 POI 解析的调用点（例如以流或文件构造工作簿/文档/包对象的调用）。 | 项目源码中存在使用 poi-ooxml 解析 OOXML 文档的调用点或类型引用，例如 XSSFWorkbook、XWPFDocument、XMLSlideShow、OPCPackage、XSSFReader。 | 项目源码中没有在把文件交给 poi-ooxml 之前自行检查或消除重复 zip 条目名的代码。",
+  "usages": [
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:37  import org.apache.poi.openxml4j.opc.OPCPackage;",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:89  OPCPackage pkg = readOpcPackage(xlsxReadWorkbookHolder, decryptedStream);",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:188  private OPCPackage readOpcPackage(XlsxReadWorkbookHolder xlsxReadWorkbookHolder, InputStream decryptedStream)",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:191  return OPCPackage.open(xlsxReadWorkbookHolder.getFile());",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:195  return OPCPackage.open(decryptedStream);",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:197  return OPCPackage.open(xlsxReadWorkbookHolder.getInputStream());",
+   "easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/XlsxSaxAnalyser.java:209  return OPCPackage.open(tempFile, PackageAccess.READ);",
+   "easyexcel-core/src/main/java/com/alibaba/excel/context/WriteContextImpl.java:37  import org.apache.poi.openxml4j.opc.OPCPackage;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\poi\\poi-ooxml\\5.2.5\\poi-ooxml-5.2.5.jar",
+   "org\\apache\\poi\\poi\\5.2.5\\poi-5.2.5.jar",
+   "commons-codec\\commons-codec\\1.16.0\\commons-codec-1.16.0.jar",
+   "org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+   "com\\zaxxer\\SparseBitSet\\1.3\\SparseBitSet-1.3.jar",
+   "org\\apache\\poi\\poi-ooxml-lite\\5.2.5\\poi-ooxml-lite-5.2.5.jar",
+   "org\\apache\\xmlbeans\\xmlbeans\\5.2.0\\xmlbeans-5.2.0.jar",
+   "org\\apache\\commons\\commons-compress\\1.25.0\\commons-compress-1.25.0.jar",
+   "commons-io\\commons-io\\2.15.0\\commons-io-2.15.0.jar",
+   "com\\github\\virtuald\\curvesapi\\1.08\\curvesapi-1.08.jar",
+   "org\\apache\\logging\\log4j\\log4j-api\\2.21.1\\log4j-api-2.21.1.jar",
+   "org\\apache\\commons\\commons-collections4\\4.4\\commons-collections4-4.4.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "eladmin-freemarker-2.3.32",
+  "component": "org.freemarker:freemarker",
+  "cve": "org.freemarker:freemarker",
+  "version": "2.3.32",
+  "fixed": "2.3.35",
+  "advisory": "(no OSV record available; use the advisory quote below)",
+  "surface": "项目源码中存在调用 FreeMarker 模板加载 API（如 getTemplate 或等价入口）的调用点。 | 项目源码或配置中不存在将 localized lookup 配置项显式关闭的语句（如 setLocalizedLookup(false) 或 localized_lookup=false）。 | 项目源码或配置中没有把 FreeMarker 的 localized lookup 设置显式关闭。",
+  "usages": [
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:90  Template template = engine.getTemplate(\"admin/\" + templateName + \".ftl\");",
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:99  Template template = engine.getTemplate(\"front/\" + templateName + \".ftl\");",
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:117  Template template = engine.getTemplate(\"admin/\" + templateName + \".ftl\");",
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:131  Template template = engine.getTemplate(\"front/\" + templateName + \".ftl\");",
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:154  Template template = engine.getTemplate(\"admin/\" + templateName + \".ftl\");",
+   "eladmin-generator/src/main/java/me/zhengjie/utils/GenUtil.java:172  Template template = engine.getTemplate(\"front/\" + templateName + \".ftl\");",
+   "eladmin-system/src/main/java/me/zhengjie/modules/quartz/utils/ExecutionJob.java:127  Template template = engine.getTemplate(\"taskAlarm.ftl\");",
+   "eladmin-system/src/main/java/me/zhengjie/modules/system/service/impl/VerifyServiceImpl.java:54  Template template = engine.getTemplate(\"email.ftl\");"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\freemarker\\freemarker\\2.3.32\\freemarker-2.3.32.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "home-assistant-core-cd0e983-CVE-2023-38325",
+  "component": "cryptography",
+  "cve": "CVE-2023-38325",
+  "version": "41.0.1",
+  "fixed": "41.0.2",
+  "advisory": "The cryptography package before 41.0.2 for Python mishandles SSH certificates that have critical options.\naliases: GHSA-cf7p-gm2m-833m, PYSEC-2023-112",
+  "surface": "项目源码中存在使用 cryptography 处理 SSH 证书的调用点或配置项（而不仅是 SSH 密钥登录）。 | 项目源码中不存在对 SSH 证书 critical options 的显式过滤、拒绝或剥离逻辑。 | 项目源码中存在把 SSH 公钥/身份/私钥数据交给 cryptography 解析的调用点（即会走到 SSH 证书解析路径的 API 调用）。",
+  "usages": [
+   "homeassistant/components/aruba/device_tracker.py:91  ssh = pexpect.spawn(connect)",
+   "homeassistant/components/aruba/device_tracker.py:92  query = ssh.expect(",
+   "homeassistant/components/aruba/device_tracker.py:111  ssh.sendline(\"yes\")",
+   "homeassistant/components/aruba/device_tracker.py:112  ssh.expect(\"password:\")",
+   "homeassistant/components/aruba/device_tracker.py:122  ssh.sendline(self.password)",
+   "homeassistant/components/aruba/device_tracker.py:123  ssh.expect(\"#\")",
+   "homeassistant/components/aruba/device_tracker.py:124  ssh.sendline(\"show clients\")",
+   "homeassistant/components/aruba/device_tracker.py:125  ssh.expect(\"#\")"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "cryptography_41_0_1",
+   "black_24_2"
+  ]
+ },
+ {
+  "eid": "infiniflow-ragflow-5c955a3-CVE-2026-28804",
+  "component": "pypdf",
+  "cve": "CVE-2026-28804",
+  "version": "6.7.0",
+  "fixed": "6.8.0",
+  "advisory": "summary: pypdf: Inefficient decoding of ASCIIHexDecode streams\npypdf is a free and open-source pure-python PDF library. Prior to version 6.7.5, an attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires accessing a stream which uses the /ASCIIHexDecode filter. This issue has been patched in version 6.7.5.\naliases: GHSA-9m86-7pmv-2852, PYSEC-2026-3014",
+  "surface": "项目源码中存在构造 pypdf 解析入口（如 PdfReader）并把 PDF 字节或文件交给它的调用点。 | 项目源码中存在对 PDF 流内容做解码或取值的调用（如 extract_text、get_data、get_contents、decode_stream 之一）。 | 项目源码中存在对 /ASCIIHexDecode 过滤器的引用或解码路径调用。",
+  "usages": [
+   "deepdoc/parser/pdf_parser.py:36  from pypdf import PdfReader as pdf2_read",
+   "rag/app/presentation.py:23  from pypdf import PdfReader as pdf2_read",
+   "rag/utils/file_utils.py:24  import pypdf as PyPDF2",
+   "rag/utils/file_utils.py:192  pdf = PyPDF2.PdfReader(bio)",
+   "admin/client/ragflow_client.py:803  dataset_id = self._get_dataset_id(dataset_name)",
+   "admin/client/ragflow_client.py:819  dataset_id = self._get_dataset_id(dataset_name)",
+   "admin/client/ragflow_client.py:1155  dataset_id = self._get_dataset_id(dataset_name)",
+   "admin/client/ragflow_client.py:1195  dataset_id = self._get_dataset_id(dataset_name)"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "pypdf_6_7",
+   "cryptography_41_0_1"
+  ]
+ },
+ {
+  "eid": "infiniflow-ragflow-5c955a3-CVE-2026-31826",
+  "component": "pypdf",
+  "cve": "CVE-2026-31826",
+  "version": "6.7.0",
+  "fixed": "6.8.0",
+  "advisory": "summary: pypdf: manipulated stream length values can exhaust RAM\npypdf is a free and open-source pure-python PDF library. Prior to 6.8.0, an attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires parsing a content stream with a rather large /Length value, regardless of the actual data length inside the stream. This vulnerability is fixed in 6.8.0.\naliases: GHSA-hqmh-ppp3-xvm7, PYSEC-2026-3019",
+  "surface": "项目源码中存在调用 pypdf 解析 PDF 的导入或调用点。 | 项目源码中不存在针对 PDF 流长度声明值（/Length）的上限校验或截断逻辑。 | 项目源码中存在调用 pypdf 解析 PDF 内容流的代码路径。",
+  "usages": [
+   "deepdoc/parser/pdf_parser.py:36  from pypdf import PdfReader as pdf2_read",
+   "rag/app/presentation.py:23  from pypdf import PdfReader as pdf2_read",
+   "rag/utils/file_utils.py:24  import pypdf as PyPDF2",
+   "rag/utils/file_utils.py:192  pdf = PyPDF2.PdfReader(bio)",
+   "agent/component/agent_with_tools.py:172  _, fmt_msgs = message_fit_in(fmt_msgs, int(self.chat_mdl.max_length * 0.97))",
+   "agent/component/agent_with_tools.py:213  _, msg = message_fit_in([{\"role\": \"system\", \"content\": prompt}, *msg], int(self.chat_mdl.max_length * 0.97))",
+   "agent/component/agent_with_tools.py:257  _, msg = message_fit_in([{\"role\": \"system\", \"content\": prompt}, *msg], int(self.chat_mdl.max_length * 0.97))",
+   "agent/component/agent_with_tools.py:572  formated_refer = kb_prompt(retrievals, self.chat_mdl.max_length, True)"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "pypdf_6_7",
+   "cryptography_41_0_1"
+  ]
+ },
+ {
+  "eid": "infiniflow-ragflow-c68767a-CVE-2024-34069",
+  "component": "Werkzeug",
+  "cve": "CVE-2024-34069",
+  "version": "3.0.1",
+  "fixed": "3.0.3",
+  "advisory": "summary: Werkzeug's improper usage of a pathname and improper CSRF protection results in the remote command execution\nWerkzeug is a comprehensive WSGI web application library. The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger. This vulnerability is fixed in 3.0.3.\naliases: GHSA-2g68-c3qc-8985, PYSEC-2026-2043",
+  "surface": "项目源码中存在启用 Werkzeug 调试器的调用点或配置（出现 DebuggedApplication 或 use_debugger 开关）。 | 项目在启用调试器时打开了交互式执行控制台（出现 evalex 设置），使调试器具备执行任意代码的能力。 | 项目源码或配置中存在启用 Werkzeug 调试器的调用点或配置项（例如 DebuggedApplication、run_simple 的 use_debugger 开关或应用调试模式）。",
+  "usages": [
+   "api/ragflow_server.py:97  run_simple(hostname=HOST, port=HTTP_PORT, application=app, threaded=True, use_reloader=RuntimeConfig.DEBUG, use_debugger=RuntimeConfig.DEBUG)",
+   "api/ragflow_server.py:25  from werkzeug.serving import run_simple",
+   "rag/nlp/rag_tokenizer.py:402  tknzr = RagTokenizer(debug=True)",
+   "api/apps/canvas_app.py:105  assert isinstance(answer, partial)",
+   "api/apps/document_app.py:66  raise LookupError(\"Can't find this knowledgebase!\")",
+   "api/apps/document_app.py:79  raise RuntimeError(\"Exceed the maximum file number of a free user!\")",
+   "api/apps/document_app.py:87  raise RuntimeError(\"This type of file has not been supported yet!\")",
+   "api/apps/document_app.py:136  raise LookupError(\"Can't find this knowledgebase!\")"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "werkzeug_3_0_1"
+  ]
+ },
+ {
+  "eid": "jackrabbit-oak-CVE-2025-66516",
+  "component": "org.apache.tika:tika-core",
+  "cve": "CVE-2025-66516",
+  "version": "1.23",
+  "fixed": "3.2.2 (tika-core)",
+  "advisory": "summary: Apache Tika core, Apache Tika parsers, Apache Tika PDF parser module: Update to CVE-2025-54988 to expand scope of artifacts affected\nCritical XXE in Apache Tika tika-core (1.13-3.2.1), tika-pdf-module (2.0.0-3.2.1) and tika-parsers (1.13-1.28.5) modules on all platforms allows an attacker to carry out XML External Entity injection via a crafted XFA file inside of a PDF. \n\nThis CVE covers the same vulnerability as in CVE-2025-54988. However, this CVE expands the scope of affected packages in two ways. \n\nFirst, while the entrypoint for the vulnerability was the tika-parser-pdf-module as reported in CVE-2025-54988, the vulnerability and its fix were in tika-core. Users who upgraded the tika-parser-pdf-module but did not upgrade tika-core to >= 3.2.2 would still be vulnerable. \n\nSecond, the original report failed to mention that in the 1.x Tika releases, the PDFParser was in the \"org.apache.tika:tika-parsers\" module.\naliases: GHSA-f58c-gq56-vjjf",
+  "surface": "项目源码中存在使用上游 PDFParser 解析 PDF 的调用点。 | 项目源码或配置中不存在将上游 PDFParser 的 XFA 解析显式关闭的设置。 | 项目源码中存在对上游 Tika PDF 解析入口的符号引用（PDFParser、AutoDetectParser、PDFParserConfig 或 Tika）。",
+  "usages": [
+   "oak-http/src/main/java/org/apache/jackrabbit/oak/http/HtmlRepresentation.java:34  import org.apache.tika.metadata.TikaCoreProperties;",
+   "oak-http/src/main/java/org/apache/jackrabbit/oak/http/HtmlRepresentation.java:129  metadata.set(TikaCoreProperties.TITLE, title);",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/index/IndexCommand.java:81  public void checkTikaDependency() throws ClassNotFoundException {",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/index/IndexCommand.java:103  if (indexOpts.isReindex() && !opts.getCommonOpts().isHelpRequested() && !indexOpts.isIgnoreMissingTikaDep()) {",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/index/IndexCommand.java:105  checkTikaDependency();",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/plugins/tika/BinaryStats.java:38  private final TikaHelper tika;",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/plugins/tika/BinaryStats.java:46  this.tika = new TikaHelper(tikaConfig);",
+   "oak-run/src/main/java/org/apache/jackrabbit/oak/plugins/tika/TextExtractor.java:77  private TikaHelper tika;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\tika\\tika-core\\1.23\\tika-core-1.23.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "jeecg-CVE-2025-31672",
+  "component": "org.apache.poi:poi-ooxml",
+  "cve": "CVE-2025-31672",
+  "version": "5.2.5",
+  "fixed": "5.4.0",
+  "advisory": "summary: Apache POI: parsing OOXML based files (xlsx, docx, etc.), poi-ooxml could read unexpected data if underlying zip has duplicate zip entry names\nImproper Input Validation vulnerability in Apache POI. The issue affects the parsing of OOXML format files like xlsx, docx and pptx. These file formats are basically zip files and it is possible for malicious users to add zip entries with duplicate names (including the path) in the zip. In this case, products reading the affected file could read different data because 1 of the zip entries with the duplicate name is selected over another but different products may choose a different zip entry.\nThis issue affects Apache POI poi-ooxml before 5.4.0. poi-ooxml 5.4.0 has a check that throws an exception if zip entries with duplicate file names are found in the input file.\nUsers are recommended to upgrade to version poi-ooxml 5.4.0, which fixes the issue. Please read  https://poi.apache.org/security.html  for recommendations about how to use the POI libraries securely.\naliases: GHSA-gmg8-593g-7mv3",
+  "surface": "项目源码中存在把 OOXML 输入（xlsx/docx/pptx 等 zip 容器）交给 poi-ooxml 解析的调用点（如 OPCPackage、XSSFWorkbook、XWPFDocument、XMLSlideShow 等入口） | 项目源码中没有在交给 poi-ooxml 解析前对 zip 条目重名做检测或拒绝的逻辑（即应用层未额外拦截含重复条目名的输入） | 项目源码中存在把 OOXML 格式文件（xlsx/docx/pptx）交给该库解析的调用点。",
+  "usages": [
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/llm/document/TikaDocumentParser.java:17  import org.apache.poi.xslf.usermodel.XMLSlideShow;",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/llm/document/TikaDocumentParser.java:20  import org.apache.poi.xwpf.usermodel.XWPFDocument;",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/llm/document/TikaDocumentParser.java:174  try (XWPFDocument document = new XWPFDocument(inputStream)) {",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/llm/document/TikaDocumentParser.java:241  try (XMLSlideShow ppt = new XMLSlideShow(inputStream)) {",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/wordtpl/utils/WordTplUtils.java:62  XWPFDocument doc = new XWPFDocument();",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/wordtpl/utils/WordTplUtils.java:103  private static void renderHeaderAndFooter(AigcWordTemplate template, XWPFDocument doc) {",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/wordtpl/utils/WordTplUtils.java:175  private void renderDocumentBody(XWPFDocument doc, AigcWordTemplate template) {",
+   "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/src/main/java/org/jeecg/modules/airag/wordtpl/utils/WordTplUtils.java:343  XWPFDocument xwpfDocument = new XWPFDocument(wordFileIs);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\poi\\poi-ooxml\\5.2.5\\poi-ooxml-5.2.5.jar",
+   "org\\apache\\poi\\poi\\5.2.5\\poi-5.2.5.jar",
+   "commons-codec\\commons-codec\\1.16.0\\commons-codec-1.16.0.jar",
+   "org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+   "com\\zaxxer\\SparseBitSet\\1.3\\SparseBitSet-1.3.jar",
+   "org\\apache\\poi\\poi-ooxml-lite\\5.2.5\\poi-ooxml-lite-5.2.5.jar",
+   "org\\apache\\xmlbeans\\xmlbeans\\5.2.0\\xmlbeans-5.2.0.jar",
+   "org\\apache\\commons\\commons-compress\\1.25.0\\commons-compress-1.25.0.jar",
+   "commons-io\\commons-io\\2.15.0\\commons-io-2.15.0.jar",
+   "com\\github\\virtuald\\curvesapi\\1.08\\curvesapi-1.08.jar",
+   "org\\apache\\logging\\log4j\\log4j-api\\2.21.1\\log4j-api-2.21.1.jar",
+   "org\\apache\\commons\\commons-collections4\\4.4\\commons-collections4-4.4.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "jeecg-commons-fileupload-1.5",
+  "component": "commons-fileupload:commons-fileupload",
+  "cve": "commons-fileupload:commons-fileupload",
+  "version": "1.5",
+  "fixed": "1.6.0",
+  "advisory": "summary: Apache Commons FileUpload, Apache Commons FileUpload: FileUpload DoS via part headers\nAllocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.\n\nThis issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.\n\nUsers are recommended to upgrade to versions 1.6 or 2.0.0-M4, which fix the issue.\naliases: GHSA-vv7r-c36w-3prj",
+  "surface": "项目源码中存在把请求内容交给该库 multipart 解析入口处理的调用点（代码里出现该库的解析类或其解析器实例）。 | 项目没有对该库设置任何显式的请求体/单文件/part 头部大小上限（未调用该库的上限设置方法，配置文件中也没有对应上限配置项）。 | 项目源码中存在把 multipart 请求交给 Apache Commons FileUpload 解析的调用点或配置项。",
+  "usages": [
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:14  public class FileUploadDTO implements Serializable {",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:26  public FileUploadDTO(){",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:36  public FileUploadDTO(MultipartFile file,String bizPath,String uploadType){",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:49  public FileUploadDTO(MultipartFile file,String bizPath,String uploadType,String customBucket){",
+   "jeecg-boot/jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/util/HttpFileToMultipartFileUtil.java:5  import org.apache.commons.fileupload.disk.DiskFileItemFactory;",
+   "jeecg-boot/jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/util/HttpFileToMultipartFileUtil.java:83  FileItemFactory factory = new DiskFileItemFactory();"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "commons-fileupload\\commons-fileupload\\1.5\\commons-fileupload-1.5.jar",
+   "commons-io\\commons-io\\2.11.0\\commons-io-2.11.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "jeecg-commons-lang-2.6",
+  "component": "commons-lang:commons-lang",
+  "cve": "commons-lang:commons-lang",
+  "version": "2.6",
+  "fixed": "none on the 2.x line; the fix exists only in commons-lang3 3.18.0",
+  "advisory": "summary: Apache Commons Lang, Apache Commons Lang: ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs\nUncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a \nStackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.\naliases: GHSA-j288-q9x7-2f5v",
+  "surface": "项目源码中存在对 ClassUtils.getClass(...) 的调用点 | 项目源码中存在把类名交给 ClassUtils.getClass(...) 的调用点。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "commons-lang\\commons-lang\\2.6\\commons-lang-2.6.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "jeecg-freemarker-2.3.34",
+  "component": "org.freemarker:freemarker",
+  "cve": "org.freemarker:freemarker",
+  "version": "2.3.32",
+  "fixed": "2.3.35",
+  "advisory": "(no OSV record available; use the advisory quote below)",
+  "surface": "项目源码里存在把 locale 交给 FreeMarker 模板加载/环境设置的调用（getTemplate 或 setLocale 形式的调用点） | 项目源码中没有显式关闭 localized lookup（不存在 setLocalizedLookup(false) 这样的调用） | 项目源码中存在调用 FreeMarker 模板加载入口的调用点（Configuration.getTemplate，或先 Configuration.setLocale 再取模板，或自定义 TemplateLoader）。",
+  "usages": [
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:70  Template mytpl = TPL_CONFIG.getTemplate(tplName, \"UTF-8\");",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:97  Template mytpl = TPL_CONFIG.getTemplate(tplName, ENCODE);",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:132  Template mytpl = SQL_CONFIG.getTemplate(sqlUnderline + tplContent.hashCode(), ENCODE);",
+   "jeecg-boot/jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/service/impl/SysBaseApiImpl.java:1561  Template template = configuration.getTemplate(url.substring(url.lastIndexOf(\"/\")));",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:3  import freemarker.cache.StringTemplateLoader;",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:43  private static StringTemplateLoader stringTemplateLoader = new StringTemplateLoader();",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:52  SQL_CONFIG.setTemplateLoader(stringTemplateLoader);",
+   "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/dynamic/db/FreemarkerParseFactory.java:129  if (stringTemplateLoader.findTemplateSource(sqlUnderline + tplContent.hashCode()) == null) {"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\freemarker\\freemarker\\2.3.32\\freemarker-2.3.32.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "jeecgboot-CVE-2026-75140",
+  "component": "org.jsoup:jsoup",
+  "cve": "CVE-2026-75140",
+  "version": "1.22.2",
+  "fixed": "1.23.2",
+  "advisory": "summary: jsoup Uncontrolled Resource Consumption in XmlTreeBuilder\njsoup through 1.23.2, fixed in commit 862ba2f, contains an uncontrolled resource consumption vulnerability in XmlTreeBuilder that allows remote attackers to exhaust JVM heap memory by supplying a deeply nested XML document with uniquely-namespaced elements. The builder copies the entire inherited namespace map on every start element, causing quadratic time and memory complexity, which attackers can exploit to trigger an OutOfMemoryError and terminate the application.\naliases: GHSA-65r4-943x-97jj",
+  "surface": "项目源码中存在把文档交给 jsoup XML 解析路径的调用点或符号引用（Parser.xmlParser / XmlTreeBuilder / parseXml 之一），即存在能触达 XmlTreeBuilder 的解析入口。 | 项目源码中存在使用 XML 解析模式调用 jsoup 的调用点，即引用到 XmlTreeBuilder 或 xmlParser。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\jsoup\\jsoup\\1.22.2\\jsoup-1.22.2.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "keycloak-keycloak-731414e-CVE-2019-17571",
+  "component": "log4j:log4j",
+  "cve": "CVE-2019-17571",
+  "version": "1.2.17",
+  "fixed": "unknown",
+  "advisory": "Included in Log4j 1.2 is a SocketServer class that is vulnerable to deserialization of untrusted data which can be exploited to remotely execute arbitrary code when combined with a deserialization gadget when listening to untrusted network traffic for log data. This affects Log4j versions up to 1.2 up to 1.2.17.\naliases: GHSA-2qrg-x229-3v8q",
+  "surface": "项目源码中存在引用 SocketServer 或 SocketNode 的调用点或配置项，即项目确实使用了该库的网络日志接收组件。 | 项目源码中实例化或启动了 org.apache.log4j.net.SocketServer 或 org.apache.log4j.net.SimpleSocketServer，或直接引用了 org.apache.log4j.net.Soc",
+  "usages": [
+   "services/src/main/java/org/keycloak/services/logging/SocketServerBridge.java:3  import org.apache.log4j.net.SimpleSocketServer;",
+   "services/src/main/java/org/keycloak/services/logging/SocketServerBridge.java:9  public final class SocketServerBridge {",
+   "services/src/main/java/org/keycloak/services/logging/SocketServerBridge.java:11  private SocketServerBridge() {",
+   "services/src/main/java/org/keycloak/services/logging/SocketServerBridge.java:14  public static SimpleSocketServer start(int port, String configFile) throws Exception {",
+   "services/src/main/java/org/keycloak/services/logging/SocketServerBridge.java:15  SimpleSocketServer server = new SimpleSocketServer(port, configFile);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "log4j\\log4j\\1.2.17\\log4j-1.2.17.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "kylin-commons-lang-2.6",
+  "component": "commons-lang:commons-lang",
+  "cve": "commons-lang:commons-lang",
+  "version": "2.6",
+  "fixed": "no fix on the 2.x line; org.apache.commons:commons-lang3 3.18.0",
+  "advisory": "summary: Apache Commons Lang, Apache Commons Lang: ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs\nUncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a \nStackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.\naliases: GHSA-j288-q9x7-2f5v",
+  "surface": "项目自身源码中存在把字符串交给 ClassUtils.getClass(...) 处理的调用点 | 被测代码的源码中存在调用 ClassUtils.getClass(...) 的方法调用表达式",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "commons-lang\\commons-lang\\2.6\\commons-lang-2.6.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "kylin-freemarker-2.3.31",
+  "component": "org.freemarker:freemarker",
+  "cve": "org.freemarker:freemarker",
+  "version": "2.3.31",
+  "fixed": "2.3.35",
+  "advisory": "(no OSV record available; use the advisory quote below)",
+  "surface": "项目源码或配置文件中不存在把 localized lookup 显式关闭的调用或配置项（即沿用默认的启用状态）。 | 项目源码中存在把 locale 作为参数交给该库模板获取或本地化设置的调用点（例如调用该库的模板获取接口并传入 Locale）。 | 项目源码中存在把 locale 参数一路交给 FreeMarker 模板获取的调用点（带 locale 的 getTemplate 调用或对配置对象 setLocale 的调用）。",
+  "usages": [
+   "src/core-common/src/main/java/org/apache/kylin/common/mail/MailNotificationCreator.java:66  public static Template getTemplate(String templateName) throws IOException {",
+   "src/core-common/src/main/java/org/apache/kylin/common/mail/MailNotificationCreator.java:67  return configuration.getTemplate(templateName + \".ftl\");",
+   "src/core-job/src/main/java/org/apache/kylin/job/mail/JobMailUtil.java:117  .getTemplate(notificationType.getCorrespondingTemplateName());",
+   "src/core-metadata/src/main/java/org/apache/kylin/metadata/sourceusage/mail/SourceUsageMailUtil.java:65  .getTemplate(notificationType.getCorrespondingTemplateName());"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\freemarker\\freemarker\\2.3.31\\freemarker-2.3.31.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "kylin-log4j-core-2.18.0",
+  "component": "org.apache.logging.log4j:log4j-core",
+  "cve": "org.apache.logging.log4j:log4j-core",
+  "version": "2.18.0",
+  "fixed": "2.25.4",
+  "advisory": "summary: Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters\nApache Log4j Core's  XmlLayout https://logging.apache.org/log4j/2.x/manual/layouts.html#XmlLayout , in versions up to and including 2.25.3, fails to sanitize characters forbidden by the  XML 1.0 specification https://www.w3.org/TR/xml/#charsets  producing invalid XML output whenever a log message or MDC value contains such characters.\n\nThe impact depends on the StAX implementation in use:\n\n  *  JRE built-in StAX: Forbidden characters are silently written to the output, producing malformed XML. Conforming parsers must reject such documents with a fatal error, which may cause downstream log-processing systems to drop the affected records.\n  *  Alternative StAX implementations (e.g.,  Woodstox https://github.com/FasterXML/woodstox , a transitive dependency of the Jackson XML Dataformat module): An exception is thrown during the logging call, and the log event is never delivered to its intended appender, only to Log4j's internal status logger.\n\n\nUsers are advised to upgrade to Apache Log4j Core 2.25.4, which corrects this issue by sanitizing forbidden characters before XML output.\naliases: GHSA-3pxv-7cmr-fjr4",
+  "surface": "项目里存在把日志事件交给 XmlLayout 渲染的调用点或配置项（代码中构造 XmlLayout，或日志配置文件里声明 XmlLayout 布局）。 | 项目的源码或日志配置中引用了 XmlLayout（作为布局类或配置中的 layout 类型）。 | 项目源码中存在通过 log4j Logger 输出日志事件的调用点。",
+  "usages": [
+   "src/common-server/src/main/java/org/apache/kylin/rest/advice/BaseExceptionHandler.java:24  import org.slf4j.Logger;",
+   "src/common-server/src/main/java/org/apache/kylin/rest/advice/BaseExceptionHandler.java:25  import org.slf4j.LoggerFactory;",
+   "src/common-server/src/main/java/org/apache/kylin/rest/advice/BaseExceptionHandler.java:35  private static final Logger logger = LoggerFactory.getLogger(BaseExceptionHandler.class);",
+   "src/common-server/src/main/java/org/apache/kylin/rest/controller/DashboardController.java:26  import org.slf4j.Logger;",
+   "src/common-server/src/main/java/org/apache/kylin/rest/controller/DashboardController.java:27  import org.slf4j.LoggerFactory;",
+   "src/common-server/src/main/java/org/apache/kylin/rest/controller/DashboardController.java:39  public static final Logger logger = LoggerFactory.getLogger(DashboardController.class);",
+   "src/common-server/src/main/java/org/apache/kylin/rest/controller/NBasicController.java:114  import org.slf4j.Logger;",
+   "src/common-server/src/main/java/org/apache/kylin/rest/controller/NBasicController.java:115  import org.slf4j.LoggerFactory;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\logging\\log4j\\log4j-core\\2.18.0\\log4j-core-2.18.0.jar",
+   "org\\apache\\logging\\log4j\\log4j-api\\2.18.0\\log4j-api-2.18.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "kylin-snakeyaml-1.32",
+  "component": "org.yaml:snakeyaml",
+  "cve": "org.yaml:snakeyaml",
+  "version": "1.32",
+  "fixed": "2.0",
+  "advisory": "summary: Remote Code execution in SnakeYAML\nSnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization. Deserializing yaml content provided by an attacker can lead to remote code execution. We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization. We recommend upgrading to version 2.0 and beyond.\naliases: GHSA-mjmj-j48q-9wg2",
+  "surface": "项目源码中存在直接实例化 Constructor 并交给 Yaml 使用的调用点。 | 项目源码中不存在使用 SafeConstructor 来限制反序列化类型的代码。 | 项目源码中存在通过 new Constructor(...) 构造该库反序列化器并交给 Yaml 使用的调用点。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\yaml\\snakeyaml\\1.32\\snakeyaml-1.32.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "linkis-CVE-2025-31672",
+  "component": "org.apache.poi:poi-ooxml",
+  "cve": "CVE-2025-31672",
+  "version": "5.2.5",
+  "fixed": "5.4.0",
+  "advisory": "summary: Apache POI: parsing OOXML based files (xlsx, docx, etc.), poi-ooxml could read unexpected data if underlying zip has duplicate zip entry names\nImproper Input Validation vulnerability in Apache POI. The issue affects the parsing of OOXML format files like xlsx, docx and pptx. These file formats are basically zip files and it is possible for malicious users to add zip entries with duplicate names (including the path) in the zip. In this case, products reading the affected file could read different data because 1 of the zip entries with the duplicate name is selected over another but different products may choose a different zip entry.\nThis issue affects Apache POI poi-ooxml before 5.4.0. poi-ooxml 5.4.0 has a check that throws an exception if zip entries with duplicate file names are found in the input file.\nUsers are recommended to upgrade to version poi-ooxml 5.4.0, which fixes the issue. Please read  https://poi.apache.org/security.html  for recommendations about how to use the POI libraries securely.\naliases: GHSA-gmg8-593g-7mv3",
+  "surface": "项目源码中存在把 OOXML 格式文件交给 poi-ooxml 解析入口的调用点。 | 项目在把输入文件交给 poi-ooxml 解析前，没有对 zip 条目名做重复检测或拒绝重复条目的处理。 | 项目源码中存在从输入流或文件读取 OOXML 文档对象的 POI 调用点（而非仅创建新文档）",
+  "usages": [
+   "linkis-public-enhancements/linkis-jobhistory/src/main/java/org/apache/linkis/jobhistory/util/JobhistoryUtils.java:31  import org.apache.poi.xssf.usermodel.XSSFWorkbook;",
+   "linkis-public-enhancements/linkis-jobhistory/src/main/java/org/apache/linkis/jobhistory/util/JobhistoryUtils.java:64  Workbook workbook = new XSSFWorkbook();",
+   "linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/am/manager/DefaultEMNodeManager.java:30  import org.apache.linkis.manager.exception.NodeInstanceDuplicateException;",
+   "linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/am/manager/DefaultEMNodeManager.java:70  } catch (NodeInstanceDuplicateException e) {",
+   "linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/rm/external/yarn/YarnResourceRequester.java:394  public JsonNode parseJsonWithDuplicatesToJsonNode(String json) throws IOException {",
+   "linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/rm/external/yarn/YarnResourceRequester.java:553  jsonNode = parseJsonWithDuplicatesToJsonNode(entityString);",
+   "linkis-computation-governance/linkis-manager/linkis-manager-persistence/src/main/java/org/apache/linkis/manager/dao/NodeManagerMapper.java:25  import org.springframework.dao.DuplicateKeyException;",
+   "linkis-computation-governance/linkis-manager/linkis-manager-persistence/src/main/java/org/apache/linkis/manager/dao/NodeManagerMapper.java:32  void addNodeInstance(PersistenceNode node) throws DuplicateKeyException;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\poi\\poi-ooxml\\5.2.5\\poi-ooxml-5.2.5.jar",
+   "org\\apache\\poi\\poi\\5.2.5\\poi-5.2.5.jar",
+   "commons-codec\\commons-codec\\1.16.0\\commons-codec-1.16.0.jar",
+   "org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+   "com\\zaxxer\\SparseBitSet\\1.3\\SparseBitSet-1.3.jar",
+   "org\\apache\\poi\\poi-ooxml-lite\\5.2.5\\poi-ooxml-lite-5.2.5.jar",
+   "org\\apache\\xmlbeans\\xmlbeans\\5.2.0\\xmlbeans-5.2.0.jar",
+   "org\\apache\\commons\\commons-compress\\1.25.0\\commons-compress-1.25.0.jar",
+   "commons-io\\commons-io\\2.15.0\\commons-io-2.15.0.jar",
+   "com\\github\\virtuald\\curvesapi\\1.08\\curvesapi-1.08.jar",
+   "org\\apache\\logging\\log4j\\log4j-api\\2.21.1\\log4j-api-2.21.1.jar",
+   "org\\apache\\commons\\commons-collections4\\4.4\\commons-collections4-4.4.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "mall-CVE-2026-89407",
+  "component": "com.fasterxml.jackson.core:jackson-core",
+  "cve": "CVE-2026-89407",
+  "version": "2.21.5",
+  "fixed": "2.21.7 for the 2.21.x line (2.18.11 / 2.22.3 for the other lines)",
+  "advisory": "summary: jackson-core: quadratic backtracking in NumberInput.PATTERN_FLOAT via looksLikeValidNumber() enables ReDoS\nNumberInput.looksLikeValidNumber() in FasterXML jackson-core pre-validates \"stringified numbers\" with two regular expressions: PATTERN_FLOAT ([+-]?[0-9]*[\\.]?[0-9]+([eE][+-]?[0-9]+)?), present since 2.17.0, and PATTERN_FLOAT_TRAILING_DOT, added in 2.17.2. PATTERN_FLOAT places adjacent quantifiers over the same character class -- an optional [0-9]* run, an optional dot, then a required [0-9]+ run -- so input that ultimately fails to match forces Java's backtracking engine to retry every possible split point of the digit run. \n\n\n\nMatching cost therefore grows with the square of the input length. \n\n\n\nAn attacker who can supply JSON that an application deserializes into a numeric target type reaches this method through jackson-databind's default String-to-number coercion (StdDeserializer and NumberDeserializers for BigDecimal, BigInteger, Double and Float). \n\n\n\nBecause StreamReadConstraints.maxStringLength defaults to 20,000,000 characters, no constraint bounds the input before it reaches the regex. \n\n\n\nTesting by the reporter confirmed O(n^2) growth across five consecutive input-size doublings, with a single 160,000-character string consuming roughly 74 seconds in one call; a small number of concurrent requests of ordinary body size can therefore exhaust a server's r",
+  "surface": "项目源码中至少存在一处把 JSON 反序列化为 BigDecimal、BigInteger、Double 或 Float 的数值目标类型的位置（即存在走 String-to-number 强制转换的落点）。 | 项目源码与构建/配置文件里没有出现 StreamReadConstraints 或 maxStringLength，即没有把该路径上的字符串长度上限收紧到默认 20,000,000 以下。 | 项目自有源码中存在把 JSON 反序列化到数值类型（BigDecimal / BigInteger / Double / Float 等）目标的调用点或字段声明，从而使 jackson-databind 的默认字符串转数值强转路径会被走到。",
+  "usages": [
+   "mall-admin/src/main/java/com/macro/mall/dto/OmsMoneyInfoParam.java:7  import java.math.BigDecimal;",
+   "mall-admin/src/main/java/com/macro/mall/dto/OmsMoneyInfoParam.java:19  private BigDecimal freightAmount;",
+   "mall-admin/src/main/java/com/macro/mall/dto/OmsMoneyInfoParam.java:21  private BigDecimal discountAmount;",
+   "mall-admin/src/main/java/com/macro/mall/dto/OmsUpdateStatusParam.java:7  import java.math.BigDecimal;",
+   "mall-admin/src/main/java/com/macro/mall/dto/OmsUpdateStatusParam.java:21  private BigDecimal returnAmount;",
+   "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java:5  import java.math.BigDecimal;",
+   "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java:21  private BigDecimal price;",
+   "mall-mbg/src/main/java/com/macro/mall/model/OmsCartItem.java:99  public BigDecimal getPrice() {"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.21.5\\jackson-core-2.21.5.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "mall-swarm-CVE-2026-89407",
+  "component": "com.fasterxml.jackson.core:jackson-core",
+  "cve": "CVE-2026-89407",
+  "version": "2.21.5",
+  "fixed": "2.21.7 for the 2.21.x line (2.18.11 / 2.22.3 for the others)",
+  "advisory": "summary: jackson-core: quadratic backtracking in NumberInput.PATTERN_FLOAT via looksLikeValidNumber() enables ReDoS\nNumberInput.looksLikeValidNumber() in FasterXML jackson-core pre-validates \"stringified numbers\" with two regular expressions: PATTERN_FLOAT ([+-]?[0-9]*[\\.]?[0-9]+([eE][+-]?[0-9]+)?), present since 2.17.0, and PATTERN_FLOAT_TRAILING_DOT, added in 2.17.2. PATTERN_FLOAT places adjacent quantifiers over the same character class -- an optional [0-9]* run, an optional dot, then a required [0-9]+ run -- so input that ultimately fails to match forces Java's backtracking engine to retry every possible split point of the digit run. \n\n\n\nMatching cost therefore grows with the square of the input length. \n\n\n\nAn attacker who can supply JSON that an application deserializes into a numeric target type reaches this method through jackson-databind's default String-to-number coercion (StdDeserializer and NumberDeserializers for BigDecimal, BigInteger, Double and Float). \n\n\n\nBecause StreamReadConstraints.maxStringLength defaults to 20,000,000 characters, no constraint bounds the input before it reaches the regex. \n\n\n\nTesting by the reporter confirmed O(n^2) growth across five consecutive input-size doublings, with a single 160,000-character string consuming roughly 74 seconds in one call; a small number of concurrent requests of ordinary body size can therefore exhaust a server's r",
+  "surface": "项目源码中存在把 JSON 文本交给该库反序列化的调用点（如 readValue/convertValue/treeToValue/readTree 或 ObjectMapper 的使用）。 | 项目代码中出现 BigDecimal、BigInteger、Double 或 Float 作为反序列化目标类型或字段类型，即反序列化目标可接收数值。 | 项目源码或配置中没有对 maxStringLength 设置上限（即没有覆盖 StreamReadConstraints 的默认 20,000,000 字符上限）。",
+  "usages": [
+   "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:5  import com.fasterxml.jackson.databind.ObjectMapper;",
+   "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:44  ObjectMapper objectMapper = new ObjectMapper();",
+   "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java:47  objectMapper.activateDefaultTyping(LaissezFaireSubTypeValidator.instance, ObjectMapper.DefaultTyping.NON_FINAL);",
+   "mall-portal/src/main/java/com/macro/mall/portal/config/JacksonConfig.java:4  import com.fasterxml.jackson.databind.ObjectMapper;",
+   "mall-portal/src/main/java/com/macro/mall/portal/config/JacksonConfig.java:9  import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;",
+   "mall-portal/src/main/java/com/macro/mall/portal/config/JacksonConfig.java:21  @ConditionalOnMissingBean(ObjectMapper.class)",
+   "mall-portal/src/main/java/com/macro/mall/portal/config/JacksonConfig.java:22  public ObjectMapper jacksonObjectMapper(Jackson2ObjectMapperBuilder builder) {",
+   "mall-portal/src/main/java/com/macro/mall/portal/config/JacksonConfig.java:23  ObjectMapper objectMapper = builder.createXmlMapper(false).build();"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.21.5\\jackson-core-2.21.5.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "manifoldcf-CVE-2025-66516",
+  "component": "org.apache.tika:tika-core",
+  "cve": "CVE-2025-66516",
+  "version": "1.23",
+  "fixed": "3.2.2 (tika-core)",
+  "advisory": "summary: Apache Tika core, Apache Tika parsers, Apache Tika PDF parser module: Update to CVE-2025-54988 to expand scope of artifacts affected\nCritical XXE in Apache Tika tika-core (1.13-3.2.1), tika-pdf-module (2.0.0-3.2.1) and tika-parsers (1.13-1.28.5) modules on all platforms allows an attacker to carry out XML External Entity injection via a crafted XFA file inside of a PDF. \n\nThis CVE covers the same vulnerability as in CVE-2025-54988. However, this CVE expands the scope of affected packages in two ways. \n\nFirst, while the entrypoint for the vulnerability was the tika-parser-pdf-module as reported in CVE-2025-54988, the vulnerability and its fix were in tika-core. Users who upgraded the tika-parser-pdf-module but did not upgrade tika-core to >= 3.2.2 would still be vulnerable. \n\nSecond, the original report failed to mention that in the 1.x Tika releases, the PDFParser was in the \"org.apache.tika:tika-parsers\" module.\naliases: GHSA-f58c-gq56-vjjf",
+  "surface": "项目源码中存在把 PDF 字节流交给 Tika 解析入口的调用点或字段引用（出现 PDFParser / AutoDetectParser / Tika 解析 API 标识符）。 | 项目源码或构建配置中存在将 PDF 交给 Tika PDF 解析入口（PDFParser、AutoDetectParser 或 tika-parser-pdf 模块）的引用或调用点。 | 项目源码或配置中不存在禁用 XML 外部实体解析的防护设置（如 disallow-doctype-decl、external-general-entities、ACCESS_EXTERNAL_DTD、FEATURE_SECURE_PROCE",
+  "usages": [
+   "connectors/amazons3/connector/src/main/java/org/apache/manifoldcf/crawler/connectors/amazons3/AmazonS3Connector.java:55  import org.apache.tika.Tika;",
+   "connectors/amazons3/connector/src/main/java/org/apache/manifoldcf/crawler/connectors/amazons3/AmazonS3Connector.java:57  import org.apache.tika.parser.AutoDetectParser;",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaConfig.java:25  public class TikaConfig {",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaExtractor.java:28  import org.apache.tika.exception.TikaException;",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaParser.java:29  import org.apache.tika.parser.AutoDetectParser;",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaParser.java:47  parser = new AutoDetectParser();",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaParser.java:52  parser = new AutoDetectParser(conf);",
+   "connectors/tika/connector/src/main/java/org/apache/manifoldcf/agents/transformation/tika/TikaParser.java:60  Map<MediaType, Parser> parsers = ((AutoDetectParser) parser).getParsers();"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\tika\\tika-core\\1.23\\tika-core-1.23.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "mitmproxy-mitmproxy-0ace627-CVE-2023-30861",
+  "component": "flask",
+  "cve": "CVE-2023-30861",
+  "version": "1.0.2",
+  "fixed": "1.1.1",
+  "advisory": "summary: Flask vulnerable to possible disclosure of permanent session cookie due to missing Vary: Cookie header\nFlask is a lightweight WSGI web application framework. When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by the proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `session` cookie to other clients. The severity depends on the application's use of the session and the proxy's behavior regarding cookies. The risk depends on all these conditions being met.\n\n1. The application must be hosted behind a caching proxy that does not strip cookies or ignore responses with cookies.\n2. The application sets `session.permanent = True`\n3. The application does not access or modify the session at any point during a request.\n4. `SESSION_REFRESH_EACH_REQUEST` enabled (the default).\n5. The application does not set a `Cache-Control` header to indicate that a page is private or should not be cached.\n\nThis happens because vulnerable versions of Flask only set the `Vary: Cookie` header when the session is accessed or modified, not when it is refreshed (re-sent to update the expiration) without being accessed or modified. This issue has been fixed in versions 2.3.2 and 2.2.5.\naliases: GHSA-m2qf-hxjv-5gpq, PYSEC-2023-62",
+  "surface": "项目源码中存在把 session 标记为永久（置为 True）的赋值语句。 | 项目源码中不存在对 session 的读取或修改调用（即请求处理过程中从不触碰 session 内容），才会走「仅刷新」分支。 | 项目源码中存在把 session.permanent 设为 True 的赋值语句",
+  "usages": [],
+  "mode": "discover",
+  "lang": "python",
+  "pypath": [
+   "flask_1_0_2",
+   "werkzeug_3_0_1"
+  ]
+ },
+ {
+  "eid": "mitmproxy-mitmproxy-3214581-CVE-2020-8927",
+  "component": "Brotli",
+  "cve": "CVE-2020-8927",
+  "version": "0.6.0",
+  "fixed": "1.0",
+  "advisory": "A buffer overflow exists in the Brotli library versions prior to 1.0.8 where an attacker controlling the input length of a \"one-shot\" decompression request to a script can trigger a crash, which happens when copying over chunks of data larger than 2 GiB. It is recommended to update your Brotli library to 1.0.8 or later. If one cannot update, we recommend to use the \"streaming\" API as opposed to the \"one-shot\" API, and impose chunk size limits.\naliases: BIT-brotli-2020-8927, BIT-dotnet-2020-8927, BIT-dotnet-sdk-2020-8927, BIT-powershell-2020-8927, CVE-2020-36846, GHSA-5v8v-66v8-mwm7, GO-2025-3726, PYSEC-2020-29",
+  "surface": "项目源码中存在调用 Brotli 单次（one-shot）解压 API 的调用点。 | 项目在把数据交给该解压调用点之前，不存在对输入长度的上限或分块大小限制。 | 项目源码或构建文件中存在对 Brotli 库的依赖或导入声明。",
+  "usages": [
+   "mitmproxy/net/encoding.py:171  return brotli.decompress(content)",
+   "mitmproxy/net/udp.py:18  MAX_DATAGRAM_SIZE = 65535 - 20",
+   "mitmproxy/net/udp.py:129  assert len(data) <= MAX_DATAGRAM_SIZE",
+   "mitmproxy/net/udp.py:150  assert n >= MAX_DATAGRAM_SIZE",
+   "mitmproxy/proxy/layer.py:30  MAX_LOG_STATEMENT_SIZE = 512",
+   "mitmproxy/proxy/layer.py:104  if len(message) > MAX_LOG_STATEMENT_SIZE:",
+   "mitmproxy/proxy/layer.py:105  message = message[:MAX_LOG_STATEMENT_SIZE] + \"…\"",
+   "mitmproxy/net/encoding.py:11  import brotli"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "brotli_0_6_0"
+  ]
+ },
+ {
+  "eid": "mitmproxy-mitmproxy-ab470e5-CVE-2026-27448",
+  "component": "pyOpenSSL",
+  "cve": "CVE-2026-27448",
+  "version": "23.2.0",
+  "fixed": "24.3",
+  "advisory": "summary: pyOpenSSL allows TLS connection bypass via unhandled callback exception in set_tlsext_servername_callback\npyOpenSSL is a Python wrapper around the OpenSSL library. Starting in version 0.14.0 and prior to version 26.0.0, if a user provided callback to `set_tlsext_servername_callback` raised an unhandled exception, this would result in a connection being accepted. If a user was relying on this callback for any security-sensitive behavior, this could allow bypassing it. Starting in version 26.0.0, unhandled exceptions now result in rejecting the connection.\naliases: GHSA-vp96-hxj8-p424, PYSEC-2026-2268",
+  "surface": "项目源码中存在对 pyOpenSSL 的 set_tlsext_servername_callback 的调用点或配置项。 | 注册给 set_tlsext_servername_callback 的回调函数体内含 raise 语句，即该回调可能通过抛出异常来表达拒绝。 | 该调用点向 set_tlsext_servername_callback 传入的回调参数不是 None。",
+  "usages": [
+   "examples/addons/options-configure.py:21  raise exceptions.OptionsError(\"addheader must be <= 100\")",
+   "examples/contrib/ntlm_upstream_proxy.py:88  raise",
+   "examples/contrib/ntlm_upstream_proxy.py:113  raise",
+   "examples/contrib/tls_passthrough.py:45  raise NotImplementedError()",
+   "examples/contrib/webscanner_helper/mapping.py:153  raise RuntimeError(value)",
+   "examples/contrib/webscanner_helper/urldict.py:33  raise KeyError",
+   "examples/contrib/webscanner_helper/urldict.py:40  raise ValueError(\"Not a valid filter\")",
+   "examples/contrib/webscanner_helper/urlindex.py:147  raise ValueError(\"Invalid filter expression.\")"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "pyopenssl_23_2_0",
+   "cryptography_41_0_1"
+  ]
+ },
+ {
+  "eid": "mitmproxy-mitmproxy-b089c5f-CVE-2025-43859",
+  "component": "h11",
+  "cve": "CVE-2025-43859",
+  "version": "0.11.0",
+  "fixed": "0.16.0",
+  "advisory": "summary: h11 accepts some malformed Chunked-Encoding bodies\nh11 is a Python implementation of HTTP/1.1. Prior to version 0.16.0, a leniency in h11's parsing of line terminators in chunked-coding message bodies can lead to request smuggling vulnerabilities under certain conditions. This issue has been patched in version 0.16.0. Since exploitation requires the combination of buggy h11 with a buggy (reverse) proxy, fixing either component is sufficient to mitigate this issue.\naliases: GHSA-vqfr-h8mv-ghfj, PYSEC-2026-348",
+  "surface": "Project source code imports or calls h11 to parse HTTP/1.1 messages. | 项目代码中以服务端模式构造 h11 连接（h11.SERVER），即由 h11 解析入站请求。 | 项目代码调用 h11 连接的 receive_data 或 next_event 来逐事件解析入站字节流。",
+  "usages": [
+   "mitmproxy/proxy/layers/http/_http1.py:5  import h11",
+   "mitmproxy/proxy/layers/http/_http1.py:6  from h11._readers import ChunkedReader",
+   "mitmproxy/proxy/layers/http/_http1.py:7  from h11._readers import ContentLengthReader",
+   "mitmproxy/proxy/layers/http/_http1.py:8  from h11._readers import Http10Reader",
+   "mitmproxy/proxy/layers/http/_http1.py:9  from h11._receivebuffer import ReceiveBuffer",
+   "mitmproxy/proxy/layers/http/_http1.py:93  h11_event = self.body_reader(self.buf)",
+   "mitmproxy/proxy/layers/http/_http1.py:95  h11_event = self.body_reader.read_eof()",
+   "mitmproxy/proxy/layers/http/_http1.py:98  except h11.ProtocolError as e:"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "h11_0_11"
+  ]
+ },
+ {
+  "eid": "nacos-commons-lang-2.6",
+  "component": "commons-lang:commons-lang",
+  "cve": "commons-lang:commons-lang",
+  "version": "2.6",
+  "fixed": "none on the 2.x line; the fix exists only in commons-lang3 3.18.0",
+  "advisory": "summary: Apache Commons Lang, Apache Commons Lang: ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs\nUncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a \nStackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.\naliases: GHSA-j288-q9x7-2f5v",
+  "surface": "项目源码中存在 ClassUtils.getClass 的调用或静态导入。 | 项目源码中存在调用 ClassUtils.getClass(...) 的位置",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "commons-lang\\commons-lang\\2.6\\commons-lang-2.6.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "nacos-snakeyaml-1.23",
+  "component": "org.yaml:snakeyaml",
+  "cve": "org.yaml:snakeyaml",
+  "version": "1.33",
+  "fixed": "2.0",
+  "advisory": "summary: Remote Code execution in SnakeYAML\nSnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization. Deserializing yaml content provided by an attacker can lead to remote code execution. We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization. We recommend upgrading to version 2.0 and beyond.\naliases: GHSA-mjmj-j48q-9wg2",
+  "surface": "项目源码中存在把非受限的 Constructor 传入 Yaml 构造函数的调用点。 | 项目源码中存在对该 Yaml 实例调用 load 方法执行反序列化的位置。 | 项目源码中没有使用 SafeConstructor 来限制反序列化可实例化的类型。",
+  "usages": [
+   "client/src/main/java/com/alibaba/nacos/client/config/impl/ConfigChangeHandler.java:41  ServiceLoader<ConfigChangeParser> loader = ServiceLoader.load(ConfigChangeParser.class);",
+   "client/src/main/java/com/alibaba/nacos/client/config/impl/PropertiesChangeParser.java:42  oldProps.load(new StringReader(oldContent));",
+   "client/src/main/java/com/alibaba/nacos/client/config/impl/PropertiesChangeParser.java:45  newProps.load(new StringReader(newContent));",
+   "client/src/main/java/com/alibaba/nacos/client/config/impl/YmlChangeParser.java:39  oldMap = (new Yaml()).load(oldContent);",
+   "client/src/main/java/com/alibaba/nacos/client/config/impl/YmlChangeParser.java:43  newMap = (new Yaml()).load(newContent);",
+   "client/src/main/java/com/alibaba/nacos/client/config/listener/impl/PropertiesListener.java:45  properties.load(new StringReader(configInfo));",
+   "client/src/main/java/com/alibaba/nacos/client/identify/CredentialWatcher.java:157  properties.load(propertiesIS);",
+   "client/src/main/java/com/alibaba/nacos/client/utils/ParamUtil.java:79  props.load(in);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\yaml\\snakeyaml\\1.33\\snakeyaml-1.33.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "prestodb-presto-8136f7c-CVE-2024-47535",
+  "component": "io.netty:netty-common",
+  "cve": "CVE-2024-47535",
+  "version": "4.1.105.Final",
+  "fixed": "4.1.115.Final",
+  "advisory": "summary: Denial of Service attack on windows app using Netty\nNetty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. An unsafe reading of environment file could potentially cause a denial of service in Netty. When loaded on an Windows application, Netty attempts to load a file that does not exist. If an attacker creates such a large file, the Netty application crashes. This vulnerability is fixed in 4.1.115.\naliases: GHSA-xq3w-v528-46rv",
+  "surface": "项目源码中存在对 io.netty 包的类引用/导入，使 netty-common 在该进程中被类加载。 | 项目源码中存在对 Netty 类或 API 的引用（io.netty 命名空间）",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "io\\netty\\netty-common\\4.1.105.Final\\netty-common-4.1.105.Final.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "quarkusio-quarkus-34accfc-CVE-2023-28867",
+  "component": "io.smallrye:smallrye-graphql",
+  "cve": "CVE-2023-28867",
+  "version": "1.9.4",
+  "fixed": "1.9.5",
+  "advisory": "In GraphQL Java (aka graphql-java) before 20.1, an attacker can send a crafted GraphQL query that causes stack consumption. The fixed versions are 20.1, 19.4, 18.4, 17.5, and 0.0.0-2023-03-20T01-49-44-80e3135.\naliases: GHSA-p4qx-6w5p-4rj2",
+  "surface": "项目源码中存在把查询文档交给该库解析或执行的调用点（形如 GraphQL.parse / GraphQL.execute / new GraphQL.Builder 等）。 | 项目中没有为传入该库的查询设置解析限制（令牌数、嵌套深度等）配置，即不存在 ParserOptions / maxTokens / maxDepth 之类的限制设置。 | 项目源码中存在把查询交给 graphql-java 解析或执行的调用点（构造 ExecutionInput 或调用 GraphQL.execute / GraphQL.parse）。",
+  "usages": [
+   "integration-tests/vertx-graphql/src/main/java/io/quarkus/vertx/graphql/it/VertxGraphqlResource.java:50  GraphQL graphQL = GraphQL.newGraphQL(graphQLSchema).build();",
+   "devtools/maven/src/main/java/io/quarkus/maven/MojoLogger.java:198  public void setNdcMaxDepth(final int maxDepth) {",
+   "extensions/hibernate-orm/deployment/src/main/java/io/quarkus/hibernate/orm/deployment/HibernateOrmConfigPersistenceUnit.java:450  public OptionalInt maxDepth;",
+   "extensions/hibernate-orm/deployment/src/main/java/io/quarkus/hibernate/orm/deployment/HibernateOrmConfigPersistenceUnit.java:453  return batchSize.isPresent() || maxDepth.isPresent();",
+   "extensions/hibernate-orm/deployment/src/main/java/io/quarkus/hibernate/orm/deployment/HibernateOrmProcessor.java:1063  if (persistenceUnitConfig.fetch.maxDepth.isPresent()) {",
+   "extensions/hibernate-orm/deployment/src/main/java/io/quarkus/hibernate/orm/deployment/HibernateOrmProcessor.java:1064  setMaxFetchDepth(descriptor, persistenceUnitConfig.fetch.maxDepth);",
+   "extensions/hibernate-reactive/deployment/src/main/java/io/quarkus/hibernate/reactive/deployment/HibernateReactiveProcessor.java:297  if (persistenceUnitConfig.fetch.maxDepth.isPresent()) {",
+   "extensions/hibernate-reactive/deployment/src/main/java/io/quarkus/hibernate/reactive/deployment/HibernateReactiveProcessor.java:298  setMaxFetchDepth(desc, persistenceUnitConfig.fetch.maxDepth);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\smallrye\\smallrye-graphql\\1.9.4\\smallrye-graphql-1.9.4.jar",
+   "io\\smallrye\\smallrye-graphql-api\\1.9.4\\smallrye-graphql-api-1.9.4.jar",
+   "org\\eclipse\\microprofile\\graphql\\microprofile-graphql-api\\1.1.0\\microprofile-graphql-api-1.1.0.jar",
+   "io\\smallrye\\common\\smallrye-common-annotation\\1.13.0\\smallrye-common-annotation-1.13.0.jar",
+   "io\\smallrye\\smallrye-graphql-schema-model\\1.9.4\\smallrye-graphql-schema-model-1.9.4.jar",
+   "com\\graphql-java\\graphql-java\\19.2\\graphql-java-19.2.jar",
+   "com\\graphql-java\\java-dataloader\\3.2.0\\java-dataloader-3.2.0.jar",
+   "org\\reactivestreams\\reactive-streams\\1.0.3\\reactive-streams-1.0.3.jar",
+   "org\\slf4j\\slf4j-api\\1.7.35\\slf4j-api-1.7.35.jar",
+   "com\\apollographql\\federation\\federation-graphql-java-support\\2.0.8\\federation-graphql-java-support-2.0.8.jar",
+   "com\\apollographql\\federation\\federation-graphql-java-support-api\\2.0.8\\federation-graphql-java-support-api-2.0.8.jar",
+   "com\\google\\protobuf\\protobuf-java\\3.21.5\\protobuf-java-3.21.5.jar",
+   "io\\smallrye\\reactive\\mutiny\\1.7.0\\mutiny-1.7.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "quarkusio-quarkus-5c7a469-CVE-2024-1300",
+  "component": "io.vertx:vertx-core",
+  "cve": "CVE-2024-1300",
+  "version": "4.3.7",
+  "fixed": "4.4.8",
+  "advisory": "(no details field)",
+  "surface": "项目源码中存在对 io.vertx.core 包下类型的引用（import 或全限定名使用），即该库被实际接入而非仅出现在依赖清单里。 | 项目源码中存在把网络请求交给该库网络入口的调用点或类型声明（HttpServer、HttpClient、ServerWebSocket、Vertx.vertx）。",
+  "usages": [
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:7  import io.vertx.core.Handler;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:8  import io.vertx.core.buffer.Buffer;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:9  import io.vertx.core.http.HttpHeaders;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:10  import io.vertx.core.http.HttpServerRequest;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:11  import io.vertx.core.impl.logging.Logger;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockBodyHandler.java:12  import io.vertx.core.impl.logging.LoggerFactory;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockEventServer.java:21  import io.vertx.core.Handler;",
+   "extensions/amazon-lambda/event-server/src/main/java/io/quarkus/amazon/lambda/runtime/MockEventServer.java:22  import io.vertx.core.Promise;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\vertx\\vertx-core\\4.3.7\\vertx-core-4.3.7.jar",
+   "io\\netty\\netty-common\\4.1.86.Final\\netty-common-4.1.86.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.86.Final\\netty-buffer-4.1.86.Final.jar",
+   "io\\netty\\netty-transport\\4.1.86.Final\\netty-transport-4.1.86.Final.jar",
+   "io\\netty\\netty-handler\\4.1.86.Final\\netty-handler-4.1.86.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.86.Final\\netty-transport-native-unix-common-4.1.86.Final.jar",
+   "io\\netty\\netty-codec\\4.1.86.Final\\netty-codec-4.1.86.Final.jar",
+   "io\\netty\\netty-handler-proxy\\4.1.86.Final\\netty-handler-proxy-4.1.86.Final.jar",
+   "io\\netty\\netty-codec-socks\\4.1.86.Final\\netty-codec-socks-4.1.86.Final.jar",
+   "io\\netty\\netty-codec-http\\4.1.86.Final\\netty-codec-http-4.1.86.Final.jar",
+   "io\\netty\\netty-codec-http2\\4.1.86.Final\\netty-codec-http2-4.1.86.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.86.Final\\netty-resolver-4.1.86.Final.jar",
+   "io\\netty\\netty-resolver-dns\\4.1.86.Final\\netty-resolver-dns-4.1.86.Final.jar",
+   "io\\netty\\netty-codec-dns\\4.1.86.Final\\netty-codec-dns-4.1.86.Final.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.14.0\\jackson-core-2.14.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "quarkusio-quarkus-8280c53-CVE-2022-21724",
+  "component": "org.postgresql:postgresql",
+  "cve": "CVE-2022-21724",
+  "version": "42.3.1",
+  "fixed": "42.3.2",
+  "advisory": "summary: Unchecked Class Instantiation when providing Plugin Classes\npgjdbc is the offical PostgreSQL JDBC Driver. A security hole was found in the jdbc driver for postgresql database while doing security research. The system using the postgresql library will be attacked when attacker control the jdbc url or properties. pgjdbc instantiates plugin instances based on class names provided via `authenticationPluginClassName`, `sslhostnameverifier`, `socketFactory`, `sslfactory`, `sslpasswordcallback` connection properties. However, the driver did not verify if the class implements the expected interface before instantiating the class. This can lead to code execution loaded via arbitrary classes. Users using plugins are advised to upgrade. There are no known workarounds for this issue.\naliases: BIT-postgresql-jdbc-driver-2022-21724, GHSA-v7wg-cpwc-24m4",
+  "surface": "项目源码或配置文件中出现了这五个连接属性键中的至少一个：authenticationPluginClassName、sslhostnameverifier、socketFactory、sslfactory、sslpasswordcallba | 项目源码或配置文件中至少有一个上述连接属性键以 URL 查询参数形式出现（即 ?key= 或 &key=） | 项目源码中存在以下五个连接属性名之一（authenticationPluginClassName、sslhostnameverifier、socketFactory、sslfactory、sslpasswordcallback）的字符串常量",
+  "usages": [
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:35  private final SocketFactory socketFactory;",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:41  DelegatingLdapContext(DirContext delegating, CloseHandler closeHandler, SocketFactory socketFactory)",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:45  this.socketFactory = socketFactory;",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:49  private DelegatingLdapContext(DirContext delegating, SocketFactory socketFactory) throws NamingException {",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:52  this.socketFactory = socketFactory;",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:127  return new DelegatingLdapContext((DirContext) e.getReferralContext(), socketFactory);",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:152  return new DelegatingLdapContext(newContext, socketFactory);",
+   "extensions/elytron-security-ldap/runtime/src/main/java/io/quarkus/elytron/security/ldap/DelegatingLdapContext.java:472  if (socketFactory != null) {"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\postgresql\\postgresql\\42.3.1\\postgresql-42.3.1.jar",
+   "org\\checkerframework\\checker-qual\\3.5.0\\checker-qual-3.5.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "quarkusio-quarkus-f4a1bce-CVE-2021-20218",
+  "component": "io.fabric8:kubernetes-client",
+  "cve": "CVE-2021-20218",
+  "version": "5.0.1",
+  "fixed": "5.0.2",
+  "advisory": "A flaw was found in the fabric8 kubernetes-client in version 4.2.0 and after. This flaw allows a malicious pod/container to cause applications using the fabric8 kubernetes-client `copy` command to extract files outside the working path. The highest threat from this vulnerability is to integrity and system availability. This has been fixed in kubernetes-client-4.13.2 kubernetes-client-5.0.2 kubernetes-client-4.11.2 kubernetes-client-4.7.2\naliases: GHSA-jwh2-ffg4-48xc",
+  "surface": "项目源码中存在对 kubernetes-client `copy` 命令的调用（直接或通过封装） | 项目源码中引用了 io.fabric8 kubernetes-client 的 API（例如 KubernetesClient 或 io.fabric8.kubernetes 包） | 项目源码中至少存在一个使用上游库 copy 命令从 Pod/容器路径复制文件到本地路径的调用点。",
+  "usages": [
+   "core/deployment/src/main/java/io/quarkus/deployment/mutability/DevModeTask.java:146  Files.copy(file, target);",
+   "core/deployment/src/main/java/io/quarkus/deployment/mutability/DevModeTask.java:171  IoUtils.copy(out, fs);",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:393  Files.copy(file, runnerZipFs.getPath(relativePath),",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:696  Files.copy(resolvedDep, targetPath, StandardCopyOption.REPLACE_EXISTING);",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:713  Files.copy(file, targetPath, StandardCopyOption.REPLACE_EXISTING); //replace only needed for testing",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:835  Files.copy(jsonPath, thinJarDirectory.resolve(jsonPath.getFileName().toString()));",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:896  Files.copy(resolvedDep, targetPath, StandardCopyOption.REPLACE_EXISTING);",
+   "core/deployment/src/main/java/io/quarkus/deployment/pkg/steps/JarResultBuildStep.java:927  Files.copy(file, targetPath, StandardCopyOption.REPLACE_EXISTING); //replace only needed for testing"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\fabric8\\kubernetes-client\\5.0.1\\kubernetes-client-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-core\\5.0.1\\kubernetes-model-core-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-common\\5.0.1\\kubernetes-model-common-5.0.1.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-annotations\\2.11.2\\jackson-annotations-2.11.2.jar",
+   "io\\fabric8\\kubernetes-model-rbac\\5.0.1\\kubernetes-model-rbac-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-admissionregistration\\5.0.1\\kubernetes-model-admissionregistration-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-apps\\5.0.1\\kubernetes-model-apps-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-autoscaling\\5.0.1\\kubernetes-model-autoscaling-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-apiextensions\\5.0.1\\kubernetes-model-apiextensions-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-batch\\5.0.1\\kubernetes-model-batch-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-certificates\\5.0.1\\kubernetes-model-certificates-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-coordination\\5.0.1\\kubernetes-model-coordination-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-discovery\\5.0.1\\kubernetes-model-discovery-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-events\\5.0.1\\kubernetes-model-events-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-extensions\\5.0.1\\kubernetes-model-extensions-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-networking\\5.0.1\\kubernetes-model-networking-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-metrics\\5.0.1\\kubernetes-model-metrics-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-policy\\5.0.1\\kubernetes-model-policy-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-scheduling\\5.0.1\\kubernetes-model-scheduling-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-settings\\5.0.1\\kubernetes-model-settings-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-storageclass\\5.0.1\\kubernetes-model-storageclass-5.0.1.jar",
+   "io\\fabric8\\kubernetes-model-node\\5.0.1\\kubernetes-model-node-5.0.1.jar",
+   "com\\squareup\\okhttp3\\okhttp\\3.12.12\\okhttp-3.12.12.jar",
+   "com\\squareup\\okio\\okio\\1.15.0\\okio-1.15.0.jar",
+   "com\\squareup\\okhttp3\\logging-interceptor\\3.12.12\\logging-interceptor-3.12.12.jar",
+   "org\\slf4j\\slf4j-api\\1.7.30\\slf4j-api-1.7.30.jar",
+   "com\\fasterxml\\jackson\\dataformat\\jackson-dataformat-yaml\\2.11.2\\jackson-dataformat-yaml-2.11.2.jar",
+   "org\\yaml\\snakeyaml\\1.26\\snakeyaml-1.26.jar",
+   "com\\fasterxml\\jackson\\datatype\\jackson-datatype-jsr310\\2.11.2\\jackson-datatype-jsr310-2.11.2.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-databind\\2.11.2\\jackson-databind-2.11.2.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.11.2\\jackson-core-2.11.2.jar",
+   "io\\fabric8\\zjsonpatch\\0.3.0\\zjsonpatch-0.3.0.jar",
+   "com\\github\\mifmif\\generex\\1.0.2\\generex-1.0.2.jar",
+   "dk\\brics\\automaton\\automaton\\1.11-8\\automaton-1.11-8.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "redisson-redisson-47f6a39-CVE-2020-25638",
+  "component": "org.hibernate:hibernate-core",
+  "cve": "CVE-2020-25638",
+  "version": "5.3.7.Final",
+  "fixed": "5.4.24.Final",
+  "advisory": "A flaw was found in hibernate-core in versions prior to and including 5.4.23.Final. A SQL injection in the implementation of the JPA Criteria API can permit unsanitized literals when a literal is used in the SQL comments of the query. This flaw could allow an attacker to access unauthorized information or possibly conduct further attacks. The highest threat from this vulnerability is to data confidentiality and integrity.\naliases: GHSA-j8jw-g6fq-mp7h",
+  "surface": "项目源码中至少存在一处通过 JPA Criteria API 构造查询的调用点。 | 项目源码在构造 JPA Criteria API 查询时调用了 literal(...) 方法。 | 项目源码把该字面量放入查询的 SQL 注释中，例如调用查询注释设置方法或 Criteria 注释方法。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\hibernate\\hibernate-core\\5.3.7.Final\\hibernate-core-5.3.7.Final.jar",
+   "org\\jboss\\logging\\jboss-logging\\3.3.2.Final\\jboss-logging-3.3.2.Final.jar",
+   "javax\\persistence\\javax.persistence-api\\2.2\\javax.persistence-api-2.2.jar",
+   "org\\javassist\\javassist\\3.23.1-GA\\javassist-3.23.1-GA.jar",
+   "net\\bytebuddy\\byte-buddy\\1.8.17\\byte-buddy-1.8.17.jar",
+   "antlr\\antlr\\2.7.7\\antlr-2.7.7.jar",
+   "org\\jboss\\spec\\javax\\transaction\\jboss-transaction-api_1.2_spec\\1.1.1.Final\\jboss-transaction-api_1.2_spec-1.1.1.Final.jar",
+   "org\\jboss\\jandex\\2.0.5.Final\\jandex-2.0.5.Final.jar",
+   "com\\fasterxml\\classmate\\1.3.4\\classmate-1.3.4.jar",
+   "javax\\activation\\javax.activation-api\\1.2.0\\javax.activation-api-1.2.0.jar",
+   "org\\dom4j\\dom4j\\2.1.1\\dom4j-2.1.1.jar",
+   "org\\hibernate\\common\\hibernate-commons-annotations\\5.0.4.Final\\hibernate-commons-annotations-5.0.4.Final.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "roboflow-supervision-1bbe03c-CVE-2024-35195",
+  "component": "requests",
+  "cve": "CVE-2024-35195",
+  "version": "2.31.0",
+  "fixed": "2.32.0",
+  "advisory": "summary: Requests `Session` object does not verify requests after making first request with verify=False\nRequests is a HTTP library. Prior to 2.32.0, when making requests through a Requests `Session`, if the first request is made with `verify=False` to disable cert verification, all subsequent requests to the same host will continue to ignore cert verification regardless of changes to the value of `verify`. This behavior will continue for the lifecycle of the connection in the connection pool. This vulnerability is fixed in 2.32.0.\naliases: GHSA-9wx4-h78v-vm56, PYSEC-2026-1873",
+  "surface": "项目源码中存在把 verify=False 传给 requests 请求调用的位置。 | 项目源码中存在使用 requests 的 Session 对象发起请求的调用点，而不是只使用会每次新建 Session 的顶层请求函数。 | 项目源码中存在创建或使用 requests 的 Session 对象的调用点。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "python",
+  "pypath": [
+   "requests_2_31_0",
+   "idna_3_6"
+  ]
+ },
+ {
+  "eid": "run-llama-llama_index-c7d061e-CVE-2025-6176",
+  "component": "Scrapy",
+  "cve": "CVE-2025-6176",
+  "version": "2.12.0",
+  "fixed": "2.13.3",
+  "advisory": "(no details field)",
+  "surface": "项目在依赖声明文件中声明了 scrapy 依赖。 | 项目源码或依赖声明中存在对 Scrapy 的使用或依赖。",
+  "usages": [
+   "llama-index-integrations/readers/llama-index-readers-web/pyproject.toml:125  ScrapyWebReader = \"hammadbinsajjad\"",
+   "llama-index-integrations/readers/llama-index-readers-web/llama_index/readers/web/__init__.py:36  from llama_index.readers.web.scrapy_web.base import (",
+   "llama-index-integrations/readers/llama-index-readers-web/llama_index/readers/web/__init__.py:37  ScrapyWebReader,",
+   "llama-index-integrations/readers/llama-index-readers-web/llama_index/readers/web/scrapy_web/base.py:4  from scrapy.spiders import Spider",
+   "llama-index-integrations/readers/llama-index-readers-web/llama_index/readers/web/scrapy_web/base.py:9  from .utils import run_spider_process, load_scrapy_settings"
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "scrapy_2_12_0",
+   "cryptography_41_0_1",
+   "pyopenssl_23_2_0"
+  ]
+ },
+ {
+  "eid": "run-llama-llama_index-f1124cf-CVE-2024-3651",
+  "component": "idna",
+  "cve": "CVE-2024-3651",
+  "version": "3.6",
+  "fixed": "3.7",
+  "advisory": "summary: Denial of Service via Quadratic Complexity in kjd/idna\nA vulnerability was identified in the kjd/idna library, specifically within the `idna.encode()` function, affecting version 3.6. The issue arises from the function's handling of crafted input strings, which can lead to quadratic complexity and consequently, a denial of service condition. This vulnerability is triggered by a crafted input that causes the `idna.encode()` function to process the input with considerable computational load, significantly increasing the processing time in a quadratic manner relative to the input size.\naliases: GHSA-jjg7-2v4v-x38h, PYSEC-2024-60",
+  "surface": "项目源码中存在调用 idna.encode() 的调用点，或存在使该函数可被调用的 idna 导入语句。 | 项目在源码中不存在对送入 idna.encode 的输入字符串做长度上限、截断或其他尺寸限制的防护代码（例如 max_length、MAX_LENGTH、length_limit、MAXLEN、truncate 等标识）。 | 项目源码中存在对上游 idna.encode() 的调用点",
+  "usages": [
+   "llama-index-core/llama_index/core/schema.py:15  from llama_index.core.utils import SAMPLE_TEXT, truncate_text",
+   "llama-index-core/llama_index/core/schema.py:329  source_text_truncated = truncate_text(",
+   "llama-index-core/llama_index/core/schema.py:658  source_text_truncated = truncate_text(",
+   "llama-index-core/llama_index/core/utils.py:239  def truncate_text(text: str, max_length: int) -> str:",
+   "llama-index-core/llama_index/core/utils.py:241  if len(text) <= max_length:",
+   "llama-index-core/llama_index/core/utils.py:243  return text[: max_length - 3] + \"...\""
+  ],
+  "mode": "replay",
+  "lang": "python",
+  "pypath": [
+   "idna_3_6"
+  ]
+ },
+ {
+  "eid": "ruoyi-CVE-2025-31672",
+  "component": "org.apache.poi:poi-ooxml",
+  "cve": "CVE-2025-31672",
+  "version": "5.2.5",
+  "fixed": "5.4.0",
+  "advisory": "summary: Apache POI: parsing OOXML based files (xlsx, docx, etc.), poi-ooxml could read unexpected data if underlying zip has duplicate zip entry names\nImproper Input Validation vulnerability in Apache POI. The issue affects the parsing of OOXML format files like xlsx, docx and pptx. These file formats are basically zip files and it is possible for malicious users to add zip entries with duplicate names (including the path) in the zip. In this case, products reading the affected file could read different data because 1 of the zip entries with the duplicate name is selected over another but different products may choose a different zip entry.\nThis issue affects Apache POI poi-ooxml before 5.4.0. poi-ooxml 5.4.0 has a check that throws an exception if zip entries with duplicate file names are found in the input file.\nUsers are recommended to upgrade to version poi-ooxml 5.4.0, which fixes the issue. Please read  https://poi.apache.org/security.html  for recommendations about how to use the POI libraries securely.\naliases: GHSA-gmg8-593g-7mv3",
+  "surface": "项目源码中存在通过 OPCPackage 打开 OOXML 包的调用点 | 项目源码中存在对 OOXML 文档模型的构造或解析调用（如 XSSFWorkbook、XWPFDocument、XMLSlideShow） | 项目源码中存在把 OOXML 内容交给 poi-ooxml 解析的调用点(任一 OOXML 读取/打开入口，而不限于某一种写法)。",
+  "usages": [
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:58  import org.apache.poi.openxml4j.opc.OPCPackage;",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:361  OPCPackage pkg = OPCPackage.open(is);",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:36  import org.apache.poi.ooxml.POIXMLDocumentPart;",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:63  import org.apache.poi.xssf.streaming.SXSSFWorkbook;",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:70  import org.apache.poi.xssf.usermodel.XSSFWorkbook;",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:370  boolean isXSSFWorkbook = !(wb instanceof HSSFWorkbook);",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:372  if (isXSSFWorkbook)",
+   "ruoyi-common/src/main/java/com/ruoyi/common/utils/poi/ExcelUtil.java:374  pictures = getSheetPictures07((XSSFSheet) sheet, (XSSFWorkbook) wb);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\poi\\poi-ooxml\\5.2.5\\poi-ooxml-5.2.5.jar",
+   "org\\apache\\poi\\poi\\5.2.5\\poi-5.2.5.jar",
+   "commons-codec\\commons-codec\\1.16.0\\commons-codec-1.16.0.jar",
+   "org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+   "com\\zaxxer\\SparseBitSet\\1.3\\SparseBitSet-1.3.jar",
+   "org\\apache\\poi\\poi-ooxml-lite\\5.2.5\\poi-ooxml-lite-5.2.5.jar",
+   "org\\apache\\xmlbeans\\xmlbeans\\5.2.0\\xmlbeans-5.2.0.jar",
+   "org\\apache\\commons\\commons-compress\\1.25.0\\commons-compress-1.25.0.jar",
+   "commons-io\\commons-io\\2.15.0\\commons-io-2.15.0.jar",
+   "com\\github\\virtuald\\curvesapi\\1.08\\curvesapi-1.08.jar",
+   "org\\apache\\logging\\log4j\\log4j-api\\2.21.1\\log4j-api-2.21.1.jar",
+   "org\\apache\\commons\\commons-collections4\\4.4\\commons-collections4-4.4.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "seatunnel-CVE-2021-35517",
+  "component": "org.apache.commons:commons-compress",
+  "cve": "CVE-2021-35517",
+  "version": "1.20",
+  "fixed": "1.21",
+  "advisory": "When reading a specially crafted TAR archive, Compress can be made to allocate large amounts of memory that finally leads to an out of memory error even for very small inputs. This could be used to mount a denial of service attack against services that use Compress' tar package.\naliases: GHSA-xqfj-vm6h-2x34",
+  "surface": "项目源码中引用了 org.apache.commons.compress.archivers.tar.TarArchiveInputStream 类（构造、类型声明或方法调用）。 | 项目源码中存在显式构造 TarArchiveInputStream 的调用点（new TarArchiveInputStream(...)）。 | 项目源码中引用了 commons-compress 的 TAR 读取相关类（TarArchiveInputStream / TarArchiveEntry / TarArchive）。",
+  "usages": [
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:49  import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:468  try (TarArchiveInputStream tarInput =",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:469  new TarArchiveInputStream(hadoopFileSystemProxy.getInputStream(path))) {",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:489  TarArchiveInputStream tarIn = new TarArchiveInputStream(gzipIn)) {",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:25  import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:134  final TarArchiveInputStream debInputStream =",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:135  (TarArchiveInputStream)",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:48  import org.apache.commons.compress.archivers.tar.TarArchiveEntry;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\commons\\commons-compress\\1.20\\commons-compress-1.20.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "seatunnel-CVE-2025-31672",
+  "component": "org.apache.poi:poi-ooxml",
+  "cve": "CVE-2025-31672",
+  "version": "4.1.2",
+  "fixed": "5.4.0",
+  "advisory": "summary: Apache POI: parsing OOXML based files (xlsx, docx, etc.), poi-ooxml could read unexpected data if underlying zip has duplicate zip entry names\nImproper Input Validation vulnerability in Apache POI. The issue affects the parsing of OOXML format files like xlsx, docx and pptx. These file formats are basically zip files and it is possible for malicious users to add zip entries with duplicate names (including the path) in the zip. In this case, products reading the affected file could read different data because 1 of the zip entries with the duplicate name is selected over another but different products may choose a different zip entry.\nThis issue affects Apache POI poi-ooxml before 5.4.0. poi-ooxml 5.4.0 has a check that throws an exception if zip entries with duplicate file names are found in the input file.\nUsers are recommended to upgrade to version poi-ooxml 5.4.0, which fixes the issue. Please read  https://poi.apache.org/security.html  for recommendations about how to use the POI libraries securely.\naliases: GHSA-gmg8-593g-7mv3",
+  "surface": "项目源码中存在把 OOXML（xlsx/docx/pptx）文档交给 poi-ooxml 解析的调用点。 | 项目源码中没有自行对输入的 zip 条目名称做重复校验后再交给 poi-ooxml。 | 项目 Java 源码中存在把 OOXML（xlsx/docx/pptx）内容交给 POI OOXML 解析入口的调用点（OPCPackage、WorkbookFactory、XSSFWorkbook、XSSFReader、XWPFDocum",
+  "usages": [
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/sink/util/ExcelGenerator.java:38  import org.apache.poi.xssf.streaming.SXSSFWorkbook;",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/sink/util/ExcelGenerator.java:92  wb = new SXSSFWorkbook(fileSinkConfig.getMaxRowsInMemory());",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/sink/util/ExcelGenerator.java:94  wb = new SXSSFWorkbook();",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/ExcelReadStrategy.java:52  import org.apache.poi.xssf.usermodel.XSSFWorkbook;",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/ExcelReadStrategy.java:248  workbook = new XSSFWorkbook(inputStream);",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/ExcelReadStrategy.java:249  formulaEvaluator = new XSSFFormulaEvaluator((XSSFWorkbook) workbook);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\poi\\poi-ooxml\\4.1.2\\poi-ooxml-4.1.2.jar",
+   "org\\apache\\poi\\poi\\4.1.2\\poi-4.1.2.jar",
+   "commons-codec\\commons-codec\\1.13\\commons-codec-1.13.jar",
+   "org\\apache\\commons\\commons-collections4\\4.4\\commons-collections4-4.4.jar",
+   "org\\apache\\commons\\commons-math3\\3.6.1\\commons-math3-3.6.1.jar",
+   "com\\zaxxer\\SparseBitSet\\1.2\\SparseBitSet-1.2.jar",
+   "org\\apache\\poi\\poi-ooxml-schemas\\4.1.2\\poi-ooxml-schemas-4.1.2.jar",
+   "org\\apache\\xmlbeans\\xmlbeans\\3.1.0\\xmlbeans-3.1.0.jar",
+   "org\\apache\\commons\\commons-compress\\1.19\\commons-compress-1.19.jar",
+   "com\\github\\virtuald\\curvesapi\\1.06\\curvesapi-1.06.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "seatunnel-commons-compress-1.20",
+  "component": "org.apache.commons:commons-compress",
+  "cve": "org.apache.commons:commons-compress",
+  "version": "1.20",
+  "fixed": "1.26.0",
+  "advisory": "summary: Apache Commons Compress: Denial of service caused by an infinite loop for a corrupted DUMP file\nLoop with Unreachable Exit Condition ('Infinite Loop') vulnerability in Apache Commons Compress.This issue affects Apache Commons Compress: from 1.3 through 1.25.0.\n\nUsers are recommended to upgrade to version 1.26.0 which fixes the issue.\naliases: GHSA-4g9r-vxhx-9pgx",
+  "surface": "项目源码中存在对 DumpArchiveInputStream 的引用或调用。 | 项目源码中存在对 ArchiveStreamFactory 或 ArchiveInputStream 的引用或调用。 | 项目源码中存在把归档数据交给 DumpArchiveInputStream（或经 ArchiveStreamFactory / DumpArchiveUtil 走到 DUMP 解析路径）的调用点或引用。",
+  "usages": [
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:23  import org.apache.commons.compress.archivers.dump.DumpArchiveInputStream;",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:107  final DumpArchiveInputStream dumpInputStream = new DumpArchiveInputStream(is)) {",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:49  import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:468  try (TarArchiveInputStream tarInput =",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:469  new TarArchiveInputStream(hadoopFileSystemProxy.getInputStream(path))) {",
+   "seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:489  TarArchiveInputStream tarIn = new TarArchiveInputStream(gzipIn)) {",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:21  import org.apache.commons.compress.archivers.ArchiveStreamFactory;",
+   "seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:25  import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\commons\\commons-compress\\1.20\\commons-compress-1.20.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "seatunnel-commons-lang3-3.18.0",
+  "component": "org.apache.commons:commons-lang3",
+  "cve": "org.apache.commons:commons-lang3 (shaded as org.apache.seatunnel.shade.org.apache.commons.lang3)",
+  "version": "3.17.0",
+  "fixed": "3.18.0",
+  "advisory": "summary: Apache Commons Lang, Apache Commons Lang: ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs\nUncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a \nStackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.\naliases: GHSA-j288-q9x7-2f5v",
+  "surface": "项目源码中存在对 ClassUtils.getClass(...) 的调用点或符号引用。 | 项目源码中存在把类名字符串交给 ClassUtils.getClass(...) 的调用点。 | 调用 ClassUtils.getClass(...) 的位置没有把参数写成编译期字符串字面量，即传入的是运行期可变字符串。",
+  "usages": [
+   "seatunnel-engine/seatunnel-engine-storage/imap-storage-plugins/imap-storage-file/src/main/java/org/apache/seatunnel/engine/imap/storage/file/common/WALReader.java:23  import org.apache.seatunnel.shade.org.apache.commons.lang3.ClassUtils;",
+   "seatunnel-engine/seatunnel-engine-storage/imap-storage-plugins/imap-storage-file/src/main/java/org/apache/seatunnel/engine/imap/storage/file/common/WALReader.java:144  Class<?> clazz = ClassUtils.getClass(resolveClassName(className));"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "org\\apache\\commons\\commons-lang3\\3.17.0\\commons-lang3-3.17.0.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "seatunnel-graphql-java-20.0",
+  "component": "com.graphql-java:graphql-java",
+  "cve": "com.graphql-java:graphql-java",
+  "version": "20.0",
+  "fixed": "20.1",
+  "advisory": "In GraphQL Java (aka graphql-java) before 20.1, an attacker can send a crafted GraphQL query that causes stack consumption. The fixed versions are 20.1, 19.4, 18.4, 17.5, and 0.0.0-2023-03-20T01-49-44-80e3135.\naliases: GHSA-p4qx-6w5p-4rj2",
+  "surface": "项目源码中存在把 GraphQL 查询文档字符串交给 graphql-java 解析或执行的调用点（如 GraphQL.parse、GraphQL.execute、ExecutionInput 等入口）。 | 项目源码中存在把 GraphQL 查询字符串交给该库自身解析/执行入口（GraphQL 实例的解析与执行 API）的调用点。 | 项目源码中不存在对该库查询深度或复杂度施加上限的守卫（例如 MaxQueryDepth / QueryComplexity / DepthLimit / maxDepth 之类的配置项或 Instrumentation）。",
+  "usages": [
+   "seatunnel-connectors-v2/connector-cassandra/src/main/java/org/apache/seatunnel/connectors/seatunnel/cassandra/sink/CassandraSinkWriter.java:126  completionStages.add(session.executeAsync(boundStatement));",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkOptions.java:26  public class GraphQLSinkOptions extends HttpCommonOptions {",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:22  import org.apache.seatunnel.connectors.seatunnel.graphql.util.GraphQLUtil;",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:30  public class GraphQLSinkParameter implements Serializable {",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:35  public GraphQLSinkParameter(ReadonlyConfig pluginConfig) {",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:39  String query = pluginConfig.get(GraphQLSinkOptions.QUERY);",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:40  GraphQLUtil.validateSinkOperation(query);",
+   "seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkParameter.java:42  GraphQLUtil.validateUrlProtocol(httpParameter.getUrl(), false);"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "com\\graphql-java\\graphql-java\\20.0\\graphql-java-20.0.jar",
+   "com\\graphql-java\\java-dataloader\\3.2.0\\java-dataloader-3.2.0.jar",
+   "org\\reactivestreams\\reactive-streams\\1.0.3\\reactive-streams-1.0.3.jar",
+   "org\\slf4j\\slf4j-api\\1.7.35\\slf4j-api-1.7.35.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-commons-lang-2.6",
+  "component": "commons-lang:commons-lang",
+  "cve": "commons-lang:commons-lang",
+  "version": "2.6",
+  "fixed": "none on the 2.x line; the fix exists only in commons-lang3 3.18.0",
+  "advisory": "summary: Apache Commons Lang, Apache Commons Lang: ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs\nUncontrolled Recursion vulnerability in Apache Commons Lang.\n\nThis issue affects Apache Commons Lang: Starting with commons-lang:commons-lang 2.0 to 2.6, and, from org.apache.commons:commons-lang3 3.0 before 3.18.0.\n\nThe methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs. Because an Error is usually not handled by applications and libraries, a \nStackOverflowError could cause an application to stop.\n\nUsers are recommended to upgrade to version 3.18.0, which fixes the issue.\naliases: GHSA-j288-q9x7-2f5v",
+  "surface": "项目源码中存在对 ClassUtils.getClass 的调用点。 | 项目调用 ClassUtils.getClass 时传入的第一个实参不是字符串字面量（即非常量表达式）。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "commons-lang\\commons-lang\\2.6\\commons-lang-2.6.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-jackson-datasource-eureka",
+  "component": "com.fasterxml.jackson.core:jackson-databind",
+  "cve": "com.fasterxml.jackson.core:jackson-databind",
+  "version": "2.16.1",
+  "fixed": "2.18.x for the 2026 semantic CVEs",
+  "advisory": "summary: jackson-databind: InetSocketAddress deserialization triggers eager DNS resolution (SSRF)\njackson-databind contains the general-purpose data-binding functionality and tree-model for Jackson Data Processor. From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4, JDKFromStringDeserializer constructed InetSocketAddress with new InetSocketAddress(host, port), which performs eager DNS name resolution for hostname inputs at deserialization time. An application that binds untrusted JSON into a type containing an InetSocketAddress field issues an attacker-chosen DNS query during readValue, before any application-level validation or connect logic. The fix uses InetSocketAddress.createUnresolved(host, port), deferring DNS to an explicit connect. This vulnerability is fixed in 2.18.8, 2.21.4, and 3.1.4.\naliases: GHSA-hgj6-7826-r7m5",
+  "surface": "项目源码中存在含 InetSocketAddress 字段的数据模型类型，该类型可能被交给 jackson-databind 绑定。 | 项目源码中存在调用 jackson-databind 反序列化入口的调用点（ObjectMapper/JsonMapper/ObjectReader 的 readValue 等），即确有把 JSON 绑定为对象的行为。 | 项目源码中调用了该库的对象绑定 API（readValue）把外部 JSON 读入对象。",
+  "usages": [
+   "sentinel-adapter/sentinel-spring-cloud-gateway-adapter/src/main/java/com/alibaba/csp/sentinel/adapter/gateway/sc/ServerWebExchangeItemParser.java:18  import java.net.InetSocketAddress;",
+   "sentinel-adapter/sentinel-spring-cloud-gateway-adapter/src/main/java/com/alibaba/csp/sentinel/adapter/gateway/sc/ServerWebExchangeItemParser.java:39  InetSocketAddress remoteAddress = exchange.getRequest().getRemoteAddress();",
+   "sentinel-adapter/sentinel-spring-cloud-gateway-v6x-adapter/src/main/java/com/alibaba/csp/sentinel/adapter/gateway/sc/ServerWebExchangeItemParser.java:18  import java.net.InetSocketAddress;",
+   "sentinel-adapter/sentinel-spring-cloud-gateway-v6x-adapter/src/main/java/com/alibaba/csp/sentinel/adapter/gateway/sc/ServerWebExchangeItemParser.java:39  InetSocketAddress remoteAddress = exchange.getRequest().getRemoteAddress();",
+   "sentinel-cluster/sentinel-cluster-client-default/src/main/java/com/alibaba/csp/sentinel/cluster/client/handler/TokenClientHandler.java:18  import java.net.InetSocketAddress;",
+   "sentinel-cluster/sentinel-cluster-client-default/src/main/java/com/alibaba/csp/sentinel/cluster/client/handler/TokenClientHandler.java:108  InetSocketAddress inetAddress = (InetSocketAddress) ctx.channel().remoteAddress();",
+   "sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/connection/ConnectionPool.java:18  import java.net.InetSocketAddress;",
+   "sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/connection/ConnectionPool.java:82  InetSocketAddress socketAddress = (InetSocketAddress)channel.remoteAddress();"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "com\\fasterxml\\jackson\\core\\jackson-databind\\2.16.1\\jackson-databind-2.16.1.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-annotations\\2.16.1\\jackson-annotations-2.16.1.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.16.1\\jackson-core-2.16.1.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-jackson-zuul-gateway",
+  "component": "com.fasterxml.jackson.core:jackson-databind",
+  "cve": "com.fasterxml.jackson.core:jackson-databind",
+  "version": "2.13.4.2",
+  "fixed": "2.13.4.2 for CVE-2022-42003, 2.13.4 for CVE-2022-42004, 2.18.x for the 2026 semantic CVEs",
+  "advisory": "In FasterXML jackson-databind before versions 2.13.4.1 and 2.12.17.1, resource exhaustion can occur because of a lack of a check in primitive value deserializers to avoid deep wrapper array nesting, when the UNWRAP_SINGLE_VALUE_ARRAYS feature is enabled.\naliases: GHSA-jjjh-jjxp-wpff",
+  "surface": "项目源码或配置中存在开启 UNWRAP_SINGLE_VALUE_ARRAYS 这一反序列化特性的设置（对 ObjectMapper/JsonMapper 启用该 DeserializationFeature）。 | 项目代码中存在把 JSON 交给 jackson-databind 反序列化的调用点（ObjectMapper/JsonMapper/ObjectReader 的 readValue 等方法），使得基本类型目标值会经由 primitive ",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "com\\fasterxml\\jackson\\core\\jackson-databind\\2.13.4.2\\jackson-databind-2.13.4.2.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-annotations\\2.13.4\\jackson-annotations-2.13.4.jar",
+   "com\\fasterxml\\jackson\\core\\jackson-core\\2.13.4\\jackson-core-2.13.4.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-logback-1.2.3",
+  "component": "ch.qos.logback:logback-core",
+  "cve": "ch.qos.logback:logback-core",
+  "version": "1.2.3",
+  "fixed": "1.2.9 / 1.2.13 / 1.3.15 / 1.3.16 / 1.5.24-1.5.34 depending on the CVE",
+  "advisory": "summary: Logback \"receiver\" DOS vulnerability \nA serialization vulnerability in logback receiver component part of \nlogback version 1.4.11 allows an attacker to mount a Denial-Of-Service \nattack by sending poisoned data.\naliases: GHSA-vmq6-5m68-f53m",
+  "surface": "项目源码、配置或构建描述中引用了 logback receiver 组件（例如 <receiver> 元素或 SocketReceiver/ServerSocketReceiver/ReceiverBase/SocketServer/Soc | 项目使用服务端接收器类（ServerSocketReceiver、SimpleSocketServer 或 SocketServer）监听网络端口。 | 项目源码中存在对 logback receiver 组件的实例化、注册或启动调用（例如构造或引用 SocketReceiver / ServerSocketReceiver / SimpleSocketServer / SocketNode",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "ch\\qos\\logback\\logback-core\\1.2.3\\logback-core-1.2.3.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-netty-4.1.31",
+  "component": "io.netty:netty-codec-http",
+  "cve": "io.netty:netty-codec-http",
+  "version": "4.1.104.Final",
+  "fixed": "4.1.108.Final",
+  "advisory": "summary: Netty HttpPostRequestDecoder can OOM\nNetty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. The `HttpPostRequestDecoder` can be tricked to accumulate data. While the decoder can store items on the disk if configured so, there are no limits to the number of fields the form can have, an attacher can send a chunked post consisting of many small fields that will be accumulated in the `bodyListHttpData` list. The decoder cumulates bytes in the `undecodedChunk` buffer until it can decode a field, this field can cumulate data without limits. This vulnerability is fixed in 4.1.108.Final.\naliases: GHSA-5jpm-x58v-624v",
+  "surface": "项目源码中存在把 HTTP 请求体交给 HttpPostRequestDecoder 解析的调用点或构造点。 | 项目源码或配置中不存在针对表单字段数量或请求体/单字段缓冲总量的上限设置（如 maxFields、maxBodySize、maxBufferedBytes 等同类限制）。",
+  "usages": [
+   "sentinel-transport/sentinel-transport-netty-http/src/main/java/com/alibaba/csp/sentinel/transport/command/netty/HttpServerHandler.java:49  import io.netty.handler.codec.http.multipart.HttpPostRequestDecoder;",
+   "sentinel-transport/sentinel-transport-netty-http/src/main/java/com/alibaba/csp/sentinel/transport/command/netty/HttpServerHandler.java:183  HttpPostRequestDecoder postRequestDecoder = null;",
+   "sentinel-transport/sentinel-transport-netty-http/src/main/java/com/alibaba/csp/sentinel/transport/command/netty/HttpServerHandler.java:185  postRequestDecoder = new HttpPostRequestDecoder(request);",
+   "sentinel-cluster/sentinel-cluster-server-default/src/main/java/com/alibaba/csp/sentinel/cluster/server/log/ClusterServerStatLogUtil.java:42  .maxFileSizeMB(300)",
+   "sentinel-core/src/main/java/com/alibaba/csp/sentinel/cluster/log/ClusterClientStatLogUtil.java:43  .maxFileSizeMB(300)",
+   "sentinel-core/src/main/java/com/alibaba/csp/sentinel/cluster/log/ClusterStatLogUtil.java:45  .maxFileSizeMB(300)",
+   "sentinel-core/src/main/java/com/alibaba/csp/sentinel/eagleeye/BaseLoggerBuilder.java:24  protected long maxFileSize = 1024;",
+   "sentinel-core/src/main/java/com/alibaba/csp/sentinel/eagleeye/BaseLoggerBuilder.java:64  public T maxFileSizeMB(long maxFileSizeMB) {"
+  ],
+  "mode": "replay",
+  "lang": "java",
+  "jars": [
+   "io\\netty\\netty-codec-http\\4.1.104.Final\\netty-codec-http-4.1.104.Final.jar",
+   "io\\netty\\netty-common\\4.1.104.Final\\netty-common-4.1.104.Final.jar",
+   "io\\netty\\netty-buffer\\4.1.104.Final\\netty-buffer-4.1.104.Final.jar",
+   "io\\netty\\netty-transport\\4.1.104.Final\\netty-transport-4.1.104.Final.jar",
+   "io\\netty\\netty-resolver\\4.1.104.Final\\netty-resolver-4.1.104.Final.jar",
+   "io\\netty\\netty-codec\\4.1.104.Final\\netty-codec-4.1.104.Final.jar",
+   "io\\netty\\netty-handler\\4.1.104.Final\\netty-handler-4.1.104.Final.jar",
+   "io\\netty\\netty-transport-native-unix-common\\4.1.104.Final\\netty-transport-native-unix-common-4.1.104.Final.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-snakeyaml-1.32",
+  "component": "org.yaml:snakeyaml",
+  "cve": "org.yaml:snakeyaml",
+  "version": "1.32",
+  "fixed": "2.0",
+  "advisory": "summary: Remote Code execution in SnakeYAML\nSnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization. Deserializing yaml content provided by an attacker can lead to remote code execution. We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization. We recommend upgrading to version 2.0 and beyond.\naliases: GHSA-mjmj-j48q-9wg2",
+  "surface": "项目源码中存在使用 new Constructor(...) 构造 Yaml 解析器的调用点。 | 项目源码中不存在对 SafeConstructor 或 SafeConsturctor 的使用（未启用安全构造器）。 | 项目源码中存在用 Constructor 实例构造 Yaml 对象的调用点，形如 new Yaml(new Constructor(...))。",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\yaml\\snakeyaml\\1.32\\snakeyaml-1.32.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ },
+ {
+  "eid": "sentinel-spring-expression-5.2.24",
+  "component": "org.springframework:spring-expression",
+  "cve": "org.springframework:spring-expression",
+  "version": "5.2.24.RELEASE",
+  "fixed": "5.3.39 for CVE-2024-38808; the four 2026 SpEL CVEs have no fixed version on the 5.x line in the advisory data",
+  "advisory": "summary: CVE-2024-38808: Spring Expression DoS Vulnerability\nIn Spring Framework versions 5.3.0 - 5.3.38 and older unsupported versions, it is possible for a user to provide a specially crafted Spring Expression Language (SpEL) expression that may cause a denial of service (DoS) condition.\n\nSpecifically, an application is vulnerable when the following is true:\n\n  *  The application evaluates user-supplied SpEL expressions.\naliases: GHSA-9cmq-m9j5-mvww",
+  "surface": "项目源码中存在引用 SpEL 解析/求值 API 的调用点或类型引用（ExpressionParser、SpelExpressionParser、SpelExpression、parseExpression 之一）。 | 项目里对表达式的解析调用把非字面量（变量、方法参数或字段）作为表达式实参传入，而不是写死的常量字符串。 | 项目源码中存在调用上游 SpEL 解析或求值 API 的调用点",
+  "usages": [],
+  "mode": "discover",
+  "lang": "java",
+  "jars": [
+   "org\\springframework\\spring-expression\\5.2.24.RELEASE\\spring-expression-5.2.24.RELEASE.jar",
+   "org\\springframework\\spring-core\\5.2.24.RELEASE\\spring-core-5.2.24.RELEASE.jar",
+   "org\\springframework\\spring-jcl\\5.2.24.RELEASE\\spring-jcl-5.2.24.RELEASE.jar",
+   "javax\\servlet\\javax.servlet-api\\3.1.0\\javax.servlet-api-3.1.0.jar",
+   "jakarta\\servlet\\jakarta.servlet-api\\4.0.4\\jakarta.servlet-api-4.0.4.jar"
+  ]
+ }
+]

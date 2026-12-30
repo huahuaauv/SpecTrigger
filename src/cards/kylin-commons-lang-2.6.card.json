@@ -1,0 +1,191 @@
+{
+ "task": "kylin-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在 >= 3.0 且 < 3.18.0 区间内",
+   "upstream_quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在 >= 2.0 且 <= 2.6 区间内",
+   "upstream_quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目自身源码中存在把字符串交给 ClassUtils.getClass(...) 处理的调用点",
+   "upstream_quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\.getClass",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目自身的 .java 源码目录与多模块子模块源码目录",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "解析到的 org.apache.commons:commons-lang3 构件 jar 内存在 org.apache.commons.lang3.ClassUtils 类",
+   "upstream_quote": "ClassUtils.getClass(...)",
+   "gauge": {
+    "channel": "bytecode",
+    "artifact": "org.apache.commons:commons-lang3",
+    "enumerates": "项目构建解析出的 org.apache.commons:commons-lang3 jar 包内的 .class 条目",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "被测代码的源码中存在调用 ClassUtils.getClass(...) 的方法调用表达式",
+   "upstream_quote": "ClassUtils.getClass(...)",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\s*\\.\\s*getClass\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "artifact": null,
+    "enumerates": "所有 .java 源文件中的方法调用表达式",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "text": "被测代码的源码中不存在捕获 StackOverflowError 的 try/catch 处理逻辑",
+   "upstream_quote": "Because an Error is usually not handled by applications and libraries, a StackOverflowError could cause an application to stop.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "catch\\s*\\([^)]*StackOverflowError",
+    "exts": [
+     ".java"
+    ],
+    "artifact": null,
+    "enumerates": "所有 .java 源文件中的异常捕获块",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 39.1,
+   "usage": {
+    "completion_tokens": 4088,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3344,
+     "text_tokens": 744
+    },
+    "prompt_tokens": 1614,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1614
+    },
+    "total_tokens": 5702
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"上游类加载工具必须接收到一段足够长的、由外部输入的字符串并沿递归解析路径处理，最终抛出 StackOverflowError。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"commons-lang:commons-lang / org.apache.commons:commons-lang3\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.apache.commons:commons-lang3 版本落在 >= 3.0 且 < 3.18.0 区间内\",\n      \"upstream_quote\": \"org.apache.commons:commons-lang3 3.0 before 3.18.0\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-lang3\"\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 commons-lang:commons-lang 版本落在 >= 2.0 且 <= 2.6 区间内\",\n    ",
+   "shape": "上游类加载工具必须接收到一段足够长的、由外部输入的字符串并沿递归解析路径处理，最终抛出 StackOverflowError。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 46.8,
+   "usage": {
+    "completion_tokens": 5441,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4592,
+     "text_tokens": 848
+    },
+    "prompt_tokens": 1614,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "text_tokens": 1614
+    },
+    "total_tokens": 7055
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 ClassUtils.getClass(...) 接收到超长类名字符串，使上游库进入不受控递归直至抛出 StackOverflowError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"commons-lang / commons-lang3\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"被测代码解析到的 org.apache.commons:commons-lang3 版本满足 >=3.0 且 <3.18.0\",\n      \"upstream_quote\": \"org.apache.commons:commons-lang3 3.0 before 3.18.0\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": null,\n        \"exts\": null,\n        \"artifact\": \"org.apache.commons:commons-lang3\",\n        \"enumerates\": \"Maven/Gradle 依赖声明与版本锁中解析到的 commons-lang3 版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n  ",
+   "shape": "攻击者必须让 ClassUtils.getClass(...) 接收到超长类名字符串，使上游库进入不受控递归直至抛出 StackOverflowError。",
+   "attacker_position": "unknown"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 4088,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3344,
+    "text_tokens": 744
+   },
+   "prompt_tokens": 1614,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1614
+   },
+   "total_tokens": 5702
+  },
+  {
+   "completion_tokens": 5441,
+   "completion_tokens_details": {
+    "reasoning_tokens": 4592,
+    "text_tokens": 848
+   },
+   "prompt_tokens": 1614,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "text_tokens": 1614
+   },
+   "total_tokens": 7055
+  }
+ ]
+}

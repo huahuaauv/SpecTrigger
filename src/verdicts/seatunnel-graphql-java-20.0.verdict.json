@@ -1,0 +1,124 @@
+{
+ "task": "seatunnel-graphql-java-20.0",
+ "cve": "CVE-2023-28867",
+ "verdict": "exploitable",
+ "driver": "",
+ "suspend_bucket": "",
+ "files_seen": 5245,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 20.0; entry range and osv-events agree",
+   "text": "项目构建解析到的 com.graphql-java:graphql-java 版本小于 20.1（如 20.0、19.x、18.x、17.x 等受影响版本）。",
+   "quote": ">= 20.0, < 20.1",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "1 hit(s); first seatunnel-connectors-v2/connector-cassandra/src/main/java/org/apache/seatunnel/connectors/seatunnel/cassandra/sink/CassandraSinkWriter.java:126 completionStages.add(session.executeAsync(boundStatement));",
+   "text": "项目源码中存在把 GraphQL 查询文档字符串交给 graphql-java 解析或执行的调用点（如 GraphQL.parse、GraphQL.execute、ExecutionInput 等入口）。",
+   "quote": "an attacker can send a crafted GraphQL query that causes stack consumption",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目内全部 .java/.kt 源码文件中对 graphql-java schema 与 GraphQL 构建 API 的使用",
+   "text": "项目源码中确实构造并使用 graphql-java 的 GraphQL/GraphQLSchema 对象（而不仅仅是在依赖声明里出现该库）。",
+   "quote": "GraphQL Java (aka graphql-java)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目内全部 .java/.kt 源码文件中出现的查询深度/复杂度限制符号或配置键",
+   "text": "项目源码中不存在对交给 graphql-java 的查询做递归深度上限校验或配置上游深度限制 instrumentation 的逻辑。",
+   "quote": "causes stack consumption",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first seatunnel-connectors-v2/connector-graphql/src/main/java/org/apache/seatunnel/connectors/seatunnel/graphql/config/GraphQLSinkOptions.java:26 public class GraphQLSinkOptions extends HttpCommonOptions {",
+   "text": "项目源码中存在把 GraphQL 查询字符串交给该库自身解析/执行入口（GraphQL 实例的解析与执行 API）的调用点。",
+   "quote": "an attacker can send a crafted GraphQL query that causes stack consumption.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 .java / .kt 源文件与配置文件中出现的上述守卫符号",
+   "text": "项目源码中不存在对该库查询深度或复杂度施加上限的守卫（例如 MaxQueryDepth / QueryComplexity / DepthLimit / maxDepth 之类的配置项或 Instrumentation）。",
+   "quote": "causes stack consumption",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 20.0; entry range and osv-events agree",
+   "text": "项目解析到的该库版本不等于任一修复版本（20.1、19.4、18.4、17.5），即未被修复版本覆盖。",
+   "quote": "The fixed versions are 20.1, 19.4, 18.4, 17.5",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c3",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目内全部 .java/.kt 源码文件中对 graphql-java schema 与 GraphQL 构建 API 的使用",
+   "text": "项目源码中确实构造并使用 graphql-java 的 GraphQL/GraphQLSchema 对象（而不仅仅是在依赖声明里出现该库）。",
+   "quote": "GraphQL Java (aka graphql-java)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目内全部 .java/.kt 源码文件中出现的查询深度/复杂度限制符号或配置键",
+   "text": "项目源码中不存在对交给 graphql-java 的查询做递归深度上限校验或配置上游深度限制 instrumentation 的逻辑。",
+   "quote": "causes stack consumption",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 20.0; entry range and osv-events agree",
+   "text": "项目解析到的该库版本不等于任一修复版本（20.1、19.4、18.4、17.5），即未被修复版本覆盖。",
+   "quote": "The fixed versions are 20.1, 19.4, 18.4, 17.5",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

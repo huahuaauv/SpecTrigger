@@ -1,0 +1,239 @@
+{
+ "task": "jeecg-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目依赖解析结果中的 commons-lang:commons-lang 版本落在 2.0 至 2.6（含 2.6）区间内",
+   "upstream_quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "commons-lang:commons-lang",
+    "enumerates": "项目构建文件与依赖锁定文件中解析出的 commons-lang:commons-lang 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点",
+   "upstream_quote": "ClassUtils.getClass(...)",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\s*\\.\\s*getClass\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目依赖解析结果中的 org.apache.commons:commons-lang3 版本低于 3.18.0",
+   "upstream_quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "org.apache.commons:commons-lang3",
+    "enumerates": "项目构建文件与依赖锁定文件中解析出的 org.apache.commons:commons-lang3 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目在把字符串交给 ClassUtils.getClass(...) 之前，没有对字符串长度设置上限或做字符白名单校验",
+   "upstream_quote": "StackOverflowError on very long inputs",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "(?i)maxlength|max_length|length\\s*\\(\\s*\\)\\s*[<>=]|matches\\s*\\(|Pattern\\s*\\.\\s*compile",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源码文件中的长度上限或字符白名单校验符号",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目依赖解析到的 org.apache.commons:commons-lang3 版本落在 [3.0, 3.18.0) 区间内。",
+   "upstream_quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.commons:commons-lang3",
+    "enumerates": "项目的依赖解析结果（构建文件与锁文件中的 commons-lang3 版本）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把类名交给 ClassUtils.getClass(...) 的调用点。",
+   "upstream_quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\s*\\.\\s*getClass",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目内全部 .java 源文件中的 ClassUtils.getClass 调用点",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "control_point",
+   "decisive": false,
+   "text": "存在以非字符串字面量（变量或表达式）作为实参调用 ClassUtils.getClass(...) 的位置，即该入参不是写死的常量。",
+   "upstream_quote": "The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\s*\\.\\s*getClass\\s*\\(\\s*[^\"\\s]",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目内全部 .java 源文件中以非字面量实参调用 ClassUtils.getClass 的位置",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c8",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中没有捕获 StackOverflowError 的处理逻辑（catch 或等价的错误处理器注册）。",
+   "upstream_quote": "Because an Error is usually not handled by applications and libraries",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "StackOverflowError",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目内全部 .java 源文件中对 StackOverflowError 的引用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 53.9,
+   "usage": {
+    "completion_tokens": 5950,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5085,
+     "text_tokens": 865
+    },
+    "prompt_tokens": 1627,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1627
+    },
+    "total_tokens": 7577
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 ClassUtils.getClass(...) 接收到一个极长（远超正常类名长度）的字符串，使类名解析递归耗尽调用栈并抛出 StackOverflowError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"commons-lang:commons-lang\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析结果中的 commons-lang:commons-lang 版本落在 2.0 至 2.6（含 2.6）区间内\",\n      \"upstream_quote\": \"commons-lang:commons-lang 2.0 to 2.6\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"commons-lang:commons-lang\",\n        \"enumerates\": \"项目构建文件与依赖锁定文件中解析出的 commons-lang:commons-lang 版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class",
+   "shape": "攻击者必须让上游库的 ClassUtils.getClass(...) 接收到一个极长（远超正常类名长度）的字符串，使类名解析递归耗尽调用栈并抛出 StackOverflowError。",
+   "attacker_position": "unknown"
+  },
+  {
+   "k": 1,
+   "secs": 36.4,
+   "usage": {
+    "completion_tokens": 4321,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3307,
+     "text_tokens": 1014
+    },
+    "prompt_tokens": 1627,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "text_tokens": 1627
+    },
+    "total_tokens": 5948
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 ClassUtils.getClass(...) 接收到极长的类名字符串，使解析过程发生未受控递归并最终抛出 StackOverflowError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"Apache Commons Lang\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析到的 org.apache.commons:commons-lang3 版本落在 [3.0, 3.18.0) 区间内。\",\n      \"upstream_quote\": \"org.apache.commons:commons-lang3 3.0 before 3.18.0\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-lang3\",\n        \"enumerates\": \"项目的依赖解析结果（构建文件与锁文件中的 commons-lang3 版本）\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"decisive\": true",
+   "shape": "攻击者必须让上游库的 ClassUtils.getClass(...) 接收到极长的类名字符串，使解析过程发生未受控递归并最终抛出 StackOverflowError。",
+   "attacker_position": "unknown"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 5950,
+   "completion_tokens_details": {
+    "reasoning_tokens": 5085,
+    "text_tokens": 865
+   },
+   "prompt_tokens": 1627,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1627
+   },
+   "total_tokens": 7577
+  },
+  {
+   "completion_tokens": 4321,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3307,
+    "text_tokens": 1014
+   },
+   "prompt_tokens": 1627,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "text_tokens": 1627
+   },
+   "total_tokens": 5948
+  }
+ ]
+}

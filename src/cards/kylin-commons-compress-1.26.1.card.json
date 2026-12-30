@@ -1,0 +1,213 @@
+{
+ "task": "kylin-commons-compress-1.26.1",
+ "cve": "CVE-2024-26308",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目构建解析出的 org.apache.commons:commons-compress 版本大于等于 1.21 且小于 1.26.0，即落在受影响区间内。",
+   "upstream_quote": "from 1.21 before 1.26",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.commons:commons-compress",
+    "enumerates": "项目的依赖声明与已解析依赖结果（pom.xml / build.gradle / 依赖锁文件）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把输入流交给 commons-compress Pack200 解压器的调用点（Pack200CompressorInputStream 或 Pack200UnpackerAdapter 或 Pack200Strategy）。",
+   "upstream_quote": "Apache Commons Compress: OutOfMemoryError unpacking broken Pack200 file",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Pack200CompressorInputStream|Pack200UnpackerAdapter|Pack200Strategy",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目内全部 .java 源文件（含测试与生成目录）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中不存在把该 Pack200 解压调用显式切换到落盘受限策略的调用或配置（未出现 Pack200Strategy.TEMP_FILE）。",
+   "upstream_quote": "Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "Pack200Strategy\\.TEMP_FILE",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目内全部 .java 源文件（含测试与生成目录）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "precondition",
+   "decisive": false,
+   "text": "commons-compress 以 compile 或 runtime 作用域进入运行期类路径，而非 provided、optional 或 test 作用域。",
+   "upstream_quote": "Users are recommended to upgrade to version 1.26, which fixes the issue.",
+   "gauge": {
+    "channel": "runtime_form",
+    "enumerates": "项目构建文件中的依赖作用域声明与最终运行期类路径",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中至少存在一处对 commons-compress Pack200 解包设施的引用（Pack200Utils 或 harmony.pack200/harmony.unpack200 下的类）。",
+   "upstream_quote": "OutOfMemoryError unpacking broken Pack200 file",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Pack200Utils|Pack200Unpacker|harmony\\.pack200|harmony\\.unpack200",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部源码文件中的 import、类型引用与静态调用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "control_point",
+   "decisive": true,
+   "text": "项目源码中至少存在一处真正触发 Pack200 解包动作的执行调用（调用 unpack( 方法名、或构造 Pack200 的 Archive 对象、或调用 unpack200 相关入口）。",
+   "upstream_quote": "unpacking broken Pack200 file",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "\\.unpack\\(|new\\s+Archive\\(|unpack200",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部源码文件中的方法调用与对象构造表达式",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "text": "依赖解析得到的 commons-compress 制品中确实包含 Pack200 解包类（该类未被裁剪、重定位或以 provided 形式缺席）。",
+   "upstream_quote": "Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.",
+   "gauge": {
+    "channel": "bytecode",
+    "pattern": "org/apache/commons/compress/harmony/unpack200/Archive",
+    "artifact": "org.apache.commons:commons-compress",
+    "enumerates": "解析后 commons-compress jar 内的类条目集合",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 79.5,
+   "usage": {
+    "completion_tokens": 9236,
+    "completion_tokens_details": {
+     "reasoning_tokens": 8351,
+     "text_tokens": 884
+    },
+    "prompt_tokens": 1376,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1376
+    },
+    "total_tokens": 10612
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让项目的 commons-compress Pack200 解压入口（Pack200CompressorInputStream/Pack200UnpackerAdapter）处理其构造的、规模声明被放大的损坏 Pack200 流，使库在无上限约束下做内存分配直至 OutOfMemoryError。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.apache.commons:commons-compress\",\n    \"symbols\": [\"Pack200CompressorInputStream\", \"Pack200UnpackerAdapter\", \"Pack200Strategy\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目构建解析出的 org.apache.commons:commons-compress 版本大于等于 1.21 且小于 1.26.0，即落在受影响区间内。\",\n      \"upstream_quote\": \"from 1.21 before 1.26\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-compress\",\n        \"enumerates\": \"项目的依赖声明与已解析依赖结果（pom.xml / build.gradle / 依赖",
+   "shape": "攻击者必须让项目的 commons-compress Pack200 解压入口（Pack200CompressorInputStream/Pack200UnpackerAdapter）处理其构造的、规模声明被放大的损坏 Pack200 流，使库在无上限约束下做内存分配直至 OutOfMemoryError。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 29.9,
+   "usage": {
+    "completion_tokens": 3256,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2360,
+     "text_tokens": 896
+    },
+    "prompt_tokens": 1376,
+    "prompt_tokens_details": {
+     "cached_tokens": 1280,
+     "text_tokens": 1376
+    },
+    "total_tokens": 4632
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 Apache Commons Compress 的 Pack200 解包设施去解析一个被构造坏的 Pack200 文件，触发无上限的资源分配导致 OutOfMemoryError。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.apache.commons:commons-compress\",\n    \"symbols\": [\"Pack200Utils\", \"Pack200Unpacker\", \"Archive\", \"Unpacker\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目构建解析到的 org.apache.commons:commons-compress 版本满足 >=1.21 且 <1.26.0（即落在受影响区间内，1.26.1 等已修版本不满足）。\",\n      \"upstream_quote\": \"This issue affects Apache Commons Compress: from 1.21 before 1.26.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-compress\",\n        \"enumerates\": \"项目的依赖清单与依赖解析结果中出现的 commons-compress 版本号\",\n        \"closed_",
+   "shape": "攻击者必须让 Apache Commons Compress 的 Pack200 解包设施去解析一个被构造坏的 Pack200 文件，触发无上限的资源分配导致 OutOfMemoryError。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 9236,
+   "completion_tokens_details": {
+    "reasoning_tokens": 8351,
+    "text_tokens": 884
+   },
+   "prompt_tokens": 1376,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1376
+   },
+   "total_tokens": 10612
+  },
+  {
+   "completion_tokens": 3256,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2360,
+    "text_tokens": 896
+   },
+   "prompt_tokens": 1376,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280,
+    "text_tokens": 1376
+   },
+   "total_tokens": 4632
+  }
+ ]
+}

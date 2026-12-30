@@ -1,0 +1,80 @@
+{
+ "task": "sentinel-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "verdict": "not_exploitable",
+ "driver": "c3",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 2.6; sources disagree (entry range says affected, osv-events says clear) -> not comparable",
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在受影响区间 [2.0, 2.6] 内（2.6 为最后受影响版本）。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.14.0; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在受影响区间 [3.0, 3.18.0) 内。",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源文件",
+   "text": "项目源码中存在对 ClassUtils.getClass 的调用点。",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源文件中 ClassUtils.getClass 的调用点",
+   "text": "项目调用 ClassUtils.getClass 时传入的第一个实参不是字符串字面量（即非常量表达式）。",
+   "quote": "StackOverflowError on very long inputs",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点",
+   "quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点",
+   "quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

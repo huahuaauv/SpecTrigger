@@ -1,0 +1,249 @@
+{
+ "task": "linkis-commons-fileupload-1.6.0",
+ "cve": "CVE-2025-48976",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 commons-fileupload 版本落在 1.0 至 1.6.0 之前，或落在 2.0.0-M1 至 2.0.0-M4 之前。",
+   "upstream_quote": "from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "commons-fileupload:commons-fileupload",
+    "enumerates": "构建文件与依赖锁文件中声明的 commons-fileupload 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把 multipart 请求交给 Commons FileUpload 解析的调用点（FileUpload/ServletFileUpload/FileUploadBase/FileItemIterator）。",
+   "upstream_quote": "Apache Commons FileUpload",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "FileUpload|ServletFileUpload|FileUploadBase|FileItemIterator|FileItemStream|DiskFileItemFactory|MultipartStream|ServletRequestContext",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目所有 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码中没有调用 Commons FileUpload 为 part headers 提供的专门资源上限方法（setHeaderSizeMax 或 setPartHeaderSizeMax）。",
+   "upstream_quote": "insufficient limits",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setHeaderSizeMax|setPartHeaderSizeMax|HeaderSizeMax",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目所有 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目使用流式 multipart 解析 API（FileItemIterator/FileItemStream），该 API 会为每个 part 读取 headers。",
+   "upstream_quote": "multipart headers",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "FileItemIterator|FileItemStream",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目所有 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目只设置了总请求或文件大小上限（setSizeMax/setFileSizeMax），没有设置 part headers 专用上限。",
+   "upstream_quote": "insufficient limits",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "setSizeMax|setFileSizeMax",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目所有 Java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码里存在把 HTTP multipart 请求交给 Commons FileUpload 解析的调用点或配置项。",
+   "upstream_quote": "FileUpload DoS via part headers",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ServletFileUpload|JakartaServletFileUpload|FileUploadBase|DiskFileItemFactory|FileItemIterator|parseRequest",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件中的 import 语句与调用点",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码里不存在对 multipart 头大小或部件数量设置上限的调用。",
+   "upstream_quote": "multipart headers with insufficient limits",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setFileCountMax|setHeaderSizeMax|setFileSizeMax|setSizeMax|setRequestSizeMax",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件中对该库任一上限设置方法的调用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目随源码提交的部署配置文件里不存在对 multipart 请求体或头部大小的上限设置。",
+   "upstream_quote": "Allocation of resources for multipart headers with insufficient limits",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "maxPostSize|maxRequestSize|maxPartCount|maxHeaderSize|multipart",
+    "exts": [
+     ".xml",
+     ".properties",
+     ".yml",
+     ".yaml",
+     ".conf"
+    ],
+    "enumerates": "仓库内的部署与框架配置文件，不含容器或反向代理的运行时外部配置",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 80.7,
+   "usage": {
+    "completion_tokens": 8488,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7478,
+     "text_tokens": 1009
+    },
+    "prompt_tokens": 1471,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 1471
+    },
+    "total_tokens": 9959
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库接收到一个包含大量或超大 part headers 的 multipart 请求。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"commons-fileupload:commons-fileupload\",\n    \"symbols\": [\n      \"FileUploadBase\",\n      \"ServletFileUpload\",\n      \"FileUpload\",\n      \"FileItemIterator\",\n      \"MultipartStream\"\n    ]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 commons-fileupload 版本落在 1.0 至 1.6.0 之前，或落在 2.0.0-M1 至 2.0.0-M4 之前。\",\n      \"upstream_quote\": \"from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"commons-fileupload:commons-fileupload\",\n        \"enumerates\": \"构建文件与依赖锁文件中声明的 commons-fi",
+   "shape": "攻击者必须让上游库接收到一个包含大量或超大 part headers 的 multipart 请求。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 38.9,
+   "usage": {
+    "completion_tokens": 4297,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3450,
+     "text_tokens": 847
+    },
+    "prompt_tokens": 1471,
+    "prompt_tokens_details": {
+     "cached_tokens": 1408,
+     "text_tokens": 1471
+    },
+    "total_tokens": 5768
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库去解析一个带有多量或超大 multipart 头的请求，而解析时没有启用头数量/头大小的上限。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"Apache Commons FileUpload\",\n    \"symbols\": [\"FileUpload\", \"multipart headers\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码里存在把 HTTP multipart 请求交给 Commons FileUpload 解析的调用点或配置项。\",\n      \"upstream_quote\": \"FileUpload DoS via part headers\",\n      \"gauge\": {\n        \"channel\": \"grep_present\",\n        \"pattern\": \"ServletFileUpload|JakartaServletFileUpload|FileUploadBase|DiskFileItemFactory|FileItemIterator|parseRequest\",\n        \"exts\": [\".java\"],\n        \"enumerates\": \"项目全部 .java 源文件中的 import 语句与调用点\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n   ",
+   "shape": "攻击者必须让上游库去解析一个带有多量或超大 multipart 头的请求，而解析时没有启用头数量/头大小的上限。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 8488,
+   "completion_tokens_details": {
+    "reasoning_tokens": 7478,
+    "text_tokens": 1009
+   },
+   "prompt_tokens": 1471,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1471
+   },
+   "total_tokens": 9959
+  },
+  {
+   "completion_tokens": 4297,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3450,
+    "text_tokens": 847
+   },
+   "prompt_tokens": 1471,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408,
+    "text_tokens": 1471
+   },
+   "total_tokens": 5768
+  }
+ ]
+}

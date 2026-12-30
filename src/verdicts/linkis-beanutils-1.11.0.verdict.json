@@ -1,0 +1,113 @@
+{
+ "task": "linkis-beanutils-1.11.0",
+ "cve": "CVE-2025-48734",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 5926,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 1.11.0; entry range only -> outside",
+   "text": "依赖解析结果中的 commons-beanutils:commons-beanutils 版本落在修复版本之前（1.x 低于 1.11.0）。",
+   "quote": "This issue affects Apache Commons BeanUtils 1.x before 1.11.0, and 2.x before 2.0.0-M2.",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first linkis-commons/linkis-common/src/main/java/org/apache/linkis/common/io/FsPath.java:38 public static final boolean WINDOWS = System.getProperty(\"os.name\").startsWith(\"Windows\");",
+   "text": "项目源码中存在把属性路径交给 PropertyUtilsBean 的 getProperty 或 getNestedProperty 进行解析的调用点。",
+   "quote": "passes property paths from an external source directly to the getProperty() method of PropertyUtilsBean",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目没有注册或启用用于抑制 declaredClass 级别属性访问的 BeanIntrospector（即未主动打开该防护）。",
+   "quote": "This can be used to stop attackers from using the declared class property of Java enum objects to get access to the classloader. However this protection was not enabled by default.",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中没有对字面属性名 declaredClass 做过滤、黑名单或白名单拦截。",
+   "quote": "an attacker can access the enum's class loader via the 'declaredClass' property",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first linkis-commons/linkis-common/src/main/java/org/apache/linkis/common/io/FsPath.java:38 public static final boolean WINDOWS = System.getProperty(\"os.name\").startsWith(\"Windows\");",
+   "text": "被检查的源码中存在对 PropertyUtilsBean 或 BeanUtilsBean 的 getProperty 或 getNestedProperty 的调用点。",
+   "quote": "If an application using Commons BeanUtils passes property paths from an external source directly to the getProperty() method of PropertyUtilsBean",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.xml,.properties; enumerated: 被检查源码与配置文件中所有 .java/.xml/.properties 文件",
+   "text": "被检查的源码或配置中没有注册 SuppressDeclaredClassBeanIntrospector 来屏蔽 declaredClass 属性。",
+   "quote": "A special BeanIntrospector class was added in version 1.9.2.",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.xml; enumerated: 被检查源码与配置文件中所有 .java/.properties/.xml 文件",
+   "text": "被检查的源码中不存在对属性名 declaredClass 的显式过滤、拒绝或白名单限制。",
+   "quote": "declaredClass",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中没有对字面属性名 declaredClass 做过滤、黑名单或白名单拦截。",
+   "quote": "an attacker can access the enum's class loader via the 'declaredClass' property",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.xml; enumerated: 被检查源码与配置文件中所有 .java/.properties/.xml 文件",
+   "text": "被检查的源码中不存在对属性名 declaredClass 的显式过滤、拒绝或白名单限制。",
+   "quote": "declaredClass",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

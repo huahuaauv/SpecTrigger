@@ -1,0 +1,8 @@
+{
+ "id": "jeecg-freemarker-2.3.34",
+ "cve": "CVE-2026-84939",
+ "osv_source": "osv404",
+ "osv_present": false,
+ "isolation_redactions": [],
+ "chars": 752
+}

@@ -1,0 +1,102 @@
+{
+ "task": "jeecgboot-okhttp-4.4.1",
+ "cve": "CVE-2021-0341",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 3860,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 4.4.1; entry range only",
+   "text": "项目依赖解析得到的 com.squareup.okhttp3:okhttp 版本落在受影响区间内（即 <= 4.9.1，尚未升级到 4.9.2）。",
+   "quote": "okhttp <= 4.9.1",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目所有 .java/.kt 源文件中对 OkHttpClient 的引用（0 命中即可判定项目未使用该库客户端）",
+   "text": "项目源码中存在创建或以构建器方式配置该库 HTTP 客户端的调用点（OkHttpClient / OkHttpClient.Builder），因而会经由该库默认的主机名校验路径处理服务器证书。",
+   "quote": "In verifyHostName of OkHostnameVerifier.java",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目所有 .java/.kt 源文件中对 hostnameVerifier 的调用或赋值（0 命中即判定未覆盖默认校验器）",
+   "text": "项目中没有通过该库客户端构建器的 hostnameVerifier 方法安装自定义主机名校验器（若安装了自定义实现，则不会执行该库自带的校验逻辑）。",
+   "quote": "there is a possible way to accept a certificate for the wrong domain",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目实际加载的 okhttp 构件内存在 okhttp3.internal.tls.OkHostnameVerifier 这个类（未被裁剪、替换或 exclusions 掉）。",
+   "quote": "OkHostnameVerifier.java",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 .java/.kt 源码文件",
+   "text": "项目源码中不存在自定义主机名校验器（没有任何 HostnameVerifier 的实现或 hostnameVerifier 设置），即库的默认校验逻辑不会被替换掉。",
+   "quote": "In verifyHostName of OkHostnameVerifier.java, there is a possible way to accept a certificate for the wrong domain due to improperly used crypto.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 .java/.kt 源码文件",
+   "text": "项目源码中不存在证书固定（CertificatePinner）配置，即没有第二道把凭据限定到特定公钥的约束。",
+   "quote": "This could lead to remote information disclosure with no additional execution privileges needed.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目实际加载的 okhttp 构件内存在 okhttp3.internal.tls.OkHostnameVerifier 这个类（未被裁剪、替换或 exclusions 掉）。",
+   "quote": "OkHostnameVerifier.java",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 .java/.kt 源码文件",
+   "text": "项目源码中不存在证书固定（CertificatePinner）配置，即没有第二道把凭据限定到特定公钥的约束。",
+   "quote": "This could lead to remote information disclosure with no additional execution privileges needed.",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

@@ -1,0 +1,239 @@
+{
+ "task": "kylin-jettison-1.5.2",
+ "cve": "CVE-2023-1436",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4（即落在受影响区间内）。",
+   "upstream_quote": "org.codehaus.jettison:jettison",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "org.codehaus.jettison:jettison",
+    "enumerates": "项目依赖声明与依赖锁定文件解析出的 jettison 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把集合对象作为实参传给该库 JSONArray 构造器的调用点（形如 new JSONArray(...)）。",
+   "upstream_quote": "constructing a JSONArray from a Collection",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+JSONArray\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源文件中 JSONArray 构造调用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目源码中存在由外部 JSON 内容驱动该库 JSON 类型构造的调用点（形如 new JSONObject(...) 或 new JSONArray(...)）。",
+   "upstream_quote": "creating a crafted JSONArray",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+JSONObject\\s*\\(|new\\s+JSONArray\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源文件中该库 JSON 类型的构造调用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中不存在对集合自引用/循环结构的检测或递归深度上限控制（无 circular、cycle、selfRef、depthLimit、maxDepth 之类标识符）。",
+   "upstream_quote": "a self-reference in one of its elements",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "(?i)(circular|cycle|selfref|self_ref|depthlimit|maxdepth)",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源文件中的标识符与字符串字面量",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "text": "项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4，落在受影响区间内。",
+   "upstream_quote": "1.5.2 is inside [0, 1.5.4)",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.codehaus.jettison:jettison"
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码里存在把集合或变量交给 Jettison JSONArray 构造函数创建 JSON 数组的调用点。",
+   "upstream_quote": "constructing a JSONArray from a Collection",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+JSONArray\\s*\\(\\s*[A-Za-z_]",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目中所有 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "text": "项目在把集合交给 Jettison 构造 JSONArray 之前，没有对集合做自引用检测或递归深度限制。",
+   "upstream_quote": "An infinite recursion is triggered in Jettison when constructing a JSONArray from a Collection that contains a self-reference",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "(maxDepth|depthLimit|maxRecursion|detectCycle|checkCycle)",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目中所有 .java 源文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c8",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目存在接收外部请求体、请求参数或反序列化数据并可能将其组织成 Collection 的入口点。",
+   "upstream_quote": "denial of service when creating a crafted JSONArray",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "(@RequestBody|@RequestParam|HttpServletRequest|getInputStream|readValue|readObject|fromJson)",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目中所有 .java 源文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 40.7,
+   "usage": {
+    "completion_tokens": 4569,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3657,
+     "text_tokens": 912
+    },
+    "prompt_tokens": 1322,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1322
+    },
+    "total_tokens": 5891
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库在执行 new JSONArray(Collection) 构造路径时收到的集合中存在指向集合自身（或形成环）的元素，使递归展开无限进行直到 StackOverflowError。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.codehaus.jettison:jettison\",\n    \"symbols\": [\"JSONArray\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4（即落在受影响区间内）。\",\n      \"upstream_quote\": \"org.codehaus.jettison:jettison\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"org.codehaus.jettison:jettison\",\n        \"enumerates\": \"项目依赖声明与依赖锁定文件解析出的 jettison 版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n     ",
+   "shape": "攻击者必须让上游库在执行 new JSONArray(Collection) 构造路径时收到的集合中存在指向集合自身（或形成环）的元素，使递归展开无限进行直到 StackOverflowError。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 45.0,
+   "usage": {
+    "completion_tokens": 6079,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5289,
+     "text_tokens": 789
+    },
+    "prompt_tokens": 1322,
+    "prompt_tokens_details": {
+     "cached_tokens": 1280,
+     "text_tokens": 1322
+    },
+    "total_tokens": 7401
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 Jettison 的 JSONArray 构造函数接收到一个包含自引用元素的 Collection，且该 Collection 的内容来自外部可控数据。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.codehaus.jettison:jettison\",\n    \"symbols\": [\"JSONArray\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"control_point\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4，落在受影响区间内。\",\n      \"upstream_quote\": \"1.5.2 is inside [0, 1.5.4)\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.codehaus.jettison:jettison\"\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码里存在把集合或变量交给 Jettison JSONArray 构造函数创建 JSON 数组的调用点。\",\n      \"upstream_quote\": \"constructing a JSONArray from a Collect",
+   "shape": "攻击者必须让 Jettison 的 JSONArray 构造函数接收到一个包含自引用元素的 Collection，且该 Collection 的内容来自外部可控数据。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 4569,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3657,
+    "text_tokens": 912
+   },
+   "prompt_tokens": 1322,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1322
+   },
+   "total_tokens": 5891
+  },
+  {
+   "completion_tokens": 6079,
+   "completion_tokens_details": {
+    "reasoning_tokens": 5289,
+    "text_tokens": 789
+   },
+   "prompt_tokens": 1322,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280,
+    "text_tokens": 1322
+   },
+   "total_tokens": 7401
+  }
+ ]
+}

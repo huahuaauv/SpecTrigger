@@ -1,0 +1,2430 @@
+{
+ "PowerJob-CVE-2022-21724": {
+  "artifact_manifest": "org.postgresql:postgresql",
+  "deps": {
+   "c1": {
+    "versions": [
+     "42.6.0",
+     "42.2.14"
+    ],
+    "candidates": [
+     {
+      "version": "42.6.0",
+      "from": "powerjob-server/pom.xml",
+      "how": "dependency postgresql"
+     },
+     {
+      "version": "42.6.0",
+      "from": "powerjob-server/pom.xml",
+      "how": "property postgresql.version"
+     },
+     {
+      "version": "42.2.14",
+      "from": "powerjob-worker-agent/pom.xml",
+      "how": "dependency postgresql"
+     },
+     {
+      "version": "42.2.14",
+      "from": "powerjob-worker-agent/pom.xml",
+      "how": "property postgresql.version"
+     }
+    ],
+    "why": "2 distinct version(s): 42.6.0,42.2.14",
+    "artifact": "org.postgresql:postgresql"
+   }
+  },
+  "n_build_files": 23
+ },
+ "alibaba-nacos-20caf99-CVE-2025-55752": {
+  "artifact_manifest": "org.apache.tomcat:tomcat-annotations-api",
+  "deps": {
+   "c1": {
+    "versions": [
+     "9.0.99"
+    ],
+    "candidates": [
+     {
+      "version": "9.0.99",
+      "from": "pom.xml",
+      "how": "dependency tomcat-annotations-api"
+     },
+     {
+      "version": "9.0.99",
+      "from": "pom.xml",
+      "how": "managed tomcat-annotations-api"
+     }
+    ],
+    "why": "1 distinct version(s): 9.0.99",
+    "artifact": "org.apache.tomcat:tomcat-annotations-api"
+   }
+  },
+  "n_build_files": 38
+ },
+ "apache-airflow-3dbad4f-CVE-2023-47248": {
+  "artifact_manifest": "pyarrow",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'pyarrow' not declared in any build file",
+    "artifact": "pyarrow"
+   }
+  },
+  "n_build_files": 13
+ },
+ "apache-dubbo-1d1bb26-CVE-2023-6378": {
+  "artifact_manifest": "ch.qos.logback:logback-classic",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.2.11"
+    ],
+    "candidates": [
+     {
+      "version": "1.2.11",
+      "from": "dubbo-dependencies-bom/pom.xml",
+      "how": "dependency logback-classic"
+     },
+     {
+      "version": "1.2.11",
+      "from": "dubbo-dependencies-bom/pom.xml",
+      "how": "managed logback-classic"
+     }
+    ],
+    "why": "1 distinct version(s): 1.2.11",
+    "artifact": "ch.qos.logback:logback-classic"
+   }
+  },
+  "n_build_files": 130
+ },
+ "apache-dubbo-218aab1-CVE-2024-7254": {
+  "artifact_manifest": "com.google.protobuf:protobuf-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.25.5"
+    ],
+    "candidates": [
+     {
+      "version": "3.25.5",
+      "from": "dubbo-dependencies-bom/pom.xml",
+      "how": "dependency protobuf-java"
+     },
+     {
+      "version": "3.25.5",
+      "from": "dubbo-dependencies-bom/pom.xml",
+      "how": "managed protobuf-java"
+     },
+     {
+      "version": "3.25.5",
+      "from": "dubbo-dependencies-bom/pom.xml",
+      "how": "property protobuf-java_version"
+     },
+     {
+      "version": "3.25.5",
+      "from": "dubbo-maven-plugin/pom.xml",
+      "how": "dependency protobuf-java"
+     },
+     {
+      "version": "3.25.5",
+      "from": "dubbo-maven-plugin/pom.xml",
+      "how": "property protobuf-java.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.25.5",
+    "artifact": "com.google.protobuf:protobuf-java"
+   }
+  },
+  "n_build_files": 128
+ },
+ "apache-flink-0630952-CVE-2022-42003": {
+  "artifact_manifest": "com.fasterxml.jackson.core:jackson-databind",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.13.2.2"
+    ],
+    "candidates": [
+     {
+      "version": "2.13.2.2",
+      "from": "flink-end-to-end-tests/flink-end-to-end-tests-aws-kinesis-firehose/pom.xml",
+      "how": "dependency jackson-databind"
+     }
+    ],
+    "why": "1 distinct version(s): 2.13.2.2",
+    "artifact": "com.fasterxml.jackson.core:jackson-databind"
+   },
+   "c6": {
+    "versions": [
+     "2.13.2.2"
+    ],
+    "candidates": [
+     {
+      "version": "2.13.2.2",
+      "from": "flink-end-to-end-tests/flink-end-to-end-tests-aws-kinesis-firehose/pom.xml",
+      "how": "dependency jackson-databind"
+     }
+    ],
+    "why": "1 distinct version(s): 2.13.2.2",
+    "artifact": "com.fasterxml.jackson.core:jackson-databind"
+   }
+  },
+  "n_build_files": 222
+ },
+ "apache-flink-46cbe8b-CVE-2025-12183": {
+  "artifact_manifest": "org.lz4:lz4-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.8.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.8.0",
+      "from": "pom.xml",
+      "how": "dependency lz4-java"
+     },
+     {
+      "version": "1.8.0",
+      "from": "pom.xml",
+      "how": "managed lz4-java"
+     }
+    ],
+    "why": "1 distinct version(s): 1.8.0",
+    "artifact": "org.lz4:lz4-java"
+   }
+  },
+  "n_build_files": 183
+ },
+ "apache-flink-46cbe8b-CVE-2025-66566": {
+  "artifact_manifest": "org.lz4:lz4-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.8.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.8.0",
+      "from": "pom.xml",
+      "how": "dependency lz4-java"
+     },
+     {
+      "version": "1.8.0",
+      "from": "pom.xml",
+      "how": "managed lz4-java"
+     }
+    ],
+    "why": "1 distinct version(s): 1.8.0",
+    "artifact": "org.lz4:lz4-java"
+   }
+  },
+  "n_build_files": 183
+ },
+ "apache-flink-e4ea3d8-CVE-2025-48924": {
+  "artifact_manifest": "(no component could be identified by the source pipeline)",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.12.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     }
+    ],
+    "why": "1 distinct version(s): 3.12.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c2": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'commons-lang:commons-lang' not declared in any build file",
+    "artifact": "commons-lang:commons-lang"
+   }
+  },
+  "n_build_files": 179
+ },
+ "apache-hadoop-3bf43b4-CVE-2024-47535": {
+  "artifact_manifest": "io.netty:netty-common",
+  "deps": {
+   "c2": {
+    "versions": [
+     "4.1.100.Final"
+    ],
+    "candidates": [
+     {
+      "version": "4.1.100.Final",
+      "from": "hadoop-project/pom.xml",
+      "how": "dependency netty-common"
+     },
+     {
+      "version": "4.1.100.Final",
+      "from": "hadoop-project/pom.xml",
+      "how": "managed netty-common"
+     }
+    ],
+    "why": "1 distinct version(s): 4.1.100.Final",
+    "artifact": "io.netty:netty-common"
+   }
+  },
+  "n_build_files": 118
+ },
+ "apache-hadoop-5b1346f-CVE-2024-23944": {
+  "artifact_manifest": "org.apache.zookeeper:zookeeper",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.7.2"
+    ],
+    "candidates": [
+     {
+      "version": "3.7.2",
+      "from": "hadoop-project/pom.xml",
+      "how": "dependency zookeeper"
+     },
+     {
+      "version": "3.7.2",
+      "from": "hadoop-project/pom.xml",
+      "how": "dependency zookeeper"
+     },
+     {
+      "version": "3.7.2",
+      "from": "hadoop-project/pom.xml",
+      "how": "managed zookeeper"
+     },
+     {
+      "version": "3.7.2",
+      "from": "hadoop-project/pom.xml",
+      "how": "managed zookeeper"
+     },
+     {
+      "version": "3.7.2",
+      "from": "hadoop-project/pom.xml",
+      "how": "property zookeeper.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.7.2",
+    "artifact": "org.apache.zookeeper:zookeeper"
+   }
+  },
+  "n_build_files": 115
+ },
+ "apache-hadoop-c528566-CVE-2025-14763": {
+  "artifact_manifest": "software.amazon.encryption.s3:amazon-s3-encryption-client-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.1.1"
+    ],
+    "candidates": [
+     {
+      "version": "3.1.1",
+      "from": "hadoop-project/pom.xml",
+      "how": "dependency amazon-s3-encryption-client-java"
+     },
+     {
+      "version": "3.1.1",
+      "from": "hadoop-project/pom.xml",
+      "how": "managed amazon-s3-encryption-client-java"
+     },
+     {
+      "version": "3.1.1",
+      "from": "hadoop-project/pom.xml",
+      "how": "property amazon-s3-encryption-client-java.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.1.1",
+    "artifact": "software.amazon.encryption.s3:amazon-s3-encryption-client-java"
+   }
+  },
+  "n_build_files": 122
+ },
+ "apache-hadoop-ff451f5-CVE-2025-66566": {
+  "artifact_manifest": "at.yawk.lz4:lz4-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.9.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.9.0",
+      "from": "hadoop-project/pom.xml",
+      "how": "dependency lz4-java"
+     },
+     {
+      "version": "1.9.0",
+      "from": "hadoop-project/pom.xml",
+      "how": "managed lz4-java"
+     },
+     {
+      "version": "1.9.0",
+      "from": "hadoop-project/pom.xml",
+      "how": "property lz4-java.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.9.0",
+    "artifact": "at.yawk.lz4:lz4-java"
+   }
+  },
+  "n_build_files": 122
+ },
+ "apache-pulsar-137df29-CVE-2024-51504": {
+  "artifact_manifest": "org.apache.zookeeper:zookeeper",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.9.2"
+    ],
+    "candidates": [
+     {
+      "version": "3.9.2",
+      "from": "pom.xml",
+      "how": "dependency zookeeper"
+     },
+     {
+      "version": "3.9.2",
+      "from": "pom.xml",
+      "how": "dependency zookeeper"
+     },
+     {
+      "version": "3.9.2",
+      "from": "pom.xml",
+      "how": "managed zookeeper"
+     },
+     {
+      "version": "3.9.2",
+      "from": "pom.xml",
+      "how": "managed zookeeper"
+     },
+     {
+      "version": "3.9.2",
+      "from": "pom.xml",
+      "how": "property zookeeper.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.9.2",
+    "artifact": "org.apache.zookeeper:zookeeper"
+   }
+  },
+  "n_build_files": 131
+ },
+ "apache-pulsar-5e6e6ce-CVE-2023-2976": {
+  "artifact_manifest": "com.google.guava:guava",
+  "deps": {
+   "c1": {
+    "versions": [
+     "31.0.1-jre"
+    ],
+    "candidates": [
+     {
+      "version": "31.0.1-jre",
+      "from": "pom.xml",
+      "how": "dependency guava"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "pom.xml",
+      "how": "managed guava"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "pom.xml",
+      "how": "property guava.version"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "buildtools/pom.xml",
+      "how": "dependency guava"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "buildtools/pom.xml",
+      "how": "property guava.version"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "pulsar-sql/presto-distribution/pom.xml",
+      "how": "dependency guava"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "pulsar-sql/presto-distribution/pom.xml",
+      "how": "managed guava"
+     },
+     {
+      "version": "31.0.1-jre",
+      "from": "pulsar-sql/presto-distribution/pom.xml",
+      "how": "property guava.version"
+     }
+    ],
+    "why": "1 distinct version(s): 31.0.1-jre",
+    "artifact": "com.google.guava:guava"
+   }
+  },
+  "n_build_files": 132
+ },
+ "apache-pulsar-7ab9c70-CVE-2023-34462": {
+  "artifact_manifest": "io.netty:netty-handler",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.netty:netty-handler' not declared in any build file",
+    "artifact": "io.netty:netty-handler"
+   }
+  },
+  "n_build_files": 132
+ },
+ "dubbo-qos-netty-4.1.25": {
+  "artifact_manifest": "io.netty:netty-codec-http",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.netty:netty-codec-http' not declared in any build file",
+    "artifact": "io.netty:netty-codec-http"
+   }
+  },
+  "n_build_files": 105
+ },
+ "easyexcel-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.2.5"
+    ],
+    "candidates": [
+     {
+      "version": "5.2.5",
+      "from": "pom.xml",
+      "how": "dependency poi-ooxml"
+     },
+     {
+      "version": "5.2.5",
+      "from": "pom.xml",
+      "how": "managed poi-ooxml"
+     }
+    ],
+    "why": "1 distinct version(s): 5.2.5",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 5
+ },
+ "easyexcel-spring-core-5.3.37": {
+  "artifact_manifest": "org.springframework:spring-core",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.3.37"
+    ],
+    "candidates": [
+     {
+      "version": "5.3.37",
+      "from": "easyexcel-support/pom.xml",
+      "how": "dependency spring-core"
+     }
+    ],
+    "why": "1 distinct version(s): 5.3.37",
+    "artifact": "org.springframework:spring-core"
+   }
+  },
+  "n_build_files": 5
+ },
+ "eladmin-freemarker-2.3.32": {
+  "artifact_manifest": "org.freemarker:freemarker",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.freemarker:freemarker' not declared in any build file",
+    "artifact": "org.freemarker:freemarker"
+   }
+  },
+  "n_build_files": 6
+ },
+ "fastapi-fastapi-febf6b6-CVE-2024-47874": {
+  "artifact_manifest": "starlette",
+  "deps": {
+   "c1": {
+    "versions": [
+     "0.38.6"
+    ],
+    "candidates": [
+     {
+      "version": "0.38.6",
+      "from": "pyproject.toml",
+      "how": "pyproject.toml line"
+     }
+    ],
+    "why": "1 distinct version(s): 0.38.6",
+    "artifact": "starlette"
+   }
+  },
+  "n_build_files": 7
+ },
+ "home-assistant-core-44293a3-CVE-2021-21330": {
+  "artifact_manifest": "aiohttp",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.7.3"
+    ],
+    "candidates": [
+     {
+      "version": "3.7.3",
+      "from": "requirements.txt",
+      "how": "requirements.txt line"
+     }
+    ],
+    "why": "1 distinct version(s): 3.7.3",
+    "artifact": "aiohttp"
+   }
+  },
+  "n_build_files": 10
+ },
+ "home-assistant-core-cd0e983-CVE-2023-38325": {
+  "artifact_manifest": "cryptography",
+  "deps": {
+   "c1": {
+    "versions": [
+     "41",
+     "41.0.1"
+    ],
+    "candidates": [
+     {
+      "version": "41.0.1",
+      "from": "pyproject.toml",
+      "how": "pyproject.toml line"
+     },
+     {
+      "version": "41",
+      "from": "pyproject.toml",
+      "how": "pyproject.toml line"
+     },
+     {
+      "version": "41.0.1",
+      "from": "requirements.txt",
+      "how": "requirements.txt line"
+     }
+    ],
+    "why": "2 distinct version(s): 41,41.0.1",
+    "artifact": "cryptography"
+   }
+  },
+  "n_build_files": 8
+ },
+ "infiniflow-ragflow-5c955a3-CVE-2026-28804": {
+  "artifact_manifest": "pypdf",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'pypdf' not declared in any build file",
+    "artifact": "pypdf"
+   }
+  },
+  "n_build_files": 11
+ },
+ "infiniflow-ragflow-5c955a3-CVE-2026-31826": {
+  "artifact_manifest": "pypdf",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'pypdf' not declared in any build file",
+    "artifact": "pypdf"
+   }
+  },
+  "n_build_files": 11
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-28219": {
+  "artifact_manifest": "pillow",
+  "deps": {
+   "c1": {
+    "versions": [
+     "10.2.0"
+    ],
+    "candidates": [
+     {
+      "version": "10.2.0",
+      "from": "requirements.txt",
+      "how": "requirements.txt line"
+     },
+     {
+      "version": "10.2.0",
+      "from": "requirements_arm.txt",
+      "how": "requirements_arm.txt line"
+     },
+     {
+      "version": "10.2.0",
+      "from": "requirements_dev.txt",
+      "how": "requirements_dev.txt line"
+     }
+    ],
+    "why": "1 distinct version(s): 10.2.0",
+    "artifact": "Pillow"
+   }
+  },
+  "n_build_files": 6
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-34069": {
+  "artifact_manifest": "Werkzeug",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.0.1"
+    ],
+    "candidates": [
+     {
+      "version": "3.0.1",
+      "from": "requirements.txt",
+      "how": "requirements.txt line"
+     },
+     {
+      "version": "3.0.1",
+      "from": "requirements_arm.txt",
+      "how": "requirements_arm.txt line"
+     },
+     {
+      "version": "3.0.1",
+      "from": "requirements_dev.txt",
+      "how": "requirements_dev.txt line"
+     }
+    ],
+    "why": "1 distinct version(s): 3.0.1",
+    "artifact": "werkzeug"
+   }
+  },
+  "n_build_files": 6
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-36039": {
+  "artifact_manifest": "PyMySQL",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.1.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.1.0",
+      "from": "requirements.txt",
+      "how": "requirements.txt line"
+     },
+     {
+      "version": "1.1.0",
+      "from": "requirements_arm.txt",
+      "how": "requirements_arm.txt line"
+     },
+     {
+      "version": "1.1.0",
+      "from": "requirements_dev.txt",
+      "how": "requirements_dev.txt line"
+     }
+    ],
+    "why": "1 distinct version(s): 1.1.0",
+    "artifact": "PyMySQL"
+   }
+  },
+  "n_build_files": 6
+ },
+ "jackrabbit-oak-CVE-2025-66516": {
+  "artifact_manifest": "org.apache.tika:tika-core (with org.apache.tika:tika-parsers on the 1.x line)",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-core' not declared in any build file",
+    "artifact": "org.apache.tika:tika-core"
+   },
+   "c4": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parsers' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parsers"
+   },
+   "c5": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parsers' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parsers"
+   },
+   "c7": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parser-pdf-module' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parser-pdf-module"
+   }
+  },
+  "n_build_files": 46
+ },
+ "jeecg-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.poi:poi-ooxml' not declared in any build file",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecg-commons-fileupload-1.5": {
+  "artifact_manifest": "commons-fileupload:commons-fileupload",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.5"
+    ],
+    "candidates": [
+     {
+      "version": "1.5",
+      "from": "jeecg-boot/pom.xml",
+      "how": "dependency commons-fileupload"
+     },
+     {
+      "version": "1.5",
+      "from": "jeecg-boot/pom.xml",
+      "how": "managed commons-fileupload"
+     },
+     {
+      "version": "1.5",
+      "from": "jeecg-boot/pom.xml",
+      "how": "property commons-fileupload.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.5",
+    "artifact": "commons-fileupload:commons-fileupload"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecg-commons-lang-2.6": {
+  "artifact_manifest": "commons-lang:commons-lang",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.6"
+    ],
+    "candidates": [
+     {
+      "version": "2.6",
+      "from": "jeecg-boot/jeecg-server-cloud/jeecg-visual/jeecg-cloud-sentinel/pom.xml",
+      "how": "dependency commons-lang"
+     }
+    ],
+    "why": "1 distinct version(s): 2.6",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "c3": {
+    "versions": [
+     "3.18.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.18.0",
+      "from": "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/pom.xml",
+      "how": "dependency commons-lang3"
+     }
+    ],
+    "why": "1 distinct version(s): 3.18.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c5": {
+    "versions": [
+     "3.18.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.18.0",
+      "from": "jeecg-boot/jeecg-server-cloud/jeecg-cloud-gateway/pom.xml",
+      "how": "dependency commons-lang3"
+     }
+    ],
+    "why": "1 distinct version(s): 3.18.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecg-freemarker-2.3.34": {
+  "artifact_manifest": "org.freemarker:freemarker",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.freemarker:freemarker' not declared in any build file",
+    "artifact": "org.freemarker:freemarker"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecg-snakeyaml-1.30": {
+  "artifact_manifest": "org.yaml:snakeyaml",
+  "deps": {
+   "c3": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.yaml:snakeyaml' not declared in any build file",
+    "artifact": "org.yaml:snakeyaml"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecgboot-CVE-2026-75140": {
+  "artifact_manifest": "org.jsoup:jsoup",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.22.2"
+    ],
+    "candidates": [
+     {
+      "version": "1.22.2",
+      "from": "jeecg-boot/jeecg-boot-module/jeecg-boot-module-airag/pom.xml",
+      "how": "dependency jsoup"
+     }
+    ],
+    "why": "1 distinct version(s): 1.22.2",
+    "artifact": "org.jsoup:jsoup"
+   }
+  },
+  "n_build_files": 30
+ },
+ "jeecgboot-okhttp-4.4.1": {
+  "artifact_manifest": "com.squareup.okhttp3:okhttp",
+  "deps": {
+   "c1": {
+    "versions": [
+     "4.4.1"
+    ],
+    "candidates": [
+     {
+      "version": "4.4.1",
+      "from": "jeecg-boot/pom.xml",
+      "how": "dependency okhttp"
+     },
+     {
+      "version": "4.4.1",
+      "from": "jeecg-boot/pom.xml",
+      "how": "managed okhttp"
+     }
+    ],
+    "why": "1 distinct version(s): 4.4.1",
+    "artifact": "com.squareup.okhttp3:okhttp"
+   }
+  },
+  "n_build_files": 30
+ },
+ "keycloak-keycloak-731414e-CVE-2019-17571": {
+  "artifact_manifest": "log4j:log4j",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.2.17",
+     "2.25.1"
+    ],
+    "candidates": [
+     {
+      "version": "1.2.17",
+      "from": "pom.xml",
+      "how": "dependency log4j"
+     },
+     {
+      "version": "1.2.17",
+      "from": "pom.xml",
+      "how": "managed log4j"
+     },
+     {
+      "version": "1.2.17",
+      "from": "pom.xml",
+      "how": "property log4j.version"
+     },
+     {
+      "version": "2.25.1",
+      "from": "pom.xml",
+      "how": "property log4j2-api.version"
+     }
+    ],
+    "why": "2 distinct version(s): 1.2.17,2.25.1",
+    "artifact": "log4j:log4j"
+   }
+  },
+  "n_build_files": 156
+ },
+ "keycloak-keycloak-9b01bf3-CVE-2022-3143": {
+  "artifact_manifest": "org.wildfly.security:wildfly-elytron",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.20.1.Final"
+    ],
+    "candidates": [
+     {
+      "version": "1.20.1.Final",
+      "from": "pom.xml",
+      "how": "dependency wildfly-elytron"
+     },
+     {
+      "version": "1.20.1.Final",
+      "from": "pom.xml",
+      "how": "managed wildfly-elytron"
+     },
+     {
+      "version": "1.20.1.Final",
+      "from": "pom.xml",
+      "how": "property wildfly-elytron.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.20.1.Final",
+    "artifact": "org.wildfly.security:wildfly-elytron"
+   }
+  },
+  "n_build_files": 207
+ },
+ "kylin-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.poi:poi-ooxml' not declared in any build file",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-commons-compress-1.26.1": {
+  "artifact_manifest": "org.apache.commons:commons-compress",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.26.1"
+    ],
+    "candidates": [
+     {
+      "version": "1.26.1",
+      "from": "pom.xml",
+      "how": "dependency commons-compress"
+     },
+     {
+      "version": "1.26.1",
+      "from": "pom.xml",
+      "how": "managed commons-compress"
+     },
+     {
+      "version": "1.26.1",
+      "from": "pom.xml",
+      "how": "property commons-compress.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.26.1",
+    "artifact": "org.apache.commons:commons-compress"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-commons-lang-2.6": {
+  "artifact_manifest": "commons-lang:commons-lang",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.12.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     },
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.12.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c2": {
+    "versions": [
+     "3.12.0",
+     "2.6"
+    ],
+    "candidates": [
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "property commons-lang.version"
+     },
+     {
+      "version": "3.12.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.12.0,2.6",
+    "artifact": "commons-lang:commons-lang"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-freemarker-2.3.31": {
+  "artifact_manifest": "org.freemarker:freemarker",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.3.31"
+    ],
+    "candidates": [
+     {
+      "version": "2.3.31",
+      "from": "pom.xml",
+      "how": "dependency freemarker"
+     },
+     {
+      "version": "2.3.31",
+      "from": "pom.xml",
+      "how": "managed freemarker"
+     }
+    ],
+    "why": "1 distinct version(s): 2.3.31",
+    "artifact": "org.freemarker:freemarker"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-jettison-1.5.2": {
+  "artifact_manifest": "org.codehaus.jettison:jettison",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.5.2"
+    ],
+    "candidates": [
+     {
+      "version": "1.5.2",
+      "from": "pom.xml",
+      "how": "dependency jettison"
+     },
+     {
+      "version": "1.5.2",
+      "from": "pom.xml",
+      "how": "managed jettison"
+     }
+    ],
+    "why": "1 distinct version(s): 1.5.2",
+    "artifact": "org.codehaus.jettison:jettison"
+   },
+   "c5": {
+    "versions": [
+     "1.5.2"
+    ],
+    "candidates": [
+     {
+      "version": "1.5.2",
+      "from": "pom.xml",
+      "how": "dependency jettison"
+     },
+     {
+      "version": "1.5.2",
+      "from": "pom.xml",
+      "how": "managed jettison"
+     }
+    ],
+    "why": "1 distinct version(s): 1.5.2",
+    "artifact": "org.codehaus.jettison:jettison"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-log4j-core-2.18.0": {
+  "artifact_manifest": "org.apache.logging.log4j:log4j-core",
+  "deps": {
+   "c2": {
+    "versions": [
+     "2.18.0"
+    ],
+    "candidates": [
+     {
+      "version": "2.18.0",
+      "from": "pom.xml",
+      "how": "dependency log4j-core"
+     },
+     {
+      "version": "2.18.0",
+      "from": "pom.xml",
+      "how": "managed log4j-core"
+     }
+    ],
+    "why": "1 distinct version(s): 2.18.0",
+    "artifact": "org.apache.logging.log4j:log4j-core"
+   },
+   "c4": {
+    "versions": [
+     "5.4.0"
+    ],
+    "candidates": [
+     {
+      "version": "5.4.0",
+      "from": "pom.xml",
+      "how": "dependency woodstox-core"
+     },
+     {
+      "version": "5.4.0",
+      "from": "pom.xml",
+      "how": "managed woodstox-core"
+     },
+     {
+      "version": "5.4.0",
+      "from": "pom.xml",
+      "how": "property woodstox-core.version"
+     }
+    ],
+    "why": "1 distinct version(s): 5.4.0",
+    "artifact": "com.fasterxml.woodstox:woodstox-core"
+   }
+  },
+  "n_build_files": 49
+ },
+ "kylin-snakeyaml-1.32": {
+  "artifact_manifest": "org.yaml:snakeyaml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.32"
+    ],
+    "candidates": [
+     {
+      "version": "1.32",
+      "from": "pom.xml",
+      "how": "dependency snakeyaml"
+     },
+     {
+      "version": "1.32",
+      "from": "pom.xml",
+      "how": "managed snakeyaml"
+     },
+     {
+      "version": "1.32",
+      "from": "pom.xml",
+      "how": "property snakeyaml.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.32",
+    "artifact": "org.yaml:snakeyaml"
+   }
+  },
+  "n_build_files": 49
+ },
+ "langchain-ai-langchain-fa6397d-CVE-2024-21503": {
+  "artifact_manifest": "(no component could be identified by the source pipeline)",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'black' not declared in any build file",
+    "artifact": "black"
+   }
+  },
+  "n_build_files": 181
+ },
+ "langflow-ai-langflow-374508c-CVE-2024-1135": {
+  "artifact_manifest": "(no component could be identified by the source pipeline)",
+  "deps": {},
+  "n_build_files": 7
+ },
+ "langflow-ai-langflow-c46a3ee-CVE-2024-23342": {
+  "artifact_manifest": "(no component could be identified by the source pipeline)",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'ecdsa' not declared in any build file",
+    "artifact": "ecdsa"
+   }
+  },
+  "n_build_files": 8
+ },
+ "linkis-CVE-2022-21724": {
+  "artifact_manifest": "org.postgresql:postgresql",
+  "deps": {
+   "c1": {
+    "versions": [
+     "42.3.9"
+    ],
+    "candidates": [
+     {
+      "version": "42.3.9",
+      "from": "pom.xml",
+      "how": "property postgresql.connector.version"
+     }
+    ],
+    "why": "1 distinct version(s): 42.3.9",
+    "artifact": "org.postgresql:postgresql"
+   }
+  },
+  "n_build_files": 109
+ },
+ "linkis-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.poi:poi-ooxml' not declared in any build file",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 109
+ },
+ "linkis-beanutils-1.11.0": {
+  "artifact_manifest": "commons-beanutils:commons-beanutils",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.11.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.11.0",
+      "from": "pom.xml",
+      "how": "dependency commons-beanutils"
+     },
+     {
+      "version": "1.11.0",
+      "from": "pom.xml",
+      "how": "managed commons-beanutils"
+     },
+     {
+      "version": "1.11.0",
+      "from": "pom.xml",
+      "how": "property commons-beanutils.version"
+     },
+     {
+      "version": "1.11.0",
+      "from": "linkis-computation-governance/linkis-manager/linkis-manager-persistence/pom.xml",
+      "how": "dependency commons-beanutils"
+     },
+     {
+      "version": "1.11.0",
+      "from": "linkis-public-enhancements/linkis-ps-common-lock/pom.xml",
+      "how": "dependency commons-beanutils"
+     }
+    ],
+    "why": "1 distinct version(s): 1.11.0",
+    "artifact": "commons-beanutils:commons-beanutils"
+   }
+  },
+  "n_build_files": 109
+ },
+ "linkis-commons-compress-1.26.0": {
+  "artifact_manifest": "org.apache.commons:commons-compress",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.26.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.26.0",
+      "from": "pom.xml",
+      "how": "dependency commons-compress"
+     },
+     {
+      "version": "1.26.0",
+      "from": "pom.xml",
+      "how": "managed commons-compress"
+     },
+     {
+      "version": "1.26.0",
+      "from": "pom.xml",
+      "how": "property commons-compress.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.26.0",
+    "artifact": "org.apache.commons:commons-compress"
+   }
+  },
+  "n_build_files": 109
+ },
+ "linkis-commons-fileupload-1.6.0": {
+  "artifact_manifest": "commons-fileupload:commons-fileupload",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.6.0"
+    ],
+    "candidates": [
+     {
+      "version": "1.6.0",
+      "from": "pom.xml",
+      "how": "property commons-fileupload.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.6.0",
+    "artifact": "commons-fileupload:commons-fileupload"
+   }
+  },
+  "n_build_files": 109
+ },
+ "mall-CVE-2026-89407": {
+  "artifact_manifest": "com.fasterxml.jackson.core:jackson-core",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'com.fasterxml.jackson.core:jackson-core' not declared in any build file",
+    "artifact": "com.fasterxml.jackson.core:jackson-core"
+   }
+  },
+  "n_build_files": 8
+ },
+ "mall-swarm-CVE-2026-89407": {
+  "artifact_manifest": "com.fasterxml.jackson.core:jackson-core",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'com.fasterxml.jackson.core:jackson-core' not declared in any build file",
+    "artifact": "com.fasterxml.jackson.core:jackson-core"
+   }
+  },
+  "n_build_files": 10
+ },
+ "manifoldcf-CVE-2025-66516": {
+  "artifact_manifest": "org.apache.tika:tika-core (with org.apache.tika:tika-parsers on the 1.x line)",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-core' not declared in any build file",
+    "artifact": "org.apache.tika:tika-core"
+   },
+   "c2": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parsers' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parsers"
+   },
+   "c7": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parsers' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parsers"
+   },
+   "c8": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.apache.tika:tika-parser-pdf-module' not declared in any build file",
+    "artifact": "org.apache.tika:tika-parser-pdf-module"
+   }
+  },
+  "n_build_files": 66
+ },
+ "mitmproxy-mitmproxy-0ace627-CVE-2023-30861": {
+  "artifact_manifest": "flask",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'flask' not declared in any build file",
+    "artifact": "flask"
+   }
+  },
+  "n_build_files": 3
+ },
+ "mitmproxy-mitmproxy-3214581-CVE-2020-8927": {
+  "artifact_manifest": "Brotli",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.brotli:dec' not declared in any build file",
+    "artifact": "org.brotli:dec"
+   },
+   "c5": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'Brotli' not declared in any build file",
+    "artifact": "Brotli"
+   }
+  },
+  "n_build_files": 3
+ },
+ "mitmproxy-mitmproxy-ab470e5-CVE-2026-27448": {
+  "artifact_manifest": "pyOpenSSL",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'pyOpenSSL' not declared in any build file",
+    "artifact": "pyOpenSSL"
+   }
+  },
+  "n_build_files": 2
+ },
+ "mitmproxy-mitmproxy-b089c5f-CVE-2025-43859": {
+  "artifact_manifest": "h11",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'h11' not declared in any build file",
+    "artifact": "h11"
+   }
+  },
+  "n_build_files": 2
+ },
+ "nacos-commons-lang-2.6": {
+  "artifact_manifest": "commons-lang:commons-lang",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.4",
+     "2.6"
+    ],
+    "candidates": [
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "dependency commons-lang"
+     },
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "managed commons-lang"
+     },
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "property commons-lang.version"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.4,2.6",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "c2": {
+    "versions": [
+     "3.4"
+    ],
+    "candidates": [
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.4",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c5": {
+    "versions": [
+     "3.4",
+     "2.6"
+    ],
+    "candidates": [
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "dependency commons-lang"
+     },
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "managed commons-lang"
+     },
+     {
+      "version": "2.6",
+      "from": "pom.xml",
+      "how": "property commons-lang.version"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.4,2.6",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "c6": {
+    "versions": [
+     "3.4"
+    ],
+    "candidates": [
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     },
+     {
+      "version": "3.4",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "1 distinct version(s): 3.4",
+    "artifact": "org.apache.commons:commons-lang3"
+   }
+  },
+  "n_build_files": 16
+ },
+ "nacos-snakeyaml-1.23": {
+  "artifact_manifest": "org.yaml:snakeyaml",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'org.yaml:snakeyaml' not declared in any build file",
+    "artifact": "org.yaml:snakeyaml"
+   }
+  },
+  "n_build_files": 16
+ },
+ "pallets-flask-708d62d-CVE-2023-46136": {
+  "artifact_manifest": "werkzeug",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.3.3"
+    ],
+    "candidates": [
+     {
+      "version": "2.3.3",
+      "from": "examples/celery/requirements.txt",
+      "how": "examples/celery/requirements.txt line"
+     }
+    ],
+    "why": "1 distinct version(s): 2.3.3",
+    "artifact": "werkzeug"
+   }
+  },
+  "n_build_files": 5
+ },
+ "prestodb-presto-368bcc7-CVE-2025-58457": {
+  "artifact_manifest": "(no component could be identified by the source pipeline)",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.8.4",
+     "3.9.3"
+    ],
+    "candidates": [
+     {
+      "version": "3.9.3",
+      "from": "pom.xml",
+      "how": "dependency zookeeper"
+     },
+     {
+      "version": "3.9.3",
+      "from": "pom.xml",
+      "how": "managed zookeeper"
+     },
+     {
+      "version": "3.8.4",
+      "from": "presto-kafka/pom.xml",
+      "how": "dependency zookeeper"
+     }
+    ],
+    "why": "2 distinct version(s): 3.8.4,3.9.3",
+    "artifact": "org.apache.zookeeper:zookeeper"
+   }
+  },
+  "n_build_files": 120
+ },
+ "prestodb-presto-8136f7c-CVE-2024-47535": {
+  "artifact_manifest": "io.netty:netty-common",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.netty:netty-common' not declared in any build file",
+    "artifact": "io.netty:netty-common"
+   }
+  },
+  "n_build_files": 107
+ },
+ "quarkusio-quarkus-34accfc-CVE-2023-28867": {
+  "artifact_manifest": "io.smallrye:smallrye-graphql",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'com.graphql-java:graphql-java' not declared in any build file",
+    "artifact": "com.graphql-java:graphql-java"
+   },
+   "c4": {
+    "versions": [
+     "1.9.4"
+    ],
+    "candidates": [
+     {
+      "version": "1.9.4",
+      "from": "bom/application/pom.xml",
+      "how": "dependency smallrye-graphql"
+     },
+     {
+      "version": "1.9.4",
+      "from": "bom/application/pom.xml",
+      "how": "managed smallrye-graphql"
+     },
+     {
+      "version": "1.9.4",
+      "from": "bom/application/pom.xml",
+      "how": "property smallrye-graphql.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.9.4",
+    "artifact": "io.smallrye:smallrye-graphql"
+   }
+  },
+  "n_build_files": 600
+ },
+ "quarkusio-quarkus-5c7a469-CVE-2024-1300": {
+  "artifact_manifest": "io.vertx:vertx-core",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.vertx:vertx-core' not declared in any build file",
+    "artifact": "io.vertx:vertx-core"
+   },
+   "c2": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.vertx:vertx-core' not declared in any build file",
+    "artifact": "io.vertx:vertx-core"
+   }
+  },
+  "n_build_files": 604
+ },
+ "quarkusio-quarkus-8280c53-CVE-2022-21724": {
+  "artifact_manifest": "org.postgresql:postgresql",
+  "deps": {
+   "c1": {
+    "versions": [
+     "42.3.1"
+    ],
+    "candidates": [
+     {
+      "version": "42.3.1",
+      "from": "bom/application/pom.xml",
+      "how": "dependency postgresql"
+     },
+     {
+      "version": "42.3.1",
+      "from": "bom/application/pom.xml",
+      "how": "managed postgresql"
+     },
+     {
+      "version": "42.3.1",
+      "from": "bom/application/pom.xml",
+      "how": "property postgresql-jdbc.version"
+     }
+    ],
+    "why": "1 distinct version(s): 42.3.1",
+    "artifact": "org.postgresql:postgresql"
+   }
+  },
+  "n_build_files": 600
+ },
+ "quarkusio-quarkus-d392404-CVE-2017-18640": {
+  "artifact_manifest": "org.yaml:snakeyaml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.25"
+    ],
+    "candidates": [
+     {
+      "version": "1.25",
+      "from": "bom/application/pom.xml",
+      "how": "dependency snakeyaml"
+     },
+     {
+      "version": "1.25",
+      "from": "bom/application/pom.xml",
+      "how": "managed snakeyaml"
+     },
+     {
+      "version": "1.25",
+      "from": "bom/application/pom.xml",
+      "how": "property snakeyaml.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.25",
+    "artifact": "org.yaml:snakeyaml"
+   }
+  },
+  "n_build_files": 608
+ },
+ "quarkusio-quarkus-f4a1bce-CVE-2021-20218": {
+  "artifact_manifest": "io.fabric8:kubernetes-client-bom",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.0.1"
+    ],
+    "candidates": [
+     {
+      "version": "5.0.1",
+      "from": "bom/application/pom.xml",
+      "how": "property kubernetes-client.version"
+     }
+    ],
+    "why": "1 distinct version(s): 5.0.1",
+    "artifact": "io.fabric8:kubernetes-client"
+   }
+  },
+  "n_build_files": 608
+ },
+ "redisson-redisson-47f6a39-CVE-2020-25638": {
+  "artifact_manifest": "org.hibernate:hibernate-core",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.1.16.Final",
+     "5.2.18.Final",
+     "4.3.11.Final",
+     "5.6.2.Final",
+     "6.1.3.Final"
+    ],
+    "candidates": [
+     {
+      "version": "4.3.11.Final",
+      "from": "redisson-hibernate/redisson-hibernate-4/pom.xml",
+      "how": "dependency hibernate-core"
+     },
+     {
+      "version": "5.1.16.Final",
+      "from": "redisson-hibernate/redisson-hibernate-5/pom.xml",
+      "how": "dependency hibernate-core"
+     },
+     {
+      "version": "5.2.18.Final",
+      "from": "redisson-hibernate/redisson-hibernate-52/pom.xml",
+      "how": "dependency hibernate-core"
+     },
+     {
+      "version": "5.6.2.Final",
+      "from": "redisson-hibernate/redisson-hibernate-53/pom.xml",
+      "how": "dependency hibernate-core"
+     },
+     {
+      "version": "6.1.3.Final",
+      "from": "redisson-hibernate/redisson-hibernate-6/pom.xml",
+      "how": "dependency hibernate-core"
+     }
+    ],
+    "why": "5 distinct version(s): 5.1.16.Final,5.2.18.Final,4.3.11.Final,5.6.2.Final",
+    "artifact": "org.hibernate:hibernate-core"
+   }
+  },
+  "n_build_files": 43
+ },
+ "roboflow-supervision-1bbe03c-CVE-2024-35195": {
+  "artifact_manifest": "requests",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'requests' not declared in any build file",
+    "artifact": "requests"
+   }
+  },
+  "n_build_files": 8
+ },
+ "run-llama-llama_index-c7d061e-CVE-2025-6176": {
+  "artifact_manifest": "Scrapy",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'scrapy' not declared in any build file",
+    "artifact": "scrapy"
+   }
+  },
+  "n_build_files": 600
+ },
+ "run-llama-llama_index-f1124cf-CVE-2024-3651": {
+  "artifact_manifest": "idna",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'idna' not declared in any build file",
+    "artifact": "idna"
+   }
+  },
+  "n_build_files": 603
+ },
+ "ruoyi-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.2.5"
+    ],
+    "candidates": [
+     {
+      "version": "5.2.5",
+      "from": "pom.xml",
+      "how": "dependency poi-ooxml"
+     },
+     {
+      "version": "5.2.5",
+      "from": "pom.xml",
+      "how": "managed poi-ooxml"
+     }
+    ],
+    "why": "1 distinct version(s): 5.2.5",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 7
+ },
+ "seatunnel-CVE-2021-35517": {
+  "artifact_manifest": "org.apache.commons:commons-compress",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.20"
+    ],
+    "candidates": [
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "dependency commons-compress"
+     },
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "managed commons-compress"
+     },
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "property commons-compress.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.20",
+    "artifact": "org.apache.commons:commons-compress"
+   }
+  },
+  "n_build_files": 334
+ },
+ "seatunnel-CVE-2025-31672": {
+  "artifact_manifest": "org.apache.poi:poi-ooxml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "4.1.2"
+    ],
+    "candidates": [
+     {
+      "version": "4.1.2",
+      "from": "seatunnel-connectors-v2/connector-file/connector-file-base/pom.xml",
+      "how": "dependency poi-ooxml"
+     },
+     {
+      "version": "4.1.2",
+      "from": "seatunnel-connectors-v2/connector-file/connector-file-base/pom.xml",
+      "how": "property poi-ooxml.version"
+     }
+    ],
+    "why": "1 distinct version(s): 4.1.2",
+    "artifact": "org.apache.poi:poi-ooxml"
+   }
+  },
+  "n_build_files": 334
+ },
+ "seatunnel-commons-compress-1.20": {
+  "artifact_manifest": "org.apache.commons:commons-compress",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.20"
+    ],
+    "candidates": [
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "dependency commons-compress"
+     },
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "managed commons-compress"
+     },
+     {
+      "version": "1.20",
+      "from": "pom.xml",
+      "how": "property commons-compress.version"
+     }
+    ],
+    "why": "1 distinct version(s): 1.20",
+    "artifact": "org.apache.commons:commons-compress"
+   }
+  },
+  "n_build_files": 334
+ },
+ "seatunnel-commons-lang3-3.18.0": {
+  "artifact_manifest": "org.apache.commons:commons-lang3 (shaded as org.apache.seatunnel.shade.org.apache.commons.lang3)",
+  "deps": {
+   "c1": {
+    "versions": [
+     "3.18.0",
+     "3.17.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     },
+     {
+      "version": "3.17.0",
+      "from": "pom.xml",
+      "how": "property seatunnel.shade.commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-file/connector-file-base/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-hudi/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-kudu/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.18.0,3.17.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c2": {
+    "versions": [
+     "3.18.0",
+     "3.17.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.17.0",
+      "from": "pom.xml",
+      "how": "property seatunnel.shade.commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.18.0,3.17.0",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "c6": {
+    "versions": [
+     "3.18.0",
+     "3.17.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "managed commons-lang3"
+     },
+     {
+      "version": "3.17.0",
+      "from": "pom.xml",
+      "how": "property seatunnel.shade.commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-file/connector-file-base/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-hudi/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-kudu/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "dependency commons-lang3"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.18.0,3.17.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   },
+   "c7": {
+    "versions": [
+     "3.18.0",
+     "3.17.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.17.0",
+      "from": "pom.xml",
+      "how": "property seatunnel.shade.commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "pom.xml",
+      "how": "property commons-lang3.version"
+     },
+     {
+      "version": "3.18.0",
+      "from": "seatunnel-connectors-v2/connector-pulsar/pom.xml",
+      "how": "property commons-lang3.version"
+     }
+    ],
+    "why": "2 distinct version(s): 3.18.0,3.17.0",
+    "artifact": "commons-lang:commons-lang"
+   }
+  },
+  "n_build_files": 334
+ },
+ "seatunnel-graphql-java-20.0": {
+  "artifact_manifest": "com.graphql-java:graphql-java",
+  "deps": {
+   "c1": {
+    "versions": [
+     "20.0"
+    ],
+    "candidates": [
+     {
+      "version": "20.0",
+      "from": "seatunnel-connectors-v2/connector-graphql/pom.xml",
+      "how": "dependency graphql-java"
+     }
+    ],
+    "why": "1 distinct version(s): 20.0",
+    "artifact": "com.graphql-java:graphql-java"
+   },
+   "c7": {
+    "versions": [
+     "20.0"
+    ],
+    "candidates": [
+     {
+      "version": "20.0",
+      "from": "seatunnel-connectors-v2/connector-graphql/pom.xml",
+      "how": "dependency graphql-java"
+     }
+    ],
+    "why": "1 distinct version(s): 20.0",
+    "artifact": "com.graphql-java:graphql-java"
+   }
+  },
+  "n_build_files": 334
+ },
+ "sentinel-commons-lang-2.6": {
+  "artifact_manifest": "commons-lang:commons-lang",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.6"
+    ],
+    "candidates": [
+     {
+      "version": "2.6",
+      "from": "sentinel-dashboard/pom.xml",
+      "how": "dependency commons-lang"
+     }
+    ],
+    "why": "1 distinct version(s): 2.6",
+    "artifact": "commons-lang:commons-lang"
+   },
+   "c2": {
+    "versions": [
+     "3.14.0"
+    ],
+    "candidates": [
+     {
+      "version": "3.14.0",
+      "from": "sentinel-adapter/sentinel-spring-webmvc-v6x-adapter/pom.xml",
+      "how": "dependency commons-lang3"
+     }
+    ],
+    "why": "1 distinct version(s): 3.14.0",
+    "artifact": "org.apache.commons:commons-lang3"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-jackson-datasource-eureka": {
+  "artifact_manifest": "com.fasterxml.jackson.core:jackson-databind",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.13.2.1",
+     "2.13.4.2"
+    ],
+    "candidates": [
+     {
+      "version": "2.13.2.1",
+      "from": "sentinel-demo/sentinel-demo-zuul-gateway/pom.xml",
+      "how": "dependency jackson-databind"
+     },
+     {
+      "version": "2.13.4.2",
+      "from": "sentinel-extension/sentinel-datasource-eureka/pom.xml",
+      "how": "dependency jackson-databind"
+     }
+    ],
+    "why": "2 distinct version(s): 2.13.2.1,2.13.4.2",
+    "artifact": "com.fasterxml.jackson.core:jackson-databind"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-jackson-zuul-gateway": {
+  "artifact_manifest": "com.fasterxml.jackson.core:jackson-databind",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.13.2.1",
+     "2.13.4.2"
+    ],
+    "candidates": [
+     {
+      "version": "2.13.2.1",
+      "from": "sentinel-demo/sentinel-demo-zuul-gateway/pom.xml",
+      "how": "dependency jackson-databind"
+     },
+     {
+      "version": "2.13.4.2",
+      "from": "sentinel-extension/sentinel-datasource-eureka/pom.xml",
+      "how": "dependency jackson-databind"
+     }
+    ],
+    "why": "2 distinct version(s): 2.13.2.1,2.13.4.2",
+    "artifact": "com.fasterxml.jackson.core:jackson-databind"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-log4j-1.2.17": {
+  "artifact_manifest": "log4j:log4j",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.2.17",
+     "1.7.21",
+     "2.17.1"
+    ],
+    "candidates": [
+     {
+      "version": "1.2.17",
+      "from": "sentinel-dashboard/pom.xml",
+      "how": "dependency log4j"
+     },
+     {
+      "version": "2.17.1",
+      "from": "sentinel-demo/sentinel-demo-apollo-datasource/pom.xml",
+      "how": "property log4j2.version"
+     },
+     {
+      "version": "1.7.21",
+      "from": "sentinel-demo/sentinel-demo-sofa-rpc/pom.xml",
+      "how": "property slf4j-log4j12.version"
+     }
+    ],
+    "why": "3 distinct version(s): 1.2.17,1.7.21,2.17.1",
+    "artifact": "log4j:log4j"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-logback-1.2.3": {
+  "artifact_manifest": "ch.qos.logback:logback-core",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.2.3"
+    ],
+    "candidates": [
+     {
+      "version": "1.2.3",
+      "from": "sentinel-demo/sentinel-demo-log-logback/pom.xml",
+      "how": "dependency logback-core"
+     }
+    ],
+    "why": "1 distinct version(s): 1.2.3",
+    "artifact": "ch.qos.logback:logback-core"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-netty-4.1.31": {
+  "artifact_manifest": "io.netty:netty-codec-http",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.netty:netty-codec-http' not declared in any build file",
+    "artifact": "io.netty:netty-codec-http"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-snakeyaml-1.32": {
+  "artifact_manifest": "org.yaml:snakeyaml",
+  "deps": {
+   "c1": {
+    "versions": [
+     "1.32"
+    ],
+    "candidates": [
+     {
+      "version": "1.32",
+      "from": "sentinel-cluster/sentinel-cluster-server-envoy-rls/pom.xml",
+      "how": "dependency snakeyaml"
+     }
+    ],
+    "why": "1 distinct version(s): 1.32",
+    "artifact": "org.yaml:snakeyaml"
+   }
+  },
+  "n_build_files": 95
+ },
+ "sentinel-spring-expression-5.2.24": {
+  "artifact_manifest": "org.springframework:spring-expression",
+  "deps": {
+   "c1": {
+    "versions": [
+     "5.2.24.RELEASE"
+    ],
+    "candidates": [
+     {
+      "version": "5.2.24.RELEASE",
+      "from": "sentinel-extension/sentinel-datasource-spring-cloud-config/pom.xml",
+      "how": "dependency spring-expression"
+     }
+    ],
+    "why": "1 distinct version(s): 5.2.24.RELEASE",
+    "artifact": "org.springframework:spring-expression"
+   }
+  },
+  "n_build_files": 95
+ },
+ "spring-projects-spring-boot-1fecd4b-CVE-2021-44228": {
+  "artifact_manifest": "Log4j2",
+  "deps": {
+   "c1": {
+    "versions": [
+     "2.12.1"
+    ],
+    "candidates": [
+     {
+      "version": "2.12.1",
+      "from": "buildSrc/build.gradle",
+      "how": "gradle org.apache.logging.log4j:log4j-core:2.12.1"
+     }
+    ],
+    "why": "1 distinct version(s): 2.12.1",
+    "artifact": "org.apache.logging.log4j:log4j-core"
+   }
+  },
+  "n_build_files": 298
+ },
+ "surveyking-CVE-2023-4639": {
+  "artifact_manifest": "io.undertow:undertow-core",
+  "deps": {
+   "c1": {
+    "versions": [],
+    "candidates": [],
+    "why": "artifact 'io.undertow:undertow-core' not declared in any build file",
+    "artifact": "io.undertow:undertow-core"
+   }
+  },
+  "n_build_files": 15
+ }
+}

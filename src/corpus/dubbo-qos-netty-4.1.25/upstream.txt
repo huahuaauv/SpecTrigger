@@ -1,0 +1,28 @@
+### vulnerability record
+cve: CVE-2024-29025
+ghsa: GHSA-5jpm-x58v-624v
+cwe: ['CWE-770']
+severity: MODERATE
+component: io.netty:netty-codec-http
+affected_range (as recorded by the advisory): 4.1.25.Final is inside [0, 4.1.108.Final)
+fixed_in: 4.1.108.Final
+
+### advisory prose
+summary: Netty HttpPostRequestDecoder can OOM
+Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. The `HttpPostRequestDecoder` can be tricked to accumulate data. While the decoder can store items on the disk if configured so, there are no limits to the number of fields the form can have, an attacher can send a chunked post consisting of many small fields that will be accumulated in the `bodyListHttpData` list. The decoder cumulates bytes in the `undecodedChunk` buffer until it can decode a field, this field can cumulate data without limits. This vulnerability is fixed in 4.1.108.Final.
+aliases: GHSA-5jpm-x58v-624v
+
+### advisory quote (verbatim excerpt)
+The HttpPostRequestDecoder can be tricked to accumulate data ... While the decoder can store items on the disk if configured so, there are no limits to the number of fields the form can have, an attacker can send a chunked post ...
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=0, fixed=3a3f9d13b129555802de5652667ca0af662f554e, fixed=0d0c6ed782d13d423586ad0c71737b2c7d02058c
+- None/None explicit versions: netty-4.1.107.Final, netty-4.1.106.Final, netty-4.1.105.Final, netty-4.1.104.Final, netty-4.1.103.Final, netty-4.1.102.Final, netty-4.1.101.Final, netty-4.1.100.Final, netty-4.1.99.Final, netty-4.1.98.Final, netty-4.1.97.Final, netty-4.1.96.Final ...
+
+### references (upstream only)
+- WEB https://gist.github.com/vietj/f558b8ea81ec6505f1e9a6ca283c9ae3
+- WEB https://lists.debian.org/debian-lts-announce/2024/06/msg00015.html
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2024/29xxx/CVE-2024-29025.json
+- ADVISORY https://github.com/netty/netty/security/advisories/GHSA-5jpm-x58v-624v
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2024-29025
+- FIX https://github.com/netty/netty/commit/0d0c6ed782d13d423586ad0c71737b2c7d02058c

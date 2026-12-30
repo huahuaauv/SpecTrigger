@@ -1,0 +1,102 @@
+{
+ "task": "sentinel-jackson-datasource-eureka",
+ "cve": "CVE-2026-54514",
+ "verdict": "not_exploitable",
+ "driver": "c3",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 2.13.2.1,2.13.4.2; osv-events only",
+   "text": "项目解析到的 com.fasterxml.jackson.core:jackson-databind 版本位于受影响区间：起点为 2.0.0，且低于 2.18.8（或低于对应的 2.21.4 / 3.1.4 修复线）。",
+   "quote": "From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first sentinel-adapter/sentinel-spring-cloud-gateway-adapter/src/main/java/com/alibaba/csp/sentinel/adapter/gateway/sc/ServerWebExchangeItemParser.java:18 import java.net.InetSocketAddress;",
+   "text": "项目源码中存在含 InetSocketAddress 字段的数据模型类型，该类型可能被交给 jackson-databind 绑定。",
+   "quote": "An application that binds untrusted JSON into a type containing an InetSocketAddress field",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt,.groovy,.scala; enumerated: 项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+   "text": "项目源码中存在调用 jackson-databind 反序列化入口的调用点（ObjectMapper/JsonMapper/ObjectReader 的 readValue 等），即确有把 JSON 绑定为对象的行为。",
+   "quote": "issues an attacker-chosen DNS query during readValue",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.groovy,.scala; enumerated: 项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+   "text": "项目源码中没有使用 InetSocketAddress.createUnresolved 构造地址，因而没有以延迟解析的方式绕开库内 new InetSocketAddress(host, port) 的即时解析路径。",
+   "quote": "The fix uses InetSocketAddress.createUnresolved(host, port), deferring DNS to an explicit connect.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中的方法调用点",
+   "text": "项目源码中调用了该库的对象绑定 API（readValue）把外部 JSON 读入对象。",
+   "quote": "issues an attacker-chosen DNS query during `readValue`",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件",
+   "text": "项目源码中没有出现 JDKFromStringDeserializer，即没有通过自定义反序列化器覆盖该库对 InetSocketAddress 的默认绑定路径。",
+   "quote": "`JDKFromStringDeserializer` constructed `InetSocketAddress` with `new InetSocketAddress(host, port)`",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.groovy,.scala; enumerated: 项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+   "text": "项目源码中没有使用 InetSocketAddress.createUnresolved 构造地址，因而没有以延迟解析的方式绕开库内 new InetSocketAddress(host, port) 的即时解析路径。",
+   "quote": "The fix uses InetSocketAddress.createUnresolved(host, port), deferring DNS to an explicit connect.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件",
+   "text": "项目源码中没有出现 JDKFromStringDeserializer，即没有通过自定义反序列化器覆盖该库对 InetSocketAddress 的默认绑定路径。",
+   "quote": "`JDKFromStringDeserializer` constructed `InetSocketAddress` with `new InetSocketAddress(host, port)`",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

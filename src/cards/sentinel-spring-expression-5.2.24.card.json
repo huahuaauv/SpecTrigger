@@ -1,0 +1,222 @@
+{
+ "task": "sentinel-spring-expression-5.2.24",
+ "cve": "CVE-2024-38808",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.springframework:spring-expression 版本落在 5.3.0 至 5.3.38（含）区间内。",
+   "upstream_quote": "In Spring Framework versions 5.3.0 - 5.3.38 and older unsupported versions",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.springframework:spring-expression",
+    "enumerates": "项目的依赖锁定/解析结果（pom.xml、build.gradle、lock 文件或依赖树）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在引用 SpEL 解析/求值 API 的调用点或类型引用（ExpressionParser、SpelExpressionParser、SpelExpression、parseExpression 之一）。",
+   "upstream_quote": "The application evaluates user-supplied SpEL expressions.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "SpelExpressionParser|ExpressionParser|SpelExpression|parseExpression",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目全部 JVM 源码文件（.java/.kt）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目里对表达式的解析调用把非字面量（变量、方法参数或字段）作为表达式实参传入，而不是写死的常量字符串。",
+   "upstream_quote": "a user to provide a specially crafted Spring Expression Language (SpEL) expression",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "parseExpression\\s*\\(\\s*[A-Za-z_$]",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目全部 JVM 源码文件（.java/.kt）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "部署产物中确实包含 spring-expression 的 SpEL 解析器类 org/springframework/expression/spel/standard/SpelExpressionParser。",
+   "upstream_quote": "denial of service (DoS) condition",
+   "gauge": {
+    "channel": "bytecode",
+    "pattern": "org/springframework/expression/spel/standard/SpelExpressionParser",
+    "artifact": "org.springframework:spring-expression",
+    "enumerates": "项目打包出的 jar/war 内的 class 条目",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在调用上游 SpEL 解析或求值 API 的调用点",
+   "upstream_quote": "The application evaluates user-supplied SpEL expressions.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ExpressionParser|SpelExpressionParser|parseExpression|SpelExpression",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "所有 .java 源码文件中对 SpEL 解析/求值 API 的引用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "control_point",
+   "decisive": true,
+   "text": "该 SpEL 解析或求值调用点的表达式实参不是编译期字面量，而是由外部输入填充的变量",
+   "upstream_quote": "it is possible for a user to provide a specially crafted Spring Expression Language (SpEL) expression",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ExpressionParser|SpelExpressionParser|parseExpression|SpelExpression",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "所有命中的 SpEL 调用点，逐个检查其表达式实参是否为字面量",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目在运行期把 org.springframework:spring-expression 放在类路径上（非 provided 或 test 作用域）",
+   "upstream_quote": "component: org.springframework:spring-expression",
+   "gauge": {
+    "channel": "runtime_form",
+    "pattern": "",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "org.springframework:spring-expression",
+    "enumerates": "构建文件中该依赖的 scope 声明与运行期类路径",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 43.2,
+   "usage": {
+    "completion_tokens": 4168,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3269,
+     "text_tokens": 899
+    },
+    "prompt_tokens": 1403,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1403
+    },
+    "total_tokens": 5571
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 spring-expression 去解析并求值一段由外部用户提供的 SpEL 表达式，从而触发 DoS。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.springframework:spring-expression\",\n    \"symbols\": [\n      \"org.springframework.expression.ExpressionParser#parseExpression\",\n      \"org.springframework.expression.spel.standard.SpelExpressionParser\",\n      \"org.springframework.expression.Expression#getValue\"\n    ]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.springframework:spring-expression 版本落在 5.3.0 至 5.3.38（含）区间内。\",\n      \"upstream_quote\": \"In Spring Framework versions 5.3.0 - 5.3.38 and older unsupported versions\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.springfra",
+   "shape": "攻击者必须让 spring-expression 去解析并求值一段由外部用户提供的 SpEL 表达式，从而触发 DoS。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 46.5,
+   "usage": {
+    "completion_tokens": 4286,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3465,
+     "text_tokens": 821
+    },
+    "prompt_tokens": 1403,
+    "prompt_tokens_details": {
+     "cached_tokens": 1280,
+     "text_tokens": 1403
+    },
+    "total_tokens": 5689
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游表达式库接收到一条用户可控的、精心构造的 SpEL 表达式并对其执行求值\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"spring-expression\",\n    \"symbols\": [\"SpEL\", \"Spring Expression Language (SpEL)\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.springframework:spring-expression 版本落在 5.3.0 至 5.3.38（含）区间内\",\n      \"upstream_quote\": \"Spring Framework versions 5.3.0 - 5.3.38\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [\".java\"],\n        \"artifact\": \"org.springframework:spring-expression\",\n        \"enumerates\": \"构建文件与依赖锁文件中该坐标的解析版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": tr",
+   "shape": "攻击者必须让上游表达式库接收到一条用户可控的、精心构造的 SpEL 表达式并对其执行求值",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 4168,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3269,
+    "text_tokens": 899
+   },
+   "prompt_tokens": 1403,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1403
+   },
+   "total_tokens": 5571
+  },
+  {
+   "completion_tokens": 4286,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3465,
+    "text_tokens": 821
+   },
+   "prompt_tokens": 1403,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280,
+    "text_tokens": 1403
+   },
+   "total_tokens": 5689
+  }
+ ]
+}

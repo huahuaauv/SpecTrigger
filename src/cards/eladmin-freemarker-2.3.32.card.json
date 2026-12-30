@@ -1,0 +1,236 @@
+{
+ "task": "eladmin-freemarker-2.3.32",
+ "cve": "CVE-2026-84939",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目依赖解析到的 org.freemarker:freemarker 版本落在受影响区间 [2.2.0, 2.3.35) 内。",
+   "upstream_quote": "This issue affects Apache FreeMarker from 2.2.0 through 2.3.34.",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "org.freemarker:freemarker",
+    "enumerates": "项目构建文件中声明的依赖与解析后的版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在调用 FreeMarker 模板加载 API（如 getTemplate 或等价入口）的调用点。",
+   "upstream_quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "getTemplate|Template\\.process",
+    "exts": [
+     ".java"
+    ],
+    "artifact": null,
+    "enumerates": "项目内所有 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码或配置中不存在将 localized lookup 配置项显式关闭的语句（如 setLocalizedLookup(false) 或 localized_lookup=false）。",
+   "upstream_quote": "the localized lookup configuration setting is enabled",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setLocalizedLookup\\s*\\(\\s*false|localized_lookup\\s*=\\s*false|localizedLookup\\s*=\\s*false",
+    "exts": [
+     ".java",
+     ".properties",
+     ".yml",
+     ".yaml",
+     ".xml"
+    ],
+    "artifact": null,
+    "enumerates": "项目内这些后缀的源码与配置文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "control_point",
+   "decisive": false,
+   "text": "项目源码或配置中存在 localized lookup 配置项的引用（显式启用、查询或设置）。",
+   "upstream_quote": "localized lookup configuration setting",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "localized_lookup|localizedLookup|setLocalizedLookup",
+    "exts": [
+     ".java",
+     ".properties",
+     ".yml",
+     ".yaml",
+     ".xml"
+    ],
+    "artifact": null,
+    "enumerates": "项目内这些后缀的源码与配置文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码或配置中没有把 FreeMarker 的 localized lookup 设置显式关闭。",
+   "upstream_quote": "the localized lookup configuration setting is enabled",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "setLocalizedLookup\\s*\\(\\s*false|localizedLookup\\s*=\\s*false|localized_lookup\\s*=\\s*false",
+    "exts": [
+     ".java",
+     ".properties",
+     ".xml",
+     ".yml",
+     ".yaml"
+    ],
+    "enumerates": "所有构造或配置 FreeMarker Configuration 的源码与配置文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把外部传入的 locale 值交给 FreeMarker（setLocale 或带 locale 参数的 getTemplate）的调用点。",
+   "upstream_quote": "if the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "setLocale\\s*\\(|getTemplate\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件中与 FreeMarker 交互的调用点",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目里存在 FreeMarker 的模板加载器（TemplateLoader 或其子类）的配置或引用。",
+   "upstream_quote": "Path traversal vulnerability in Apache FreeMarker template loading mechanism",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "TemplateLoader|FileTemplateLoader",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件中引用 FreeMarker 模板加载器的位置",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 82.0,
+   "usage": {
+    "completion_tokens": 10593,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9692,
+     "text_tokens": 900
+    },
+    "prompt_tokens": 1072,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 1072
+    },
+    "total_tokens": 11665
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 FreeMarker 在启用 localized lookup 时接收到可控制的畸形 locale 标识符，并以此影响模板加载路径。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"Apache FreeMarker\",\n    \"symbols\": [\"Configuration.getTemplate\", \"localized_lookup\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析到的 org.freemarker:freemarker 版本落在受影响区间 [2.2.0, 2.3.35) 内。\",\n      \"upstream_quote\": \"This issue affects Apache FreeMarker from 2.2.0 through 2.3.34.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"org.freemarker:freemarker\",\n        \"enumerates\": \"项目构建文件中声明的依赖与解析后的版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\":",
+   "shape": "攻击者必须让 FreeMarker 在启用 localized lookup 时接收到可控制的畸形 locale 标识符，并以此影响模板加载路径。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 32.8,
+   "usage": {
+    "completion_tokens": 3440,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2552,
+     "text_tokens": 888
+    },
+    "prompt_tokens": 1072,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1072
+    },
+    "total_tokens": 4512
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让上游库在模板加载时接收到一个由自己指定的畸形 locale 标识符，且 localized lookup 配置处于启用状态。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.freemarker:freemarker\",\n    \"symbols\": [\n      \"Configuration.setLocalizedLookup\",\n      \"Configuration.getTemplate\",\n      \"TemplateLoader\"\n    ]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.freemarker:freemarker 版本落在受影响区间 [2.2.0, 2.3.35) 内。\",\n      \"upstream_quote\": \"This issue affects Apache FreeMarker from 2.2.0 through 2.3.34.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.freemarker:freemarker\",\n        \"enumerates\": \"项目的依赖解析结果（构建文件与锁文件中的 freemarker 坐标）\",\n        \"closed_enumeration\": true\n      }\n    },\n    {",
+   "shape": "攻击者必须能让上游库在模板加载时接收到一个由自己指定的畸形 locale 标识符，且 localized lookup 配置处于启用状态。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 10593,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9692,
+    "text_tokens": 900
+   },
+   "prompt_tokens": 1072,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1072
+   },
+   "total_tokens": 11665
+  },
+  {
+   "completion_tokens": 3440,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2552,
+    "text_tokens": 888
+   },
+   "prompt_tokens": 1072,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1072
+   },
+   "total_tokens": 4512
+  }
+ ]
+}

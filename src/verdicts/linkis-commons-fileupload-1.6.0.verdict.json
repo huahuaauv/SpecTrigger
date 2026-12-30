@@ -1,0 +1,143 @@
+{
+ "task": "linkis-commons-fileupload-1.6.0",
+ "cve": "CVE-2025-48976",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 5926,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 1.6.0; entry range and osv-events agree -> outside",
+   "text": "项目解析到的 commons-fileupload 版本落在 1.0 至 1.6.0 之前，或落在 2.0.0-M1 至 2.0.0-M4 之前。",
+   "quote": "from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "10 hit(s); first linkis-engineconn-plugins/spark/src/main/java/org/apache/linkis/engineplugin/spark/client/context/SparkConfig.java:52 private String k8sFileUploadPath;",
+   "text": "项目源码中存在把 multipart 请求交给 Commons FileUpload 解析的调用点（FileUpload/ServletFileUpload/FileUploadBase/FileItemIterator）。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目源码中没有调用 Commons FileUpload 为 part headers 提供的专门资源上限方法（setHeaderSizeMax 或 setPartHeaderSizeMax）。",
+   "quote": "insufficient limits",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目使用流式 multipart 解析 API（FileItemIterator/FileItemStream），该 API 会为每个 part 读取 headers。",
+   "quote": "multipart headers",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目只设置了总请求或文件大小上限（setSizeMax/setFileSizeMax），没有设置 part headers 专用上限。",
+   "quote": "insufficient limits",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中的 import 语句与调用点",
+   "text": "项目源码里存在把 HTTP multipart 请求交给 Commons FileUpload 解析的调用点或配置项。",
+   "quote": "FileUpload DoS via part headers",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中对该库任一上限设置方法的调用",
+   "text": "项目源码里不存在对 multipart 头大小或部件数量设置上限的调用。",
+   "quote": "multipart headers with insufficient limits",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first linkis-computation-governance/linkis-engineconn-manager/linkis-engineconn-manager-server/src/main/assembly/distribution.xml:221 <exclude>org.glassfish.jersey.media:jersey-media-multipart:jar</exclude>",
+   "text": "项目随源码提交的部署配置文件里不存在对 multipart 请求体或头部大小的上限设置。",
+   "quote": "Allocation of resources for multipart headers with insufficient limits",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目使用流式 multipart 解析 API（FileItemIterator/FileItemStream），该 API 会为每个 part 读取 headers。",
+   "quote": "multipart headers",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目只设置了总请求或文件大小上限（setSizeMax/setFileSizeMax），没有设置 part headers 专用上限。",
+   "quote": "insufficient limits",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first linkis-computation-governance/linkis-engineconn-manager/linkis-engineconn-manager-server/src/main/assembly/distribution.xml:221 <exclude>org.glassfish.jersey.media:jersey-media-multipart:jar</exclude>",
+   "text": "项目随源码提交的部署配置文件里不存在对 multipart 请求体或头部大小的上限设置。",
+   "quote": "Allocation of resources for multipart headers with insufficient limits",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  }
+ ],
+ "label": null
+}

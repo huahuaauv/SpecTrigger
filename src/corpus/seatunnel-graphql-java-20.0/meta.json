@@ -1,0 +1,8 @@
+{
+ "id": "seatunnel-graphql-java-20.0",
+ "cve": "CVE-2023-28867",
+ "osv_source": "local:D:\\4\\c3v3\\dataset\\osv\\CVE-2023-28867.json",
+ "osv_present": true,
+ "isolation_redactions": [],
+ "chars": 1781
+}

@@ -1,0 +1,110 @@
+{
+ "task": "linkis-commons-compress-1.26.0",
+ "cve": "CVE-2024-26308",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 5926,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 1.26.0; entry range and osv-events agree -> outside",
+   "text": "项目解析到的 org.apache.commons:commons-compress 版本大于等于 1.21 且小于 1.26.0。",
+   "quote": "from 1.21 before 1.26",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目源码目录下所有 .java 文件",
+   "text": "项目源码中存在将 Pack200 数据交给该库处理的调用点或符号引用。",
+   "quote": "broken Pack200 file",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目源码目录下所有 .java 文件",
+   "text": "项目源码中不存在同时提及 Pack200 与大小/上限词的显式限制语句。",
+   "quote": "Allocation of Resources Without Limits or Throttling",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部源码根下的 .java 文件",
+   "text": "项目源码中存在引用 commons-compress 中 Pack200 解包相关符号（Pack200 前缀类名或 harmony 包下的解包实现）的调用点，即会把待解包数据交给该库的 Pack200 路径处理。",
+   "quote": "OutOfMemoryError unpacking broken Pack200 file",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/am/conf/AMConfiguration.java:203 public static final CommonVars<Long> ENGINE_REUSE_CACHE_MAX_SIZE =",
+   "text": "项目源码中不存在对进入 Pack200 解包路径的数据预先施加大小/条目上限的校验符号（如 sizeLimit、maxSize、MAX_SIZE、maxDownloadSize）。",
+   "quote": "Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "运行期 classpath 上解析到的 commons-compress 构件内仍包含 Pack200 解包实现（org/apache/commons/compress/harmony/unpack200 下的类），未被裁剪、替换或换成其它实现。",
+   "quote": "component: org.apache.commons:commons-compress",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "12 code hit(s); first linkis-computation-governance/linkis-manager/linkis-application-manager/src/main/java/org/apache/linkis/manager/am/conf/AMConfiguration.java:203 public static final CommonVars<Long> ENGINE_REUSE_CACHE_MAX_SIZE =",
+   "text": "项目源码中不存在对进入 Pack200 解包路径的数据预先施加大小/条目上限的校验符号（如 sizeLimit、maxSize、MAX_SIZE、maxDownloadSize）。",
+   "quote": "Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 12
+   }
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "运行期 classpath 上解析到的 commons-compress 构件内仍包含 Pack200 解包实现（org/apache/commons/compress/harmony/unpack200 下的类），未被裁剪、替换或换成其它实现。",
+   "quote": "component: org.apache.commons:commons-compress",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

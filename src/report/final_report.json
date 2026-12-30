@@ -1,0 +1,50 @@
+{
+ "n": 90,
+ "pos": 34,
+ "neg": 56,
+ "tp": 28,
+ "fn": 6,
+ "fp": 7,
+ "tn": 49,
+ "accuracy": 0.8556,
+ "sensitivity": 0.8235,
+ "specificity": 0.875,
+ "precision": 0.8,
+ "f1": 0.8116,
+ "balanced_accuracy": 0.8493,
+ "mcc": 0.6947,
+ "M1_false_exclusion": 0.1765,
+ "M2_exclusion_precision": 0.875,
+ "final_mix": {
+  "not_exploitable": 55,
+  "exploitable": 35
+ },
+ "basis_mix": {
+  "static-no-finding": 45,
+  "static-over-unanchored-clean": 1,
+  "anchored-clean": 2,
+  "anchored-fault": 28,
+  "static-direct": 6,
+  "unanchored-fault-gated": 8
+ },
+ "gate_mix": {
+  "suspend": 55,
+  "exploitable": 14,
+  "not_exploitable": 21
+ },
+ "path_mix": {
+  "passthrough": 31,
+  "dynamic": 38,
+  "static-ok": 21
+ },
+ "diff_mix": {
+  "null": 53,
+  "refuted": 5,
+  "undetermined": 12,
+  "confirmed": 19,
+  "flaky": 1
+ },
+ "anchored_n": 42,
+ "measured_n": 54,
+ "voided_n": 4
+}

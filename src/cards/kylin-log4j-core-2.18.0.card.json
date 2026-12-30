@@ -1,0 +1,226 @@
+{
+ "task": "kylin-log4j-core-2.18.0",
+ "cve": "CVE-2026-34480",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "control_point",
+   "decisive": true,
+   "text": "项目里存在把日志事件交给 XmlLayout 渲染的调用点或配置项（代码中构造 XmlLayout，或日志配置文件里声明 XmlLayout 布局）。",
+   "upstream_quote": "XmlLayout",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "XmlLayout",
+    "exts": [
+     ".java",
+     ".xml",
+     ".properties"
+    ],
+    "enumerates": "项目源码目录与日志配置文件（.java/.xml/.properties）中所有出现 XmlLayout 的位置",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.apache.logging.log4j:log4j-core 版本低于 2.25.4，落在受影响区间内。",
+   "upstream_quote": "versions up to and including 2.25.3",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.logging.log4j:log4j-core",
+    "enumerates": "项目解析后的依赖树中 log4j-core 的最终版本号",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目把外部来源的数据写进日志消息参数或 MDC/ThreadContext，从而可能把禁止字符送进 XmlLayout。",
+   "upstream_quote": "log message or MDC value",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "MDC|ThreadContext",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目 Java 源码中所有出现 MDC 或 ThreadContext 的位置",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目依赖中解析到 Woodstox 作为 StAX 实现，决定失败形态是抛出异常并丢失该条日志事件。",
+   "upstream_quote": "Woodstox",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "com.fasterxml.woodstox:woodstox-core",
+    "enumerates": "项目解析后的依赖树中 woodstox-core 的版本号是否存在",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目的源码或日志配置中引用了 XmlLayout（作为布局类或配置中的 layout 类型）。",
+   "upstream_quote": "XmlLayout, in versions up to and including 2.25.3, fails to sanitize characters forbidden by the XML 1.0 specification",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "XmlLayout",
+    "exts": [
+     ".java",
+     ".xml",
+     ".properties",
+     ".yaml",
+     ".yml",
+     ".json"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码与配置文件中所有文本文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目源码中存在通过 log4j Logger 输出日志事件的调用点。",
+   "upstream_quote": "the log event is never delivered",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Logger",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目 Java 源码中所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "text": "项目源码中存在将数据写入 ThreadContext（或 MDC）的调用点。",
+   "upstream_quote": "a log message or MDC value contains such characters",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ThreadContext|MDC",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目 Java 源码中所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 47.3,
+   "usage": {
+    "completion_tokens": 4746,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3922,
+     "text_tokens": 824
+    },
+    "prompt_tokens": 1745,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1745
+    },
+    "total_tokens": 6491
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 XmlLayout 接收到含有 XML 1.0 禁止字符的日志消息参数或 MDC 值，并且该渲染结果被交给某个 appender 输出。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.apache.logging.log4j:log4j-core\",\n    \"symbols\": [\"XmlLayout\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"control_point\",\n      \"decisive\": true,\n      \"text\": \"项目里存在把日志事件交给 XmlLayout 渲染的调用点或配置项（代码中构造 XmlLayout，或日志配置文件里声明 XmlLayout 布局）。\",\n      \"upstream_quote\": \"XmlLayout\",\n      \"gauge\": {\n        \"channel\": \"grep_present\",\n        \"pattern\": \"XmlLayout\",\n        \"exts\": [\".java\", \".xml\", \".properties\"],\n        \"enumerates\": \"项目源码目录与日志配置文件（.java/.xml/.properties）中所有出现 XmlLayout 的位置\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"d",
+   "shape": "攻击者必须让上游库的 XmlLayout 接收到含有 XML 1.0 禁止字符的日志消息参数或 MDC 值，并且该渲染结果被交给某个 appender 输出。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 55.3,
+   "usage": {
+    "completion_tokens": 6809,
+    "completion_tokens_details": {
+     "reasoning_tokens": 5953,
+     "text_tokens": 856
+    },
+    "prompt_tokens": 1745,
+    "prompt_tokens_details": {
+     "cached_tokens": 1664,
+     "text_tokens": 1745
+    },
+    "total_tokens": 8554
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 Log4j 的日志消息或 MDC 值包含 XML 1.0 禁止字符，并且项目使用 XmlLayout 输出该日志事件。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"log4j-core\",\n    \"symbols\": [\"XmlLayout\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.apache.logging.log4j:log4j-core 版本落在受影响区间 [2.0-alpha1, 2.25.4) 内。\",\n      \"upstream_quote\": \"affected_range (as recorded by the advisory): 2.18.0 is inside [2.0-alpha1, 2.25.4)\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"org.apache.logging.log4j:log4j-core\",\n        \"enumerates\": \"项目依赖解析到的 log4j-core 版本\",\n        \"closed_enumeration\": false\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"e",
+   "shape": "攻击者必须让 Log4j 的日志消息或 MDC 值包含 XML 1.0 禁止字符，并且项目使用 XmlLayout 输出该日志事件。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 4746,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3922,
+    "text_tokens": 824
+   },
+   "prompt_tokens": 1745,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1745
+   },
+   "total_tokens": 6491
+  },
+  {
+   "completion_tokens": 6809,
+   "completion_tokens_details": {
+    "reasoning_tokens": 5953,
+    "text_tokens": 856
+   },
+   "prompt_tokens": 1745,
+   "prompt_tokens_details": {
+    "cached_tokens": 1664,
+    "text_tokens": 1745
+   },
+   "total_tokens": 8554
+  }
+ ]
+}

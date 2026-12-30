@@ -1,0 +1,224 @@
+{
+ "task": "linkis-beanutils-1.11.0",
+ "cve": "CVE-2025-48734",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "依赖解析结果中的 commons-beanutils:commons-beanutils 版本落在修复版本之前（1.x 低于 1.11.0）。",
+   "upstream_quote": "This issue affects Apache Commons BeanUtils 1.x before 1.11.0, and 2.x before 2.0.0-M2.",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "commons-beanutils:commons-beanutils",
+    "enumerates": "项目构建文件与锁文件中声明的该坐标版本",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把属性路径交给 PropertyUtilsBean 的 getProperty 或 getNestedProperty 进行解析的调用点。",
+   "upstream_quote": "passes property paths from an external source directly to the getProperty() method of PropertyUtilsBean",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "getProperty|getNestedProperty|PropertyUtilsBean",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目没有注册或启用用于抑制 declaredClass 级别属性访问的 BeanIntrospector（即未主动打开该防护）。",
+   "upstream_quote": "This can be used to stop attackers from using the declared class property of Java enum objects to get access to the classloader. However this protection was not enabled by default.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "BeanIntrospector",
+    "exts": [
+     ".java",
+     ".xml"
+    ],
+    "enumerates": "项目全部 .java 与 .xml 源码/配置文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目源码中没有对字面属性名 declaredClass 做过滤、黑名单或白名单拦截。",
+   "upstream_quote": "an attacker can access the enum's class loader via the 'declaredClass' property",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "declaredClass",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "被检查的源码中存在对 PropertyUtilsBean 或 BeanUtilsBean 的 getProperty 或 getNestedProperty 的调用点。",
+   "upstream_quote": "If an application using Commons BeanUtils passes property paths from an external source directly to the getProperty() method of PropertyUtilsBean",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "PropertyUtilsBean|BeanUtilsBean|getNestedProperty|getProperty",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "被检查源码目录下所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "text": "被检查的源码或配置中没有注册 SuppressDeclaredClassBeanIntrospector 来屏蔽 declaredClass 属性。",
+   "upstream_quote": "A special BeanIntrospector class was added in version 1.9.2.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "SuppressDeclaredClassBeanIntrospector",
+    "exts": [
+     ".java",
+     ".xml",
+     ".properties"
+    ],
+    "enumerates": "被检查源码与配置文件中所有 .java/.xml/.properties 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "text": "被检查的源码中不存在对属性名 declaredClass 的显式过滤、拒绝或白名单限制。",
+   "upstream_quote": "declaredClass",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "declaredClass",
+    "exts": [
+     ".java",
+     ".properties",
+     ".xml"
+    ],
+    "enumerates": "被检查源码与配置文件中所有 .java/.properties/.xml 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 29.8,
+   "usage": {
+    "completion_tokens": 3600,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2707,
+     "text_tokens": 893
+    },
+    "prompt_tokens": 1534,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1534
+    },
+    "total_tokens": 5134
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库把一条外部可控的属性路径交给属性读取方法，且路径能落到 Java enum 对象上未受抑制的 declaredClass 属性，从而拿到类加载器。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"commons-beanutils\",\n    \"symbols\": [\"PropertyUtilsBean.getProperty\", \"PropertyUtilsBean.getNestedProperty\", \"declaredClass\", \"BeanIntrospector\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"依赖解析结果中的 commons-beanutils:commons-beanutils 版本落在修复版本之前（1.x 低于 1.11.0）。\",\n      \"upstream_quote\": \"This issue affects Apache Commons BeanUtils 1.x before 1.11.0, and 2.x before 2.0.0-M2.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"commons-beanutils:commons-beanutils\",\n        \"enumerates\": \"项目构建文件与锁文件中声明的该坐标版本\",\n        \"closed_enum",
+   "shape": "攻击者必须让上游库把一条外部可控的属性路径交给属性读取方法，且路径能落到 Java enum 对象上未受抑制的 declaredClass 属性，从而拿到类加载器。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 100.0,
+   "usage": {
+    "completion_tokens": 10745,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9841,
+     "text_tokens": 903
+    },
+    "prompt_tokens": 1534,
+    "prompt_tokens_details": {
+     "cached_tokens": 1408,
+     "text_tokens": 1534
+    },
+    "total_tokens": 12279
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让上游库的 PropertyUtilsBean.getProperty()/getNestedProperty() 接收到一个指向 Java enum 对象 declaredClass 属性的外部可控属性路径，且运行版本未启用屏蔽该属性的 BeanIntrospector。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"Apache Commons BeanUtils\",\n    \"symbols\": [\n      \"PropertyUtilsBean.getProperty\",\n      \"PropertyUtilsBean.getNestedProperty\",\n      \"BeanUtilsBean.getProperty\",\n      \"declaredClass\"\n    ]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"被检查的依赖解析结果中 commons-beanutils:commons-beanutils 的版本小于 1.11.0。\",\n      \"upstream_quote\": \"This issue affects Apache Commons BeanUtils 1.x before 1.11.0\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"commons-beanutils:commons-beanut",
+   "shape": "攻击者必须能让上游库的 PropertyUtilsBean.getProperty()/getNestedProperty() 接收到一个指向 Java enum 对象 declaredClass 属性的外部可控属性路径，且运行版本未启用屏蔽该属性的 BeanIntrospector。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 3600,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2707,
+    "text_tokens": 893
+   },
+   "prompt_tokens": 1534,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1534
+   },
+   "total_tokens": 5134
+  },
+  {
+   "completion_tokens": 10745,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9841,
+    "text_tokens": 903
+   },
+   "prompt_tokens": 1534,
+   "prompt_tokens_details": {
+    "cached_tokens": 1408,
+    "text_tokens": 1534
+   },
+   "total_tokens": 12279
+  }
+ ]
+}

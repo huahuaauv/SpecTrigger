@@ -1,0 +1,230 @@
+{
+ "task": "easyexcel-spring-core-5.3.37",
+ "cve": "CVE-2026-41848",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目依赖解析得到的该库版本落在 7.0.0 到 7.0.7 的受影响区间内",
+   "upstream_quote": "Affected versions: Spring Framework 7.0.0 through 7.0.7",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "org.springframework:spring-core",
+    "enumerates": "项目构建/依赖解析结果",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 4,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在对 AntPathMatcher 的引用，或对 match / matchStart / extractUriTemplateVariables 方法的调用点",
+   "upstream_quote": "one of the following methods in AntPathMatcher",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "AntPathMatcher|matchStart\\s*\\(|extractUriTemplateVariables\\s*\\(|\\bmatch\\s*\\(",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码目录下的 .java/.kt/.groovy 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在将外部可提供的字符串（如请求参数、路径变量、变量 pattern）作为第一个实参传给 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 的调用点",
+   "upstream_quote": "directly or indirectly supplied",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "(matchStart|extractUriTemplateVariables|match)\\s*\\([^,)]*(request|param|path|uri|url|input|arg|pattern)",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码目录下的 .java/.kt/.groovy 文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目在调用 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 之前，不存在对 pattern 参数的白名单、转义、长度限制或正则元字符过滤",
+   "upstream_quote": "directly or indirectly supplied",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "whitelist|allowlist|sanitize|escape|validate|Pattern\\.compile|maxLength|length\\s*\\(",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码目录下的 .java/.kt/.groovy 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中引用了 AntPathMatcher 类",
+   "upstream_quote": "AntPathMatcher",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "AntPathMatcher",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "all Java source files in the project",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中调用了 AntPathMatcher 的 match、matchStart 或 extractUriTemplateVariables 方法",
+   "upstream_quote": "match(String pattern, String path), matchStart(String pattern, String path), extractUriTemplateVariables(String pattern, String path)",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "match\\s*\\(|matchStart\\s*\\(|extractUriTemplateVariables\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "all Java source files in the project",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "text": "项目源码中调用 match、matchStart 或 extractUriTemplateVariables 时，pattern 参数位置传入的是变量或表达式，而不是字符串字面量",
+   "upstream_quote": "an attacker is able to provide a pattern",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "match\\s*\\(\\s*[a-zA-Z_$]|matchStart\\s*\\(\\s*[a-zA-Z_$]|extractUriTemplateVariables\\s*\\(\\s*[a-zA-Z_$]",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "all Java source files in the project",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 76.1,
+   "usage": {
+    "completion_tokens": 10400,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9252,
+     "text_tokens": 1147
+    },
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1153
+    },
+    "total_tokens": 11553
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让上游库 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 接收到由攻击者提供或间接提供的 pattern 字符串，从而触发 ReDoS。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"spring-core\",\n    \"symbols\": [\n      \"AntPathMatcher.match\",\n      \"AntPathMatcher.matchStart\",\n      \"AntPathMatcher.extractUriTemplateVariables\"\n    ]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析得到的该库版本落在 7.0.0 到 7.0.7 的受影响区间内\",\n      \"upstream_quote\": \"Affected versions: Spring Framework 7.0.0 through 7.0.7\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"org.springframework:spring-core\",\n        \"enumerates\": \"项目构建/依赖解析结果\",\n        \"clos",
+   "shape": "攻击者必须能让上游库 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 接收到由攻击者提供或间接提供的 pattern 字符串，从而触发 ReDoS。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 78.2,
+   "usage": {
+    "completion_tokens": 10060,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9063,
+     "text_tokens": 996
+    },
+    "prompt_tokens": 1153,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1153
+    },
+    "total_tokens": 11213
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让上游库 AntPathMatcher 接收到外部可控的 pattern 参数并调用 match、matchStart 或 extractUriTemplateVariables，才能触发 ReDoS。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.springframework:spring-core\",\n    \"symbols\": [\"AntPathMatcher.match\", \"AntPathMatcher.matchStart\", \"AntPathMatcher.extractUriTemplateVariables\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 spring-core 版本落在 5.3.0 至 5.3.44 区间内（含 5.3.37）\",\n      \"upstream_quote\": \"spring-core 5.3.37 is inside the affected range of both CVEs\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.springframework:spring-core\",\n        \"enumerates\": \"dependency resolution result\",\n        \"closed_enumeration\": tr",
+   "shape": "攻击者必须能让上游库 AntPathMatcher 接收到外部可控的 pattern 参数并调用 match、matchStart 或 extractUriTemplateVariables，才能触发 ReDoS。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 10400,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9252,
+    "text_tokens": 1147
+   },
+   "prompt_tokens": 1153,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1153
+   },
+   "total_tokens": 11553
+  },
+  {
+   "completion_tokens": 10060,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9063,
+    "text_tokens": 996
+   },
+   "prompt_tokens": 1153,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1153
+   },
+   "total_tokens": 11213
+  }
+ ]
+}

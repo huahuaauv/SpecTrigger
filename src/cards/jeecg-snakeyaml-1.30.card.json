@@ -1,0 +1,199 @@
+{
+ "task": "jeecg-snakeyaml-1.30",
+ "cve": "CVE-2022-1471",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把 Constructor 实例交给 Yaml 构造器的调用点（即显式 new Constructor(...) 参与 Yaml 解析器构造）。",
+   "upstream_quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+Constructor\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码中不存在使用 SafeConstructor 构造 Yaml 解析器的调用点。",
+   "upstream_quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "SafeConstructor",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.yaml:snakeyaml 版本落在受影响区间 [0, 2.0) 内（即低于 2.0）。",
+   "upstream_quote": "affected_range (as recorded by the advisory): 1.30 is inside [0, 2.0)",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.yaml:snakeyaml",
+    "enumerates": "项目依赖解析结果中的 snakeyaml 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在调用 Yaml 的 load 或 loadAll 方法解析 YAML 文本的位置。",
+   "upstream_quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "\\.load(?:All)?\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "text": "项目源码中存在实例化 Constructor 的调用点，即出现了 new Constructor(...) 形式的表达式。",
+   "upstream_quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Constructor\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目源码中构造了 Yaml 实例，即使用了该库的反序列化入口。",
+   "upstream_quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+Yaml\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 22.3,
+   "usage": {
+    "completion_tokens": 2653,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1833,
+     "text_tokens": 820
+    },
+    "prompt_tokens": 1609,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1609
+    },
+    "total_tokens": 4262
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"上游库必须通过 Yaml 与无类型限制的 Constructor 组合接收到攻击者可控的 YAML 文本并执行反序列化，从而实例化任意类型。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.yaml:snakeyaml\",\n    \"symbols\": [\"org.yaml.snakeyaml.Yaml\", \"org.yaml.snakeyaml.Constructor\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码中存在把 Constructor 实例交给 Yaml 构造器的调用点（即显式 new Constructor(...) 参与 Yaml 解析器构造）。\",\n      \"upstream_quote\": \"new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);\",\n      \"gauge\": {\n        \"channel\": \"grep_present\",\n        \"pattern\": \"new\\\\s+Constructor\\\\s*\\\\(\",\n        \"exts\": [\".java\"],\n        \"enumerates\": \"项目全部 .java 源文件\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\":",
+   "shape": "上游库必须通过 Yaml 与无类型限制的 Constructor 组合接收到攻击者可控的 YAML 文本并执行反序列化，从而实例化任意类型。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 34.2,
+   "usage": {
+    "completion_tokens": 3684,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2850,
+     "text_tokens": 834
+    },
+    "prompt_tokens": 1609,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1609
+    },
+    "total_tokens": 5293
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让使用方把攻击者可控的 YAML 文本交给 SnakeYAML 的 Constructor 反序列化路径（new Yaml(new Constructor(...)).load(...)），且实际解析到的是 2.0 之前的 snakeyaml。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.yaml:snakeyaml\",\n    \"symbols\": [\"Yaml\", \"Constructor\", \"SafeConstructor\", \"load\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目依赖解析到的 org.yaml:snakeyaml 版本落在 [0, 2.0) 区间内（即低于 2.0）。\",\n      \"upstream_quote\": \"1.30 is inside [0, 2.0)\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.yaml:snakeyaml\",\n        \"enumerates\": \"项目声明的直接依赖与传递依赖的版本解析结果\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"control_point\",\n      \"decisive\": true",
+   "shape": "攻击者必须让使用方把攻击者可控的 YAML 文本交给 SnakeYAML 的 Constructor 反序列化路径（new Yaml(new Constructor(...)).load(...)），且实际解析到的是 2.0 之前的 snakeyaml。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 2653,
+   "completion_tokens_details": {
+    "reasoning_tokens": 1833,
+    "text_tokens": 820
+   },
+   "prompt_tokens": 1609,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1609
+   },
+   "total_tokens": 4262
+  },
+  {
+   "completion_tokens": 3684,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2850,
+    "text_tokens": 834
+   },
+   "prompt_tokens": 1609,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1609
+   },
+   "total_tokens": 5293
+  }
+ ]
+}

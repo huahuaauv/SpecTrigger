@@ -1,0 +1,31 @@
+### vulnerability record
+cve: CVE-2022-1471
+ghsa: GHSA-mjmj-j48q-9wg2
+severity: HIGH
+component: org.yaml:snakeyaml
+affected_range (as recorded by the advisory): 1.32 is inside [0, 2.0)
+fixed_in: 2.0
+
+### advisory prose
+summary: Remote Code execution in SnakeYAML
+SnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization. Deserializing yaml content provided by an attacker can lead to remote code execution. We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization. We recommend upgrading to version 2.0 and beyond.
+aliases: GHSA-mjmj-j48q-9wg2
+
+### advisory quote (verbatim excerpt)
+SnakeYaml's Constructor class, which inherits from SafeConstructor, allows any type be deserialized given the following line: new Yaml(new Constructor(TestDataClass.class)).load(yamlContent); Types do not have to match the types of properties in the target class.
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=0, fixed=59ddbb3304bb8e22e2004d74cddaf9ed4086632e
+- None/None explicit versions: snakeyaml-1.33, snakeyaml-1.32, snakeyaml-1.30, snakeyaml-1.27, snakeyaml-1.26, snakeyaml-1.25, snakeyaml-1.24, snakeyaml-1.23, snakeyaml-1.22, snakeyaml-1.21, snakeyaml-1.20, snakeyaml-1.19 ...
+
+### references (upstream only)
+- WEB http://packetstormsecurity.com/files/175095/PyTorch-Model-Server-Registration-Deserialization-Remote-Code-Execution.html
+- WEB http://www.openwall.com/lists/oss-security/2023/11/19/1
+- WEB https://bitbucket.org/snakeyaml/snakeyaml/issues/561/cve-2022-1471-vulnerability-in#comment-64581479
+- WEB https://confluence.atlassian.com/security/cve-2022-1471-snakeyaml-library-rce-vulnerability-in-multiple-products-1296171009.html
+- WEB https://groups.google.com/g/kubernetes-security-announce/c/mwrakFaEdnc
+- WEB https://infosecwriteups.com/%EF%B8%8F-inside-the-160-comment-fight-to-fix-snakeyamls-rce-default-1a20c5ca4d4c
+- WEB https://www.github.com/mbechler/marshalsec/blob/master/marshalsec.pdf?raw=true
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2022/1xxx/CVE-2022-1471.json
+- ADVISORY https://github.com/google/security-research/security/advisories/GHSA-mjmj-j48q-9wg2
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2022-1471

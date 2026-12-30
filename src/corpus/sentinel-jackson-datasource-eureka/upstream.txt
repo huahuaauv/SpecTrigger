@@ -1,0 +1,25 @@
+### vulnerability record
+cve: CVE-2026-54514
+ghsa: GHSA-hgj6-7826-r7m5
+component: com.fasterxml.jackson.core:jackson-databind
+affected_range (as recorded by the advisory): 2.13.4.2 is inside the affected range of every CVE in cve_list; the two 2022 CVEs that the sibling entry covers are already fixed at 2.13.4.2
+fixed_in: 2.18.x for the 2026 semantic CVEs
+
+### advisory prose
+summary: jackson-databind: InetSocketAddress deserialization triggers eager DNS resolution (SSRF)
+jackson-databind contains the general-purpose data-binding functionality and tree-model for Jackson Data Processor. From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4, JDKFromStringDeserializer constructed InetSocketAddress with new InetSocketAddress(host, port), which performs eager DNS name resolution for hostname inputs at deserialization time. An application that binds untrusted JSON into a type containing an InetSocketAddress field issues an attacker-chosen DNS query during readValue, before any application-level validation or connect logic. The fix uses InetSocketAddress.createUnresolved(host, port), deferring DNS to an explicit connect. This vulnerability is fixed in 2.18.8, 2.21.4, and 3.1.4.
+aliases: GHSA-hgj6-7826-r7m5
+
+### advisory quote (verbatim excerpt)
+## Summary `JDKFromStringDeserializer` constructed `InetSocketAddress` with `new InetSocketAddress(host, port)`, which performs eager DNS name resolution for hostname inputs at deserialization time. An application that binds untrusted JSON into a type containing an `InetSocketAddress` field issues an attacker-chosen DNS query during `readValue`, before any application-level validation or connect logic. The fix uses `
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=e8df0987e3034d102ee6d704d30a05a2e3ac7089, fixed=0b422144d1785200e44a0b00c973f6ac95adcf5a, introduced=f644a920f4ac768797edf7709070411837c83ef8, fixed=dd72fa6c89b5cea6c4eba5a8604f248bbc5d93e5, introduced=d51183e4fa171235bcd31c63268c5ad1745afb8c, fixed=0105ba7c8c7d2aa59707c458eeb6c27e77779734, fixed=1f5a1037b1e9e05920e755cb35f198bcd46667e4
+- None/None explicit versions: jackson-databind-3.1.3, jackson-databind-2.21.3, jackson-databind-2.18.7, jackson-databind-3.1.2, jackson-databind-3.1.1, jackson-databind-2.21.2, jackson-databind-3.1.0, jackson-databind-2.21.1, jackson-databind-2.18.6, jackson-databind-3.1.0-rc1, jackson-databind-2.21.0, jackson-databind-2.18.5 ...
+
+### references (upstream only)
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2026/54xxx/CVE-2026-54514.json
+- ADVISORY https://github.com/FasterXML/jackson-databind/security/advisories/GHSA-hgj6-7826-r7m5
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2026-54514
+- FIX https://github.com/FasterXML/jackson-databind/commit/1f5a1037b1e9e05920e755cb35f198bcd46667e4
+- FIX https://github.com/FasterXML/jackson-databind/pull/5951

@@ -1,0 +1,8 @@
+{
+ "id": "sentinel-netty-4.1.31",
+ "cve": "CVE-2024-29025",
+ "osv_source": "netcache:D:\\4\\_fullchain\\osv_net\\CVE-2024-29025.json",
+ "osv_present": true,
+ "isolation_redactions": [],
+ "chars": 2247
+}

@@ -1,0 +1,113 @@
+{
+ "task": "sentinel-snakeyaml-1.32",
+ "cve": "CVE-2022-1471",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.32; entry range and osv-events agree",
+   "text": "项目解析到的 org.yaml:snakeyaml 版本落在 [0, 2.0)（即低于 2.0）。",
+   "quote": "1.32 is inside [0, 2.0)",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中存在使用 new Constructor(...) 构造 Yaml 解析器的调用点。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中不存在对 SafeConstructor 或 SafeConsturctor 的使用（未启用安全构造器）。",
+   "quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization.",
+   "agreement": 2
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first sentinel-cluster/sentinel-cluster-server-envoy-rls/src/main/java/com/alibaba/csp/sentinel/cluster/server/envoy/rls/datasource/EnvoyRlsRuleDataSourceService.java:62 this.ds = new FileRefreshableDataSource<>(configPath, s -> Arrays.asList(yaml.loadAs(s, EnvoyRlsRule.class)));",
+   "text": "项目源码中存在调用 Yaml 的 load 或 loadAs 方法来反序列化 YAML 文本的调用点。",
+   "quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目源码根下所有 .java 文件",
+   "text": "项目源码中存在用 Constructor 实例构造 Yaml 对象的调用点，形如 new Yaml(new Constructor(...))。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目源码根下所有 .java 文件",
+   "text": "项目源码中存在以单个 .class 字面量为参数的 Constructor 构造调用，形如 new Constructor(SomeClass.class)。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first sentinel-core/src/main/java/com/alibaba/csp/sentinel/log/LoggerSpiProvider.java:54 ServiceLoader<Logger> loggerLoader = ServiceLoader.load(Logger.class);",
+   "text": "项目源码中存在调用 .load(...) 方法执行 YAML 反序列化的调用点。",
+   "quote": "load(yamlContent)",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first sentinel-cluster/sentinel-cluster-server-envoy-rls/src/main/java/com/alibaba/csp/sentinel/cluster/server/envoy/rls/datasource/EnvoyRlsRuleDataSourceService.java:62 this.ds = new FileRefreshableDataSource<>(configPath, s -> Arrays.asList(yaml.loadAs(s, EnvoyRlsRule.class)));",
+   "text": "项目源码中存在调用 Yaml 的 load 或 loadAs 方法来反序列化 YAML 文本的调用点。",
+   "quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first sentinel-core/src/main/java/com/alibaba/csp/sentinel/log/LoggerSpiProvider.java:54 ServiceLoader<Logger> loggerLoader = ServiceLoader.load(Logger.class);",
+   "text": "项目源码中存在调用 .load(...) 方法执行 YAML 反序列化的调用点。",
+   "quote": "load(yamlContent)",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

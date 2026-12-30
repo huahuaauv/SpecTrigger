@@ -1,0 +1,10 @@
+{
+ "entry": "seatunnel-graphql-java-20.0",
+ "rc": 0,
+ "elapsed_s": 22.0,
+ "run_dir": "D:\\4\\dataset\\entries\\seatunnel-graphql-java-20.0\\runs\\20261112_003945",
+ "cells": [],
+ "total": null,
+ "stdout_tail": "=== fixture hash guard ===\n  OK harness\\libs\\graphql-java-20.0.jar  79B6DB3CB5C62250EE5BAF00317DDF1661F1A87271068822D553D80B67EA1808\n  OK harness\\libs\\graphql-java-20.1.jar  D1D4AAFDF38DBEBF851CC434C2C582E2D1055F839A8635160DBF8DA1F4C5745A\n  OK harness\\SeatunnelGraphqlProbe.java  F2D7AE66275CA0F471EF39D959E10420D7FB48F7A726D39B73E2C9AE0E1A930A\n=== run dir: D:\\4\\dataset\\entries\\seatunnel-graphql-java-20.0\\runs\\20261112_003945 ===\nbuild_seconds=4\nV1 rep1  PASS  expect=STACK_EXHAUSTED observed=STACK_EXHAUSTED\nV2 rep1  PASS  expect=NO_FAULT observed=NO_FAULT\nV3 rep1  PASS  expect=NO_FAULT observed=NO_FAULT\nF1 rep1  PASS  expect=PARSER_DEPTH_LIMIT observed=PARSER_DEPTH_LIMIT\nF2 rep1  PASS  expect=PARSER_DEPTH_LIMIT observed=PARSER_DEPTH_LIMIT\nF3 rep1  PASS  expect=NO_FAULT observed=NO_FAULT\n\nTOTAL 6/6 PASS\nbuild_seconds=4 run_seconds=4\nlogs: D:\\4\\dataset\\entries\\seatunnel-graphql-java-20.0\\runs\\20261112_003945\n\n=== stack threshold on graphql-java 20.0, 1 MiB thread stack (3 reps each) ===\n  n=1000  chars=3003  stackOverflow 0/3\n  n=1400  chars=4203  stackOverflow 0/3\n  n=1500  chars=4503  stackOverflow 0/3\n  n=1600  chars=4803  stackOverflow 1/3\n  n=1700  chars=5103  stackOverflow 3/3\n  n=1800  chars=5403  stackOverflow 3/3\n  n=2000  chars=6003  stackOverflow 3/3\n",
+ "stderr_tail": ""
+}

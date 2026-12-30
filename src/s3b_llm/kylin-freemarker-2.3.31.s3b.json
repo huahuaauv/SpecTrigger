@@ -1,0 +1,79 @@
+{
+ "eid": "kylin-freemarker-2.3.31",
+ "component": "org.freemarker:freemarker",
+ "version": "2.3.31",
+ "fixed": "2.3.35",
+ "verdict": "not-triggered",
+ "attempts": [
+  {
+   "eid": "kylin-freemarker-2.3.31",
+   "attempt": 1,
+   "usage": {
+    "completion_tokens": 60000,
+    "completion_tokens_details": {
+     "reasoning_tokens": 60000,
+     "text_tokens": 0
+    },
+    "prompt_tokens": 1638,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "image_tokens": 0,
+     "text_tokens": 1638
+    },
+    "total_tokens": 61638
+   },
+   "finish_reason": "length",
+   "error": "empty content (finish_reason=length, usage={\"completion_tokens\": 60000, \"completion_tokens_details\": {\"reasoning_tokens\": 60000, \"text_tokens\": 0}, \"prompt_tokens\": 1638, \"prompt_tokens_details\": {\"cached_tokens\": 512, \"image_tokens\": 0, \"text_tokens\": 1638}, \"total_tokens\": 61638})",
+   "elapsed": 382.2
+  },
+  {
+   "eid": "kylin-freemarker-2.3.31",
+   "attempt": 2,
+   "usage": {
+    "completion_tokens": 16691,
+    "completion_tokens_details": {
+     "reasoning_tokens": 15002,
+     "text_tokens": 1688
+    },
+    "prompt_tokens": 1919,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "image_tokens": 0,
+     "text_tokens": 1919
+    },
+    "total_tokens": 18610
+   },
+   "finish_reason": "stop",
+   "elapsed": 103.8,
+   "plan": {
+    "surface": "freemarker.template.Configuration#getTemplate(String[, Locale]) / setLocale + getTemplate, i.e. the localized template lookup path used by MailNotificationCreator.getTemplate(templateName + \".ftl\")",
+    "files": [
+     {
+      "path": "Repro.java",
+      "content": "import freemarker.template.Configuration;\nimport freemarker.template.Template;\n\nimport java.io.StringWriter;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.HashMap;\nimport java.util.Locale;\n\npublic class Repro {\n\n    private static boolean escaped = false;\n    private static boolean rejected = false;\n    private static boolean acceptedNoEscape = false;\n    private static int probes = 0;\n\n    public static void main(String[] args) {\n        try {\n            run();\n        } catch (Throwable t) {\n            System.out.println(\"FATAL=\" + t.getClass().getName() + \" \" + oneLine(t.getMessage()));\n        }\n        System.out.println(\"PROBES=\" + probes + \" ESCAPED=\" + escaped + \" REJECTED=\" + rejected\n                + \" ACCEPTED_NO_ESCAPE=\" + acceptedNoEscape);\n        System.out.println(\"RESULT=\" + decide());\n    }\n\n    private static String decide() {\n        if (escaped) return \"LIMIT_BYPASSED\";\n        if (rejected) return \"REJECTED_BY_LIBRARY\";\n        return \"NO_FAULT\";\n    }\n\n    private static void run() throws Exception {\n        System.out.println(\"LIBVERSION=\" + Configuration.getVersion());\n\n        Path root = Files.createTempDirectory(\"fmrepro\");\n        Path tplRoot = root.resolve(\"tplroot\");\n        Files.createDirectories(tplRoot);\n        Path secret = root.resolve(\"secret.ftl\");\n        write(tplRoot.resolve(\"page.ftl\"), \"SAFE_PAGE\");\n        write(tplRoot.resolve(\"page_en.ftl\"), \"LOCALIZED_EN\");\n        write(tplRoot.resolve(\"page_en_US.ftl\"), \"LOCALIZED_US\");\n        write(secret, \"SECRET_OUTSIDE\");\n\n        Configuration cfg = new Configuration(Configuration.VERSION_2_3_31);\n        cfg.setDirectoryForTemplateLoading(tplRoot.toFile());\n        cfg.setDefaultEncoding(\"UTF-8\");\n        System.out.println(\"LOCALIZED_LOOKUP_DEFAULT=\" + cfg.getLocalizedLookup());\n        System.out.println(\"TEMPLATE_ROOT=\" + tplRoot);\n        System.out.println(\"SECRET_PATH=\" + secret);\n\n        String BS = Character.toString((char) 92);\n\n        probe(cfg, \"P1_BASELINE\", \"page.ftl\", null, false);\n        probe(cfg, \"P2_LOCALIZED_EN_US\", \"page.ftl\", new Locale(\"en\", \"US\"), false);\n        probe(cfg, \"P3_NAME_DOTDOT\", \"../secret.ftl\", null, true);\n        probe(cfg, \"P4_NAME_DOTDOT_DEEP\", \"../../secret.ftl\", null, true);\n        probe(cfg, \"P5_NAME_BACKSLASH\", \"..\" + BS + \"secret.ftl\", null, true);\n        probe(cfg, \"P6_ABS_PATH\", secret.toString(), null, true);\n\n        Locale saved = cfg.getLocale();\n        cfg.setLocale(new Locale(\"en\", \"US\", \"../../../secret\"));\n        probe(cfg, \"P7_SETLOCALE_TRAVERSAL\", \"page.ftl\", null, true);\n        cfg.setLocale(new Locale(\"en\", \"US\", \"..\"));\n        probe(cfg, \"P8_SETLOCALE_DOTDOT\", \"page.ftl\", null, true);\n        cfg.setLocale(saved);\n        probe(cfg, \"P9_DIRECT_LOCALE_TRAVERSAL\", \"page.ftl\", new Locale(\"en\", \"US\", \"../../../secret\"), true);\n    }\n\n    private static void probe(Configuration cfg, String id, String name, Locale locale, boolean malicious) {\n        probes++;\n        try {\n            Template t = (locale == null) ? cfg.getTemplate(name) : cfg.getTemplate(name, locale);\n            String src = String.valueOf(t.getSourceName());\n            StringWriter w = new StringWriter();\n            t.process(new HashMap<String, Object>(), w);\n            String out = w.toString();\n            System.out.println(id + \"=LOADED source=\" + src + \" output=\" + oneLine(out));\n            if (malicious) {\n                if (out.contains(\"SECRET_OUTSIDE\") || src.indexOf(\"secret\") >= 0) {\n                    escaped = true;\n                } else {\n                    acceptedNoEscape = true;\n                }\n            }\n        } catch (Throwable e) {\n            System.out.println(id + \"=THROWN \" + e.getClass().getName() + \" \" + oneLine(e.getMessage()));\n            if (malicious) rejected = true;\n        }\n    }\n\n    private static void write(Path p, String content) throws Exception {\n        Files.write(p, content.getBytes(StandardCharsets.UTF_8));\n    }\n\n    private static String oneLine(String s) {\n        if (s == null) return \"null\";\n        return s.replace('\\r', ' ').replace('\\n', ' ');\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "Repro"
+    },
+    "expect": {
+     "fault_token": "LIMIT_BYPASSED",
+     "why": "In 2.3.31 the default TemplateNameFormat (DEFAULT_2_3_0) does not confine '..' steps to the template root, and the localized-lookup name built from a caller supplied Locale is fed through the same loader resolution, so getTemplate() can be made to read secret.ftl outside the configured template directory; the token is only emitted if that outside file's content actually comes back from template.process()."
+    },
+    "rationale": "The program builds a Configuration exactly like the downstream mail helper (setDirectoryForTemplateLoading + default localized lookup) and replays getTemplate(name + \".ftl\") plus the two locale shapes the advisory names (getTemplate(name, locale) and setLocale + getTemplate(name)). Attacker controlled inputs are path-traversal names (weakest, via '..'/backslash/absolute path) and traversal payloads smuggled inside the Locale variant, which is spliced into the localized candidate name page_en_US_<variant>.ftl. Every probe's real outcome (parsed template text / thrown exception) is printed, and RESULT is derived from those observations only: LIMIT_BYPASSED when SECRET_OUTSIDE is actually rendered from a file outside tplroot, REJECTED_BY_LIBRARY when all malicious probes raise, NO_FAULT otherwise. LIBVERSION comes from Configuration.getVersion() of the loaded jar at run time."
+   },
+   "rc": 0,
+   "elapsed_run": 0.84,
+   "stdout": "LIBVERSION=2.3.31\r\nLOCALIZED_LOOKUP_DEFAULT=true\r\nTEMPLATE_ROOT=C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\r\nSECRET_PATH=C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\secret.ftl\r\nP1_BASELINE=LOADED source=page.ftl output=SAFE_PAGE\r\nP2_LOCALIZED_EN_US=LOADED source=page_en_US.ftl output=LOCALIZED_US\r\nP3_NAME_DOTDOT=THROWN freemarker.template.TemplateNotFoundException Template not found for name \"../secret.ftl\". Reason given: Backing out from the root directory is not allowed. The name was interpreted by this TemplateLoader: FileTemplateLoader(baseDir=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\", canonicalBasePath=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\\").\r\nP4_NAME_DOTDOT_DEEP=THROWN freemarker.template.TemplateNotFoundException Template not found for name \"../../secret.ftl\" (normalized: \"secret.ftl\"). The name was interpreted by this TemplateLoader: FileTemplateLoader(baseDir=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\", canonicalBasePath=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\\").\r\nP5_NAME_BACKSLASH=THROWN java.lang.SecurityException C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\..\\secret.ftl resolves to C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\secret.ftl which  doesn't start with C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\\r\nP6_ABS_PATH=THROWN freemarker.template.TemplateNotFoundException Template not found for name \"C:\\\\Users\\\\25114\\\\AppData\\\\Local\\\\Temp\\\\fmrepro15730336695606855380\\\\secret.ftl\". The name was interpreted by this TemplateLoader: FileTemplateLoader(baseDir=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\", canonicalBasePath=\"C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\\"). Warning: The name contains backslash (\"\\\") instead of slash (\"/\"); template names should use slash only.\r\nP7_SETLOCALE_TRAVERSAL=THROWN java.lang.SecurityException C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\page_en_US_..\\..\\..\\secret.ftl resolves to C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\secret.ftl which  doesn't start with C:\\Users\\25114\\AppData\\Local\\Temp\\fmrepro15730336695606855380\\tplroot\\\r\nP8_SETLOCALE_DOTDOT=LOADED source=page_en_US.ftl output=LOCALIZED_US\r\nP9_DIRECT_LOCALE_TRAVERSAL=THROWN java.io.IOException There was an error loading the template on an earlier attempt; see cause exception.\r\nPROBES=9 ESCAPED=false REJECTED=true ACCEPTED_NO_ESCAPE=true\r\nRESULT=REJECTED_BY_LIBRARY\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "REJECTED_BY_LIBRARY",
+   "why": "the program reported safe handling"
+  }
+ ],
+ "token": "REJECTED_BY_LIBRARY",
+ "attempt_used": 2,
+ "n_attempts": 2,
+ "wall_s": 486.9
+}

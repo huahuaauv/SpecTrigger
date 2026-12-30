@@ -1,0 +1,135 @@
+{
+ "task": "kylin-snakeyaml-1.32",
+ "cve": "CVE-2022-1471",
+ "verdict": "not_exploitable",
+ "driver": "c6",
+ "suspend_bucket": "",
+ "files_seen": 4576,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.32; entry range and osv-events agree",
+   "text": "项目在构建解析后实际使用的 snakeyaml 版本落在 [0, 2.0) 区间内。",
+   "quote": "affected_range (as recorded by the advisory): 1.32 is inside [0, 2.0)",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在直接实例化 Constructor 并交给 Yaml 使用的调用点。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件",
+   "text": "项目源码中不存在使用 SafeConstructor 来限制反序列化类型的代码。",
+   "quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization.",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "1 hit(s); first src/core-common/src/main/java/org/apache/kylin/common/KylinConfigBase.java:2497 Iterable<Object> applicationConfigs = new Yaml().loadAll(ymlFile.openStream());",
+   "text": "项目源码中存在构造 Yaml 实例的调用点。",
+   "quote": "SnakeYaml's Constructor class, which inherits from SafeConstructor, allows any type be deserialized given the following line: new Yaml(new Constructor(TestDataClass.class)).load(yamlContent); Types do not have to match the types of properties in the target class.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/service/CustomFileService.java:170 val loadParsers = ServiceLoader.load(AbstractDataParser.class, parserClassLoader);",
+   "text": "项目源码中调用了 Yaml 的 load 方法作为反序列化入口。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目源码中存在通过 new Constructor(...) 构造该库反序列化器并交给 Yaml 使用的调用点。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目所有 Java 源码文件",
+   "text": "项目源码中不存在把解析交给 SafeConstructor 或 SafeConsturctor 的写法。",
+   "quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization.",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 1139 classes",
+   "text": "项目解析到的该库 jar 内存在 org.yaml.snakeyaml.constructor.Constructor 类。",
+   "quote": "SnakeYaml's Constructor class, which inherits from SafeConstructor, allows any type be deserialized",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "1 hit(s); first src/core-common/src/main/java/org/apache/kylin/common/KylinConfigBase.java:2497 Iterable<Object> applicationConfigs = new Yaml().loadAll(ymlFile.openStream());",
+   "text": "项目源码中存在构造 Yaml 实例的调用点。",
+   "quote": "SnakeYaml's Constructor class, which inherits from SafeConstructor, allows any type be deserialized given the following line: new Yaml(new Constructor(TestDataClass.class)).load(yamlContent); Types do not have to match the types of properties in the target class.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/service/CustomFileService.java:170 val loadParsers = ServiceLoader.load(AbstractDataParser.class, parserClassLoader);",
+   "text": "项目源码中调用了 Yaml 的 load 方法作为反序列化入口。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 1139 classes",
+   "text": "项目解析到的该库 jar 内存在 org.yaml.snakeyaml.constructor.Constructor 类。",
+   "quote": "SnakeYaml's Constructor class, which inherits from SafeConstructor, allows any type be deserialized",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

@@ -1,0 +1,135 @@
+{
+ "task": "jeecg-commons-fileupload-1.5",
+ "cve": "CVE-2025-48976",
+ "verdict": "suspend",
+ "driver": "c6",
+ "suspend_bucket": "suspend-evidence",
+ "files_seen": 3860,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.5; entry range and osv-events agree",
+   "text": "项目构建解析得到的 commons-fileupload 版本落在受影响区间（1.x 小于 1.6.0，或 2.x 早于 2.0.0-M4）。",
+   "quote": "This issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:14 public class FileUploadDTO implements Serializable {",
+   "text": "项目源码中存在把请求内容交给该库 multipart 解析入口处理的调用点（代码里出现该库的解析类或其解析器实例）。",
+   "quote": "FileUpload DoS via part headers",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.jsp,.scala,.xml,.properties,.yml,.yaml; enumerated: 项目源码与配置文件（.java/.kt/.jsp/.scala/.xml/.properties/.yml/.yaml）",
+   "text": "项目没有对该库设置任何显式的请求体/单文件/part 头部大小上限（未调用该库的上限设置方法，配置文件中也没有对应上限配置项）。",
+   "quote": "Allocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "runtime_form",
+   "status": "unknown",
+   "evidence": "only decidable at run time (运行时 classpath 上提供该包的所有 jar)",
+   "text": "运行时实际加载的 multipart 解析实现由该项目自身依赖树中的 commons-fileupload 构件提供，而不是被运行容器内部的同名实现替换。",
+   "quote": "from 1.0 before 1.6",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "6 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/api/dto/FileUploadDTO.java:14 public class FileUploadDTO implements Serializable {",
+   "text": "项目源码中存在把 multipart 请求交给 Apache Commons FileUpload 解析的调用点或配置项。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有对 Apache Commons FileUpload 的 multipart 解析设置头部大小、部件数量或文件大小上限的调用。",
+   "quote": "insufficient limits",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中直接调用了 Apache Commons FileUpload 的 multipart 解析方法（parseRequest 或 getItemIterator）。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目依赖的 Apache Commons FileUpload jar 中包含 FileUploadBase 或 MultipartStream 类。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "runtime_form",
+   "status": "unknown",
+   "evidence": "only decidable at run time (运行时 classpath 上提供该包的所有 jar)",
+   "text": "运行时实际加载的 multipart 解析实现由该项目自身依赖树中的 commons-fileupload 构件提供，而不是被运行容器内部的同名实现替换。",
+   "quote": "from 1.0 before 1.6",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中直接调用了 Apache Commons FileUpload 的 multipart 解析方法（parseRequest 或 getItemIterator）。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目依赖的 Apache Commons FileUpload jar 中包含 FileUploadBase 或 MultipartStream 类。",
+   "quote": "Apache Commons FileUpload",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

@@ -1,0 +1,113 @@
+{
+ "task": "sentinel-spring-expression-5.2.24",
+ "cve": "CVE-2024-38808",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 5.2.24.RELEASE; sources disagree (entry range says affected, osv-events says clear) -> not comparable",
+   "text": "项目解析到的 org.springframework:spring-expression 版本落在 5.3.0 至 5.3.38（含）区间内。",
+   "quote": "In Spring Framework versions 5.3.0 - 5.3.38 and older unsupported versions",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 JVM 源码文件（.java/.kt）",
+   "text": "项目源码中存在引用 SpEL 解析/求值 API 的调用点或类型引用（ExpressionParser、SpelExpressionParser、SpelExpression、parseExpression 之一）。",
+   "quote": "The application evaluates user-supplied SpEL expressions.",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt; enumerated: 项目全部 JVM 源码文件（.java/.kt）",
+   "text": "项目里对表达式的解析调用把非字面量（变量、方法参数或字段）作为表达式实参传入，而不是写死的常量字符串。",
+   "quote": "a user to provide a specially crafted Spring Expression Language (SpEL) expression",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 36 classes",
+   "text": "部署产物中确实包含 spring-expression 的 SpEL 解析器类 org/springframework/expression/spel/standard/SpelExpressionParser。",
+   "quote": "denial of service (DoS) condition",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 所有 .java 源码文件中对 SpEL 解析/求值 API 的引用",
+   "text": "项目源码中存在调用上游 SpEL 解析或求值 API 的调用点",
+   "quote": "The application evaluates user-supplied SpEL expressions.",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "该 SpEL 解析或求值调用点的表达式实参不是编译期字面量，而是由外部输入填充的变量",
+   "quote": "it is possible for a user to provide a specially crafted Spring Expression Language (SpEL) expression",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "runtime_form",
+   "status": "unknown",
+   "evidence": "only decidable at run time (构建文件中该依赖的 scope 声明与运行期类路径)",
+   "text": "项目在运行期把 org.springframework:spring-expression 放在类路径上（非 provided 或 test 作用域）",
+   "quote": "component: org.springframework:spring-expression",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 36 classes",
+   "text": "部署产物中确实包含 spring-expression 的 SpEL 解析器类 org/springframework/expression/spel/standard/SpelExpressionParser。",
+   "quote": "denial of service (DoS) condition",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "runtime_form",
+   "status": "unknown",
+   "evidence": "only decidable at run time (构建文件中该依赖的 scope 声明与运行期类路径)",
+   "text": "项目在运行期把 org.springframework:spring-expression 放在类路径上（非 provided 或 test 作用域）",
+   "quote": "component: org.springframework:spring-expression",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

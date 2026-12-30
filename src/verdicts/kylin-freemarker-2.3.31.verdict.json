@@ -1,0 +1,113 @@
+{
+ "task": "kylin-freemarker-2.3.31",
+ "cve": "CVE-2026-84939",
+ "verdict": "suspend",
+ "driver": "c6",
+ "suspend_bucket": "suspend-evidence",
+ "files_seen": 4576,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 2.3.31; entry range only",
+   "text": "项目依赖解析得到的该库版本落在受影响区间 [2.2.0, 2.3.35) 之内（即低于 2.3.35）。",
+   "quote": "This issue affects Apache FreeMarker from 2.2.0 through 2.3.34",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.xml,.yml,.yaml; enumerated: 项目仓库内全部 .java/.properties/.xml/.yml/.yaml 文件中关闭 localized lookup 的开关字样",
+   "text": "项目源码或配置文件中不存在把 localized lookup 显式关闭的调用或配置项（即沿用默认的启用状态）。",
+   "quote": "the localized lookup configuration setting is enabled (it's by default enabled)",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first src/core-common/src/main/java/org/apache/kylin/common/mail/MailNotificationCreator.java:66 public static Template getTemplate(String templateName) throws IOException {",
+   "text": "项目源码中存在把 locale 作为参数交给该库模板获取或本地化设置的调用点（例如调用该库的模板获取接口并传入 Locale）。",
+   "quote": "if the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目配置了基于文件系统路径解析模板的 TemplateLoader（如文件系统模板加载器或自定义模板加载器配置）。",
+   "quote": "the files that can be loaded remain restricted by the TemplateLoader that FreeMarker is configured to use",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first src/core-common/src/main/java/org/apache/kylin/common/mail/MailNotificationCreator.java:66 public static Template getTemplate(String templateName) throws IOException {",
+   "text": "项目源码中存在把 locale 参数一路交给 FreeMarker 模板获取的调用点（带 locale 的 getTemplate 调用或对配置对象 setLocale 的调用）。",
+   "quote": "if the attacker can specify an arbitrary malformed locale identifier to FreeMarker",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "unknown",
+   "evidence": "0 hits but enumeration is open",
+   "text": "项目源码中没有显式关闭 localized lookup（未调用 setLocalizedLookup(false)，也未把 localized_lookup 配置项置为 false），即该设置保持默认开启。",
+   "quote": "the localized lookup configuration setting is enabled (it's by default enabled)",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目为 FreeMarker 配置了自定义的 TemplateLoader（子类实例或显式 setTemplateLoader），因此可加载文件的最终范围由该 TemplateLoader 决定。",
+   "quote": "the files that can be loaded remain restricted by the TemplateLoader that FreeMarker is configured to use.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目配置了基于文件系统路径解析模板的 TemplateLoader（如文件系统模板加载器或自定义模板加载器配置）。",
+   "quote": "the files that can be loaded remain restricted by the TemplateLoader that FreeMarker is configured to use",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目为 FreeMarker 配置了自定义的 TemplateLoader（子类实例或显式 setTemplateLoader），因此可加载文件的最终范围由该 TemplateLoader 决定。",
+   "quote": "the files that can be loaded remain restricted by the TemplateLoader that FreeMarker is configured to use.",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

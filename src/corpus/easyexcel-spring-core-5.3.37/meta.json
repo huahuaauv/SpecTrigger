@@ -1,0 +1,8 @@
+{
+ "id": "easyexcel-spring-core-5.3.37",
+ "cve": "CVE-2026-41848",
+ "osv_source": "osv404",
+ "osv_present": false,
+ "isolation_redactions": [],
+ "chars": 1033
+}

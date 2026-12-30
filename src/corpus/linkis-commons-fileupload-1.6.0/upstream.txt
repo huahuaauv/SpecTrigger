@@ -1,0 +1,33 @@
+### vulnerability record
+cve: CVE-2025-48976
+ghsa: GHSA-vv7r-c36w-3prj
+cwe: ['CWE-770']
+severity: HIGH
+component: commons-fileupload:commons-fileupload
+affected_range (as recorded by the advisory): 1.6.0 is outside [1.0, 1.6.0)
+fixed_in: 1.6.0
+
+### advisory prose
+summary: Apache Commons FileUpload, Apache Commons FileUpload: FileUpload DoS via part headers
+Allocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.
+
+This issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.
+
+Users are recommended to upgrade to versions 1.6 or 2.0.0-M4, which fix the issue.
+aliases: GHSA-vv7r-c36w-3prj
+
+### advisory quote (verbatim excerpt)
+Allocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability.
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=cdfbeaa120cba6a8f1527b91600317ee374450c2, fixed=f3e030f09ac8b01b684466c793dec86eafe1e4c9, introduced=2107cd3dbb58417ccf1afae055aac3d5f597a665, last_affected=a75dde28fe9e340a2f89c349f05a4ee5281417be
+- None/None explicit versions: 2.0.0-m1, 2.0.0-m2, 2.0.0-m3, 2.0.0-m3\-rc1
+
+### references (upstream only)
+- WEB http://www.openwall.com/lists/oss-security/2025/06/16/4
+- WEB https://lists.debian.org/debian-lts-announce/2025/07/msg00008.html
+- WEB https://lists.debian.org/debian-lts-announce/2025/07/msg00009.html
+- WEB https://repo.maven.apache.org/maven2
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2025/48xxx/CVE-2025-48976.json
+- ADVISORY https://lists.apache.org/thread/fbs3wrr3p67vkjcxogqqqqz45pqtso12
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2025-48976

@@ -1,0 +1,80 @@
+{
+ "eid": "seatunnel-commons-compress-1.20",
+ "component": "org.apache.commons:commons-compress",
+ "version": "1.20",
+ "fixed": "1.26.0",
+ "verdict": "not-triggered",
+ "attempts": [
+  {
+   "eid": "seatunnel-commons-compress-1.20",
+   "attempt": 1,
+   "usage": {
+    "completion_tokens": 28195,
+    "completion_tokens_details": {
+     "reasoning_tokens": 26241,
+     "text_tokens": 1953
+    },
+    "prompt_tokens": 1954,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "image_tokens": 0,
+     "text_tokens": 1954
+    },
+    "total_tokens": 30149
+   },
+   "finish_reason": "stop",
+   "elapsed": 152.8,
+   "plan": {
+    "surface": "org.apache.commons.compress.archivers.dump.DumpArchiveInputStream(InputStream).getNextEntry()",
+    "files": [
+     {
+      "path": "Main.java",
+      "content": "import java.io.*;\nimport java.util.jar.*;\nimport org.apache.commons.compress.archivers.dump.DumpArchiveEntry;\nimport org.apache.commons.compress.archivers.dump.DumpArchiveInputStream;\n\npublic class Main {\n    static final int REC = 1024;\n    static final int MAGIC = 0x00031907;\n    static volatile int status;\n\n    public static void main(String[] args) {\n        System.out.println(\"LIBVERSION=\" + libVersion());\n        System.out.println(\"SURFACE=DumpArchiveInputStream(InputStream).getNextEntry()\");\n        boolean clean = false, openedError = false;\n        int tried = 0;\n        for (int layout = 0; layout < 2; layout++) {\n            for (int type = 0; type < 256; type++) {\n                for (int count : new int[]{1, 0}) {\n                    for (int variant = 0; variant < 3; variant++) {\n                        byte[] data = make(layout == 1, type, count, variant);\n                        status = -1;\n                        Thread t = new Thread(() -> probe(data));\n                        t.setDaemon(true);\n                        t.start();\n                        try { t.join(1000L); } catch (InterruptedException e) { }\n                        tried++;\n                        if (t.isAlive()) {\n                            System.out.println(\"DETAIL=probe_\" + tried + \"_alive_after_1000ms_type_\" + type + \"_layout_\" + layout);\n                            System.out.println(\"RESULT=RESOURCE_EXHAUSTED\");\n                            System.out.flush();\n                            System.exit(0);\n                        }\n                        if (status == 2) {\n                            System.out.println(\"DETAIL=probe_\" + tried + \"_exceeded_limit_type_\" + type + \"_layout_\" + layout);\n                            System.out.println(\"RESULT=RESOURCE_EXHAUSTED\");\n                            System.out.flush();\n                            System.exit(0);\n                        }\n                        if (status == 1) clean = true;\n                        if (status == 3) openedError = true;\n                    }\n                }\n            }\n        }\n        System.out.println(\"TRIED=\" + tried);\n        String token = clean ? \"NO_FAULT\" : (openedError ? \"BLOCKED_BY_LIBRARY\" : \"PARSER_REJECTED\");\n        System.out.println(\"RESULT=\" + token);\n    }\n\n    static void probe(byte[] data) {\n        status = 0;\n        try (DumpArchiveInputStream in = new DumpArchiveInputStream(new ByteArrayInputStream(data))) {\n            status = 3;\n            int entries = 0;\n            byte[] buf = new byte[8192];\n            long total = 0;\n            while (true) {\n                DumpArchiveEntry e = in.getNextEntry();\n                if (e == null) { status = 1; return; }\n                entries++;\n                if (entries > 10000) { status = 2; return; }\n                int n;\n                while ((n = in.read(buf, 0, buf.length)) > 0) {\n                    total += n;\n                    if (total > 50000000L) { status = 2; return; }\n                }\n            }\n        } catch (Throwable t) {\n            if (status == -1) status = 0;\n        }\n    }\n\n    static byte[] make(boolean shortHeader, int type, int count, int variant) {\n        int records = 1 + (variant % 3);\n        byte[] a = new byte[REC * (1 + records)];\n        putInt(a, 0, 1);\n        putInt(a, 4, 1);\n        putLong(a, 8, 0);\n        putLong(a, 16, 0);\n        putInt(a, 24, MAGIC);\n        putLong(a, 28, 0);\n        putInt(a, 36, 0);\n        putInt(a, 40, 0);\n        for (int r = 0; r < records; r++) {\n            int off = REC * (1 + r);\n            if (shortHeader) {\n                putShort(a, off, type);\n                putShort(a, off + 2, count);\n                putInt(a, off + 4, 0);\n            } else {\n                putInt(a, off, type);\n                putInt(a, off + 4, count);\n                putInt(a, off + 8, 0);\n            }\n            int d = off + 16;\n            if (variant == 1) {\n                putInt(a, d, 0);\n                putInt(a, d + 4, 0);\n            } else if (variant == 2) {\n                putInt(a, d, 1);\n                putInt(a, d + 4, 0);\n                putInt(a, d + 8, 0);\n            }\n        }\n        return a;\n    }\n\n    static void putInt(byte[] a, int o, int v) {\n        a[o] = (byte)(v >>> 24);\n        a[o + 1] = (byte)(v >>> 16);\n        a[o + 2] = (byte)(v >>> 8);\n        a[o + 3] = (byte)v;\n    }\n\n    static void putShort(byte[] a, int o, int v) {\n        a[o] = (byte)(v >>> 8);\n        a[o + 1] = (byte)v;\n    }\n\n    static void putLong(byte[] a, int o, long v) {\n        for (int i = 7; i >= 0; i--) {\n            a[o + i] = (byte)v;\n            v >>>= 8;\n        }\n    }\n\n    static String libVersion() {\n        try {\n            Package p = DumpArchiveInputStream.class.getPackage();\n            if (p != null) {\n                String v = p.getImplementationVersion();\n                if (v != null && !v.isEmpty()) return v;\n            }\n            java.net.URL u = DumpArchiveInputStream.class.getProtectionDomain().getCodeSource().getLocation();\n            try (InputStream in = u.openStream(); JarInputStream jis = new JarInputStream(in)) {\n                Manifest mf = jis.getManifest();\n                if (mf != null) {\n                    String v = mf.getMainAttributes().getValue(Attributes.Name.IMPLEMENTATION_VERSION);\n                    if (v != null) return v;\n                }\n            }\n            try (InputStream in = DumpArchiveInputStream.class.getResourceAsStream(\"/META-INF/MANIFEST.MF\")) {\n                if (in != null) {\n                    Manifest mf = new Manifest(in);\n                    String v = mf.getMainAttributes().getValue(Attributes.Name.IMPLEMENTATION_VERSION);\n                    if (v != null) return v;\n                }\n            }\n        } catch (Throwable ignored) { }\n        return \"unknown\";\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "Main"
+    },
+    "expect": {
+     "fault_token": "RESOURCE_EXHAUSTED",
+     "why": "A corrupted DUMP archive with a valid summary but a record that does not produce an entry makes DumpArchiveInputStream.getNextEntry() loop without consuming input; the probe detects non-termination and reports resource exhaustion."
+    },
+    "rationale": "The program constructs a minimal DUMP volume header with the required magic and then feeds many malformed tape-record variants into DumpArchiveInputStream, exactly the constructor the downstream CompressionUtils call site uses. Each probe runs on a daemon thread; a probe that remains alive after one second, or that produces an implausible number of entries/bytes from the tiny input, is evidence of the advisory's infinite loop rather than a fabricated delay. If no variant hangs, the program reports the library's clean handling based on whether the parser rejected the header or parsed to EOF."
+   },
+   "rc": 0,
+   "elapsed_run": 0.84,
+   "stdout": "LIBVERSION=1.20\r\nSURFACE=DumpArchiveInputStream(InputStream).getNextEntry()\r\nTRIED=3072\r\nRESULT=PARSER_REJECTED\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "PARSER_REJECTED",
+   "why": "the program reported safe handling"
+  },
+  {
+   "eid": "seatunnel-commons-compress-1.20",
+   "attempt": 2,
+   "usage": {
+    "completion_tokens": 60000,
+    "completion_tokens_details": {
+     "reasoning_tokens": 60000,
+     "text_tokens": 0
+    },
+    "prompt_tokens": 4677,
+    "prompt_tokens_details": {
+     "cached_tokens": 1792,
+     "image_tokens": 0,
+     "text_tokens": 4677
+    },
+    "total_tokens": 64677
+   },
+   "finish_reason": "length",
+   "error": "empty content (finish_reason=length, usage={\"completion_tokens\": 60000, \"completion_tokens_details\": {\"reasoning_tokens\": 60000, \"text_tokens\": 0}, \"prompt_tokens\": 4677, \"prompt_tokens_details\": {\"cached_tokens\": 1792, \"image_tokens\": 0, \"text_tokens\": 4677}, \"total_tokens\": 64677})",
+   "elapsed": 331.1
+  }
+ ],
+ "token": "PARSER_REJECTED",
+ "attempt_used": 1,
+ "n_attempts": 2,
+ "last_error": "empty content (finish_reason=length, usage={\"completion_tokens\": 60000, \"completion_tokens_details\": {\"reasoning_tokens\": 60000, \"text_tokens\": 0}, \"prompt_tokens\": 4677, \"prompt_tokens_details\": {\"cached_tokens\": 1792, \"image_tokens\": 0, \"text_tokens\": 4677}, \"total_tokens\": 64677})",
+ "wall_s": 484.8
+}

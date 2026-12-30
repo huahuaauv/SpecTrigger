@@ -1,0 +1,124 @@
+{
+ "task": "kylin-log4j-core-2.18.0",
+ "cve": "CVE-2026-34480",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 4576,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.xml,.properties; enumerated: 项目源码目录与日志配置文件（.java/.xml/.properties）中所有出现 XmlLayout 的位置",
+   "text": "项目里存在把日志事件交给 XmlLayout 渲染的调用点或配置项（代码中构造 XmlLayout，或日志配置文件里声明 XmlLayout 布局）。",
+   "quote": "XmlLayout",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 2.18.0; entry range and osv-events agree",
+   "text": "项目解析到的 org.apache.logging.log4j:log4j-core 版本低于 2.25.4，落在受影响区间内。",
+   "quote": "versions up to and including 2.25.3",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/interceptor/KEFilter.java:40 import org.apache.logging.log4j.ThreadContext;",
+   "text": "项目把外部来源的数据写进日志消息参数或 MDC/ThreadContext，从而可能把禁止字符送进 XmlLayout。",
+   "quote": "log message or MDC value",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 5.4.0; entry range and osv-events agree -> outside",
+   "text": "项目依赖中解析到 Woodstox 作为 StAX 实现，决定失败形态是抛出异常并丢失该条日志事件。",
+   "quote": "Woodstox",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.xml,.properties,.yaml,.yml,.json; enumerated: 项目源码与配置文件中所有文本文件",
+   "text": "项目的源码或日志配置中引用了 XmlLayout（作为布局类或配置中的 layout 类型）。",
+   "quote": "XmlLayout, in versions up to and including 2.25.3, fails to sanitize characters forbidden by the XML 1.0 specification",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-server/src/main/java/org/apache/kylin/rest/advice/BaseExceptionHandler.java:24 import org.slf4j.Logger;",
+   "text": "项目源码中存在通过 log4j Logger 输出日志事件的调用点。",
+   "quote": "the log event is never delivered",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/interceptor/KEFilter.java:40 import org.apache.logging.log4j.ThreadContext;",
+   "text": "项目源码中存在将数据写入 ThreadContext（或 MDC）的调用点。",
+   "quote": "a log message or MDC value contains such characters",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/interceptor/KEFilter.java:40 import org.apache.logging.log4j.ThreadContext;",
+   "text": "项目把外部来源的数据写进日志消息参数或 MDC/ThreadContext，从而可能把禁止字符送进 XmlLayout。",
+   "quote": "log message or MDC value",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 5.4.0; entry range and osv-events agree -> outside",
+   "text": "项目依赖中解析到 Woodstox 作为 StAX 实现，决定失败形态是抛出异常并丢失该条日志事件。",
+   "quote": "Woodstox",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-service/src/main/java/org/apache/kylin/rest/interceptor/KEFilter.java:40 import org.apache.logging.log4j.ThreadContext;",
+   "text": "项目源码中存在将数据写入 ThreadContext（或 MDC）的调用点。",
+   "quote": "a log message or MDC value contains such characters",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

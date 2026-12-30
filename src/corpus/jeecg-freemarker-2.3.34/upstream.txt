@@ -1,0 +1,20 @@
+### vulnerability record
+cve: CVE-2026-84939
+ghsa: GHSA-27j2-h3m2-8237
+cwe: ['CWE-22']
+severity: CRITICAL
+component: org.freemarker:freemarker
+affected_range (as recorded by the advisory): 2.3.34 is inside [2.2.0, 2.3.35)
+fixed_in: 2.3.35
+
+### advisory prose
+(no OSV record available; use the advisory quote below)
+
+### advisory quote (verbatim excerpt)
+Path traversal vulnerability in Apache FreeMarker template loading mechanism, if the attacker can specify an arbitrary malformed locale identifier to FreeMarker, and the localized lookup configuration setting is enabled (it's by default enabled). This issue affects Apache FreeMarker from 2.2.0 through 2.3.34.
+
+### machine-readable affected ranges
+- (none)
+
+### references (upstream only)
+- (none)

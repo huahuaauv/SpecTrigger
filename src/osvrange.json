@@ -1,0 +1,6422 @@
+{
+ "PowerJob-CVE-2022-21724": {
+  "pkgs": [],
+  "versions": [
+   "42.3.2-rc1",
+   "REL42.2.24-rc2",
+   "REL42.2.24-rc1",
+   "REL42.2.24",
+   "REL42.3.1-rc2",
+   "REL42.3.1",
+   "REL42.3.1-rc1",
+   "REL42.3.0-rc2",
+   "REL42.3.0",
+   "REL42.2.23-rc6",
+   "REL42.2.23",
+   "REL42.2.23-rc5",
+   "REL42.2.23-rc4",
+   "REL42.2.23-rc3",
+   "REL42.2.23-rc1",
+   "REL42.2.22-rc1",
+   "REL42.2.22",
+   "REL42.2.21-rc2",
+   "REL42.2.21-rc1",
+   "REL42.2.21",
+   "REL42.2.20-rc2",
+   "REL42.2.20-rc1",
+   "REL42.2.20",
+   "REL42.2.19-rc2",
+   "REL42.2.19",
+   "REL42.2.19-rc1",
+   "REL42.2.18-rc1",
+   "REL42.2.18",
+   "REL42.2.17-rc1",
+   "REL42.2.17",
+   "REL42.2.16-rc2",
+   "REL42.2.16",
+   "REL42.2.15-rc2",
+   "REL42.2.15",
+   "REL42.2.15-rc1",
+   "REL42.2.14-rc1",
+   "REL42.2.14",
+   "REL42.2.13",
+   "REL42.3.0-rc1",
+   "REL42.2.12",
+   "REL42.2.11",
+   "REL42.2.10",
+   "REL42.2.9",
+   "REL42.2.8",
+   "REL42.2.7",
+   "REL42.2.6",
+   "REL42.2.5",
+   "REL42.2.4",
+   "REL42.2.3",
+   "REL42.2.2",
+   "REL42.2.1",
+   "REL42.2.0",
+   "REL42.1.4",
+   "REL42.1.3",
+   "REL42.1.2",
+   "REL42.1.1",
+   "REL42.1.0",
+   "REL42.0.0",
+   "REL9.4.1212",
+   "REL9.4.1211",
+   "REL9.4.1210",
+   "REL9.4.1209",
+   "REL9.4.1208",
+   "REL9.4.1207",
+   "REL9_4_1206",
+   "REL9_4_1205",
+   "REL9_4_1204",
+   "REL9_4_1203",
+   "REL9_4_1201",
+   "REL9_3_1100",
+   "REL9_0_801",
+   "REL8_4_701",
+   "REL8_3_603",
+   "REL8_2_504",
+   "REL8_1_404",
+   "REL8_0_309",
+   "REL7_4_RC2",
+   "REL7_4_RC1",
+   "REL7_4_BETA5",
+   "REL7_4_BETA4",
+   "REL7_4_BETA3",
+   "REL7_4_BETA2",
+   "REL7_4_BETA1",
+   "REL7_2_RC2",
+   "REL7_2_RC1",
+   "REL7_2_4",
+   "REL7_2_3",
+   "REL7_2",
+   "REL7_2_BETA5",
+   "REL7_2_BETA4",
+   "REL7_2_BETA3",
+   "REL7_2_BETA2",
+   "REL7_2_BETA1",
+   "REL7_1",
+   "REL7_1_BETA3",
+   "REL7_1_BETA2",
+   "REL7_1_BETA",
+   "REL7_0",
+   "REL6_5",
+   "release-6-3"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ]
+ },
+ "alibaba-nacos-20caf99-CVE-2025-55752": {
+  "pkgs": [],
+  "versions": [
+   "9.0.0-NA",
+   "9.0.0-milestone11",
+   "9.0.0-milestone12",
+   "9.0.0-milestone13",
+   "9.0.0-milestone14",
+   "9.0.0-milestone15",
+   "9.0.0-milestone16",
+   "9.0.0-milestone17",
+   "9.0.0-milestone18",
+   "9.0.0-milestone19",
+   "9.0.0-milestone20",
+   "9.0.0-milestone21",
+   "9.0.0-milestone22",
+   "9.0.0-milestone23",
+   "9.0.0-milestone24",
+   "9.0.0-milestone25",
+   "9.0.0-milestone26",
+   "9.0.0-milestone27"
+  ],
+  "events": [
+   {
+    "introduced": "8.5.6"
+   },
+   {
+    "last_affected": "8.5.100"
+   },
+   {
+    "introduced": "9.0.1"
+   },
+   {
+    "fixed": "9.0.109"
+   },
+   {
+    "introduced": "10.0.0"
+   },
+   {
+    "fixed": "10.0.27"
+   },
+   {
+    "introduced": "10.1.0"
+   },
+   {
+    "fixed": "10.1.45"
+   },
+   {
+    "introduced": "11.0.0"
+   },
+   {
+    "fixed": "11.0.11"
+   },
+   {
+    "introduced": "9.0.0-NA"
+   },
+   {
+    "last_affected": "9.0.0-NA"
+   },
+   {
+    "introduced": "9.0.0-milestone11"
+   },
+   {
+    "last_affected": "9.0.0-milestone11"
+   },
+   {
+    "introduced": "9.0.0-milestone12"
+   },
+   {
+    "last_affected": "9.0.0-milestone12"
+   },
+   {
+    "introduced": "9.0.0-milestone13"
+   },
+   {
+    "last_affected": "9.0.0-milestone13"
+   },
+   {
+    "introduced": "9.0.0-milestone14"
+   },
+   {
+    "last_affected": "9.0.0-milestone14"
+   },
+   {
+    "introduced": "9.0.0-milestone15"
+   },
+   {
+    "last_affected": "9.0.0-milestone15"
+   },
+   {
+    "introduced": "9.0.0-milestone16"
+   },
+   {
+    "last_affected": "9.0.0-milestone16"
+   },
+   {
+    "introduced": "9.0.0-milestone17"
+   },
+   {
+    "last_affected": "9.0.0-milestone17"
+   },
+   {
+    "introduced": "9.0.0-milestone18"
+   },
+   {
+    "last_affected": "9.0.0-milestone18"
+   },
+   {
+    "introduced": "9.0.0-milestone19"
+   },
+   {
+    "last_affected": "9.0.0-milestone19"
+   },
+   {
+    "introduced": "9.0.0-milestone20"
+   },
+   {
+    "last_affected": "9.0.0-milestone20"
+   },
+   {
+    "introduced": "9.0.0-milestone21"
+   },
+   {
+    "last_affected": "9.0.0-milestone21"
+   },
+   {
+    "introduced": "9.0.0-milestone22"
+   },
+   {
+    "last_affected": "9.0.0-milestone22"
+   },
+   {
+    "introduced": "9.0.0-milestone23"
+   },
+   {
+    "last_affected": "9.0.0-milestone23"
+   },
+   {
+    "introduced": "9.0.0-milestone24"
+   },
+   {
+    "last_affected": "9.0.0-milestone24"
+   },
+   {
+    "introduced": "9.0.0-milestone25"
+   },
+   {
+    "last_affected": "9.0.0-milestone25"
+   },
+   {
+    "introduced": "9.0.0-milestone26"
+   },
+   {
+    "last_affected": "9.0.0-milestone26"
+   },
+   {
+    "introduced": "9.0.0-milestone27"
+   },
+   {
+    "last_affected": "9.0.0-milestone27"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "8.5.6"
+   },
+   {
+    "last_affected": "8.5.100"
+   },
+   {
+    "introduced": "9.0.1"
+   },
+   {
+    "fixed": "9.0.109"
+   },
+   {
+    "introduced": "10.0.0"
+   },
+   {
+    "fixed": "10.0.27"
+   },
+   {
+    "introduced": "10.1.0"
+   },
+   {
+    "fixed": "10.1.45"
+   },
+   {
+    "introduced": "11.0.0"
+   },
+   {
+    "fixed": "11.0.11"
+   },
+   {
+    "introduced": "9.0.0-NA"
+   },
+   {
+    "last_affected": "9.0.0-NA"
+   },
+   {
+    "introduced": "9.0.0-milestone11"
+   },
+   {
+    "last_affected": "9.0.0-milestone11"
+   },
+   {
+    "introduced": "9.0.0-milestone12"
+   },
+   {
+    "last_affected": "9.0.0-milestone12"
+   },
+   {
+    "introduced": "9.0.0-milestone13"
+   },
+   {
+    "last_affected": "9.0.0-milestone13"
+   },
+   {
+    "introduced": "9.0.0-milestone14"
+   },
+   {
+    "last_affected": "9.0.0-milestone14"
+   },
+   {
+    "introduced": "9.0.0-milestone15"
+   },
+   {
+    "last_affected": "9.0.0-milestone15"
+   },
+   {
+    "introduced": "9.0.0-milestone16"
+   },
+   {
+    "last_affected": "9.0.0-milestone16"
+   },
+   {
+    "introduced": "9.0.0-milestone17"
+   },
+   {
+    "last_affected": "9.0.0-milestone17"
+   },
+   {
+    "introduced": "9.0.0-milestone18"
+   },
+   {
+    "last_affected": "9.0.0-milestone18"
+   },
+   {
+    "introduced": "9.0.0-milestone19"
+   },
+   {
+    "last_affected": "9.0.0-milestone19"
+   },
+   {
+    "introduced": "9.0.0-milestone20"
+   },
+   {
+    "last_affected": "9.0.0-milestone20"
+   },
+   {
+    "introduced": "9.0.0-milestone21"
+   },
+   {
+    "last_affected": "9.0.0-milestone21"
+   },
+   {
+    "introduced": "9.0.0-milestone22"
+   },
+   {
+    "last_affected": "9.0.0-milestone22"
+   },
+   {
+    "introduced": "9.0.0-milestone23"
+   },
+   {
+    "last_affected": "9.0.0-milestone23"
+   },
+   {
+    "introduced": "9.0.0-milestone24"
+   },
+   {
+    "last_affected": "9.0.0-milestone24"
+   },
+   {
+    "introduced": "9.0.0-milestone25"
+   },
+   {
+    "last_affected": "9.0.0-milestone25"
+   },
+   {
+    "introduced": "9.0.0-milestone26"
+   },
+   {
+    "last_affected": "9.0.0-milestone26"
+   },
+   {
+    "introduced": "9.0.0-milestone27"
+   },
+   {
+    "last_affected": "9.0.0-milestone27"
+   }
+  ]
+ },
+ "apache-airflow-3dbad4f-CVE-2023-47248": {
+  "pkgs": [],
+  "versions": [
+   "go/v14.0.0",
+   "apache-arrow-14.0.0",
+   "apache-arrow-14.0.0.dev",
+   "apache-arrow-13.0.0.dev",
+   "apache-arrow-12.0.0.dev",
+   "apache-arrow-11.0.0.dev",
+   "apache-arrow-10.0.0.dev",
+   "apache-arrow-9.0.0.dev",
+   "apache-arrow-8.0.0.dev",
+   "apache-arrow-7.0.0.dev",
+   "apache-arrow-6.0.0.dev",
+   "apache-arrow-5.0.0.dev",
+   "apache-arrow-3.0.0",
+   "apache-arrow-2.0.0",
+   "apache-arrow-1.0.0",
+   "apache-arrow-0.17.0",
+   "apache-arrow-0.16.0",
+   "apache-arrow-0.15.0",
+   "apache-arrow-0.14.0"
+  ],
+  "events": [
+   {
+    "introduced": "0.14.0"
+   },
+   {
+    "last_affected": "14.0.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0.14.0"
+   },
+   {
+    "last_affected": "14.0.0"
+   }
+  ]
+ },
+ "apache-dubbo-1d1bb26-CVE-2023-6378": {
+  "pkgs": [],
+  "versions": [
+   "v_1.3.11",
+   "v_1.4.11",
+   "v_1.3.10",
+   "v_1.4.10",
+   "v_1.3.9",
+   "v_1.4.9",
+   "v_1.4.8",
+   "v_1.3.8",
+   "v_1.3.7",
+   "v_1.4.7",
+   "v_1.2.12",
+   "v_1.3.6",
+   "v_1.4.6",
+   "v_1.3.5",
+   "v_1.4.5",
+   "v_1.3.4",
+   "v_1.4.4",
+   "v_1.3.3",
+   "v_1.4.3",
+   "v1.3.2",
+   "v1.4.2",
+   "possible_mvn_issue",
+   "v_1.3.1",
+   "v_1.4.1",
+   "v_1.4.0",
+   "v_1.3.0",
+   "v_1.2.11",
+   "v_1.2.10",
+   "v_1.2.9",
+   "v_1.2.8",
+   "v_1.2.7",
+   "v_1.2.6",
+   "v_1.2.5",
+   "v_1.2.4",
+   "v_1.2.3",
+   "v_1.2.2",
+   "v_1.2.1",
+   "v_1.2.0"
+  ],
+  "events": [
+   {
+    "introduced": "1.2.0"
+   },
+   {
+    "fixed": "1.2.13"
+   },
+   {
+    "introduced": "1.3.0"
+   },
+   {
+    "fixed": "1.3.12"
+   },
+   {
+    "introduced": "1.4.0"
+   },
+   {
+    "fixed": "1.4.12"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.2.0"
+   },
+   {
+    "fixed": "1.2.13"
+   },
+   {
+    "introduced": "1.3.0"
+   },
+   {
+    "fixed": "1.3.12"
+   },
+   {
+    "introduced": "1.4.0"
+   },
+   {
+    "fixed": "1.4.12"
+   }
+  ]
+ },
+ "apache-dubbo-218aab1-CVE-2024-7254": {
+  "pkgs": [],
+  "versions": [
+   "v27-dev",
+   "v26-dev",
+   "v4.25.0-rc1",
+   "v3.25.0-rc1",
+   "v25.0-rc1",
+   "v28-dev",
+   "v3.20.0-rc2",
+   "v3.12.3",
+   "v3.0.0-beta-3-pre-1",
+   "v3.0.0-beta-2",
+   "v3.0.0-beta-1-bzl-fix",
+   "v3.0.0-beta-1",
+   "v3.0.0-alpha-4",
+   "v3.0.0-alpha-3",
+   "v2.6.1rc1",
+   "v2.6.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.25.5"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.25.5"
+   }
+  ]
+ },
+ "apache-flink-0630952-CVE-2022-42003": {
+  "pkgs": [],
+  "versions": [
+   "jackson-databind-2.13.4",
+   "jackson-databind-2.12.7",
+   "jackson-databind-2.13.3",
+   "jackson-databind-2.13.2.2",
+   "jackson-databind-2.12.6.1",
+   "jackson-databind-2.13.2.1",
+   "jackson-databind-2.13.2",
+   "jackson-databind-2.13.1",
+   "jackson-databind-2.12.6",
+   "jackson-databind-2.13.0",
+   "jackson-databind-2.12.5",
+   "jackson-databind-2.12.4",
+   "jackson-databind-2.12.3",
+   "jackson-databind-2.12.2",
+   "jackson-databind-2.12.1",
+   "jackson-databind-2.12.0",
+   "jackson-databind-2.12.0-rc2",
+   "jackson-databind-2.12.0-rc1",
+   "jackson-databind-2.11.0",
+   "jackson-databind-2.11.0.rc1",
+   "jackson-databind-2.10.0",
+   "jackson-databind-2.10.0.pr3",
+   "jackson-databind-2.10.0.pr2",
+   "jackson-databind-2.10.0.pr1",
+   "jackson-databind-2.9.6",
+   "jackson-databind-2.9.5",
+   "jackson-databind-2.9.4",
+   "jackson-databind-2.9.3",
+   "jackson-databind-2.9.1",
+   "jackson-databind-2.9.0",
+   "jackson-databind-2.9.0.pr4",
+   "jackson-databind-2.9.0.pr3",
+   "jackson-databind-2.9.0.pr2",
+   "jackson-databind-2.9.0.pr1",
+   "jackson-databind-2.8.2",
+   "jackson-databind-2.8.1",
+   "jackson-databind-2.8.0",
+   "jackson-databind-2.7.1-1",
+   "jackson-databind-2.7.1",
+   "jackson-databind-2.7.0",
+   "jackson-databind-2.7.0-rc3",
+   "jackson-databind-2.7.0-rc2",
+   "jackson-databind-2.7.0-rc1",
+   "jackson-databind-2.6.1",
+   "jackson-databind-2.6.0",
+   "jackson-databind-2.6.0-rc4",
+   "2.6.0-rc3b",
+   "jackson-databind-2.6.0-rc1",
+   "jackson-databind-2.5.0",
+   "jackson-databind-2.5.0-rc1",
+   "jackson-databind-2.4.1.3",
+   "jackson-databind-2.4.1.2",
+   "jackson-databind-2.4.1.1",
+   "jackson-databind-2.4.1",
+   "jackson-databind-2.4.0",
+   "jackson-databind-2.4.0-rc3",
+   "jackson-databind-2.4.0-rc2",
+   "jackson-databind-2.4.0-rc1",
+   "jackson-databind-2.3.1",
+   "jackson-databind-2.3.0",
+   "jackson-databind-2.3.0-rc1",
+   "jackson-databind-2.2.2",
+   "jackson-databind-2.2.1",
+   "2.2.0c",
+   "jackson-databind-2.2.0",
+   "jackson-databind-2.1.1",
+   "jackson-databind-2.1.0",
+   "jackson-databind-2.0.2",
+   "jackson-databind-2.0.1",
+   "jackson-databind-2.0.0",
+   "jackson-databind-2.0.0-RC3",
+   "jackson-databind-2.0.0-RC2",
+   "jackson-databind-2.0.0-RC1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.12.7.1"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.13.4.1"
+   },
+   {
+    "fixed": "2.13.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.12.7.1"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.13.4.1"
+   },
+   {
+    "fixed": "2.13.3"
+   }
+  ]
+ },
+ "apache-flink-46cbe8b-CVE-2025-12183": {
+  "pkgs": [],
+  "versions": [
+   "1.8.0",
+   "1.7.0",
+   "1.6.0",
+   "1.5.0",
+   "1.4.0",
+   "1.3.0",
+   "1.2.0",
+   "1.0.0"
+  ],
+  "events": [
+   {
+    "introduced": "1.0.0"
+   },
+   {
+    "last_affected": "1.8.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.0.0"
+   },
+   {
+    "last_affected": "1.8.0"
+   }
+  ]
+ },
+ "apache-flink-46cbe8b-CVE-2025-66566": {
+  "pkgs": [],
+  "versions": [
+   "v1.10.0",
+   "v1.9.0",
+   "1.8.0",
+   "1.7.0",
+   "1.6.0",
+   "1.5.0",
+   "1.4.0",
+   "1.3.0",
+   "1.2.0",
+   "1.0.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.10.1"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.10.1"
+   }
+  ]
+ },
+ "apache-flink-e4ea3d8-CVE-2025-48924": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "apache-hadoop-3bf43b4-CVE-2024-47535": {
+  "pkgs": [],
+  "versions": [
+   "netty-4.1.114.Final",
+   "netty-4.1.113.Final",
+   "netty-4.1.112.Final",
+   "netty-4.1.111.Final",
+   "netty-4.1.110.Final",
+   "netty-4.1.109.Final",
+   "netty-4.1.108.Final",
+   "netty-4.1.107.Final",
+   "netty-4.1.106.Final",
+   "netty-4.1.105.Final",
+   "netty-4.1.104.Final",
+   "netty-4.1.103.Final",
+   "netty-4.1.102.Final",
+   "netty-4.1.101.Final",
+   "netty-4.1.100.Final",
+   "netty-4.1.99.Final",
+   "netty-4.1.98.Final",
+   "netty-4.1.97.Final",
+   "netty-4.1.96.Final",
+   "netty-4.1.95.Final",
+   "netty-4.1.94.Final",
+   "netty-4.1.93.Final",
+   "netty-4.1.92.Final",
+   "netty-4.1.91.Final",
+   "netty-4.1.90.Final",
+   "netty-4.1.89.Final",
+   "netty-4.1.88.Final",
+   "netty-4.1.87.Final",
+   "netty-4.1.86.Final",
+   "netty-4.1.85.Final",
+   "netty-4.1.84.Final",
+   "netty-4.1.83.Final",
+   "netty-4.1.82.Final",
+   "netty-4.1.81.Final",
+   "netty-4.1.80.Final",
+   "netty-4.1.79.Final",
+   "netty-4.1.78.Final",
+   "netty-4.1.77.Final",
+   "netty-4.1.76.Final",
+   "netty-4.1.75.Final",
+   "netty-4.1.74.Final",
+   "netty-4.1.73.Final",
+   "netty-4.1.72.Final",
+   "netty-4.1.71.Final",
+   "netty-4.1.70.Final",
+   "netty-4.1.69.Final",
+   "netty-4.1.68.Final",
+   "netty-4.1.67.Final",
+   "netty-4.1.66.Final",
+   "netty-4.1.65.Final",
+   "netty-4.1.64.Final",
+   "netty-4.1.63.Final",
+   "netty-4.1.62.Final",
+   "netty-4.1.61.Final",
+   "netty-4.1.60.Final",
+   "netty-4.1.59.Final",
+   "netty-4.1.58.Final",
+   "netty-4.1.57.Final",
+   "netty-4.1.56.Final",
+   "netty-4.1.55.Final",
+   "netty-4.1.54.Final",
+   "netty-4.1.53.Final",
+   "netty-4.1.52.Final",
+   "netty-4.1.51.Final",
+   "netty-4.1.50.Final",
+   "netty-4.1.49.Final",
+   "netty-4.1.48.Final",
+   "netty-4.1.47.Final",
+   "netty-4.1.46.Final",
+   "netty-4.1.45.Final",
+   "netty-4.1.44.Final",
+   "netty-4.1.43.Final",
+   "netty-4.1.42.Final",
+   "netty-4.1.41.Final",
+   "netty-4.1.40.Final",
+   "netty-4.1.39.Final",
+   "netty-4.1.38.Final",
+   "netty-4.1.37.Final",
+   "netty-4.1.36.Final",
+   "netty-4.1.35.Final",
+   "netty-4.1.34.Final",
+   "netty-4.1.33.Final",
+   "netty-4.1.32.Final",
+   "netty-4.1.31.Final",
+   "netty-4.1.30.Final",
+   "netty-4.1.29.Final",
+   "netty-4.1.28.Final",
+   "netty-4.1.27.Final",
+   "netty-4.1.26.Final",
+   "netty-4.1.25.Final",
+   "netty-4.1.24.Final",
+   "netty-4.1.23.Final",
+   "netty-4.1.22.Final",
+   "netty-4.1.21.Final",
+   "netty-4.1.20.Final",
+   "netty-4.1.19.Final",
+   "netty-4.1.18.Final",
+   "netty-4.1.17.Final",
+   "netty-4.1.16.Final",
+   "netty-4.1.15.Final",
+   "netty-4.1.14.Final",
+   "netty-4.1.13.Final",
+   "netty-4.1.12.Final",
+   "netty-4.1.11.Final",
+   "netty-4.1.10.Final",
+   "netty-4.1.9.Final",
+   "netty-4.1.8.Final",
+   "netty-4.1.7.Final",
+   "netty-4.1.6.Final",
+   "netty-4.1.5.Final",
+   "netty-4.1.4.Final",
+   "netty-4.1.3.Final",
+   "netty-4.1.2.Final",
+   "netty-4.1.1.Final",
+   "netty-4.1.0.Final",
+   "netty-4.1.0.CR7",
+   "netty-4.1.0.CR6",
+   "netty-4.1.0.CR5",
+   "netty-4.1.0.CR4",
+   "netty-4.1.0.CR3",
+   "netty-4.1.0.CR2",
+   "netty-4.1.0.CR1",
+   "netty-4.1.0.Beta8",
+   "netty-4.1.0.Beta7",
+   "netty-4.1.0.Beta6",
+   "netty-4.1.0.Beta5",
+   "netty-4.1.0.Beta4",
+   "netty-4.1.0.Beta3",
+   "netty-4.1.0.Beta2",
+   "netty-4.1.0.Beta1",
+   "netty-4.0.15.Final",
+   "netty-4.0.14.Final",
+   "netty-4.0.14.Beta1",
+   "netty-4.0.13.Final",
+   "netty-4.0.12.Final",
+   "netty-4.0.11.Final",
+   "netty-4.0.10.Final",
+   "netty-4.0.8.Final",
+   "netty-4.0.7.Final",
+   "netty-4.0.6.Final",
+   "netty-4.0.5.Final",
+   "netty-4.0.4.Final",
+   "netty-4.0.3.Final",
+   "netty-4.0.2.Final",
+   "netty-4.0.1.Final",
+   "netty-4.0.0.Final",
+   "netty-4.0.0.CR9",
+   "netty-4.0.0.CR8",
+   "netty-4.0.0.CR7",
+   "netty-4.0.0.CR5",
+   "netty-4.0.0.CR4",
+   "netty-4.0.0.CR3",
+   "netty-4.0.0.CR2",
+   "netty-4.0.0.CR1",
+   "netty-4.0.0.Beta3",
+   "netty-4.0.0.Beta2",
+   "netty-4.0.0.Beta1",
+   "netty-4.0.0.Alpha8",
+   "netty-4.0.0.Alpha7",
+   "netty-4.0.0.Alpha6",
+   "netty-4.0.0.Alpha5",
+   "netty-4.0.0.Alpha4",
+   "netty-4.0.0.Alpha3",
+   "netty-4.0.0.Alpha2",
+   "netty-4.0.0.Alpha1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.115"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.115"
+   }
+  ]
+ },
+ "apache-hadoop-5b1346f-CVE-2024-23944": {
+  "pkgs": [],
+  "versions": [
+   "release-3.9.1-0",
+   "release-3.9.1",
+   "release-3.9.0-1",
+   "release-3.9.0"
+  ],
+  "events": [
+   {
+    "introduced": "3.6.0"
+   },
+   {
+    "last_affected": "3.7.2"
+   },
+   {
+    "introduced": "3.8.0"
+   },
+   {
+    "fixed": "3.8.4"
+   },
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "3.6.0"
+   },
+   {
+    "last_affected": "3.7.2"
+   },
+   {
+    "introduced": "3.8.0"
+   },
+   {
+    "fixed": "3.8.4"
+   },
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.2"
+   }
+  ]
+ },
+ "apache-hadoop-c528566-CVE-2025-14763": {
+  "pkgs": [],
+  "versions": [
+   "v3.6.0",
+   "v3.5.0",
+   "v3.4.0",
+   "v3.3.5",
+   "v3.3.4",
+   "v3.3.3",
+   "v3.3.2",
+   "v3.3.1",
+   "v3.3.0",
+   "v3.2.3",
+   "v3.2.2",
+   "v3.2.1",
+   "v3.2.0",
+   "v3.1.3",
+   "v3.1.2",
+   "v3.1.1",
+   "v3.1.0",
+   "v3.0.1",
+   "v3.0.0"
+  ],
+  "events": [],
+  "has_osv": true,
+  "flat_events": []
+ },
+ "apache-hadoop-ff451f5-CVE-2025-66566": {
+  "pkgs": [],
+  "versions": [
+   "v1.10.0",
+   "v1.9.0",
+   "1.8.0",
+   "1.7.0",
+   "1.6.0",
+   "1.5.0",
+   "1.4.0",
+   "1.3.0",
+   "1.2.0",
+   "1.0.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.10.1"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.10.1"
+   }
+  ]
+ },
+ "apache-pulsar-137df29-CVE-2024-51504": {
+  "pkgs": [],
+  "versions": [
+   "release-3.9.3-1",
+   "release-3.9.3-0",
+   "release-3.9.2-0",
+   "release-3.9.2",
+   "release-3.9.1-0",
+   "release-3.9.1",
+   "release-3.9.0-1",
+   "release-3.9.0"
+  ],
+  "events": [
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.3"
+   }
+  ]
+ },
+ "apache-pulsar-5e6e6ce-CVE-2023-2976": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "1.0"
+   },
+   {
+    "fixed": "32.0.0"
+   },
+   {
+    "introduced": "0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.0"
+   },
+   {
+    "fixed": "32.0.0"
+   },
+   {
+    "introduced": "0"
+   }
+  ]
+ },
+ "apache-pulsar-7ab9c70-CVE-2023-34462": {
+  "pkgs": [],
+  "versions": [
+   "netty-4.1.93.Final",
+   "netty-4.1.92.Final",
+   "netty-4.1.91.Final",
+   "netty-4.1.90.Final",
+   "netty-4.1.89.Final",
+   "netty-4.1.88.Final",
+   "netty-4.1.87.Final",
+   "netty-4.1.86.Final",
+   "netty-4.1.85.Final",
+   "netty-4.1.84.Final",
+   "netty-4.1.83.Final",
+   "netty-4.1.82.Final",
+   "netty-4.1.81.Final",
+   "netty-4.1.80.Final",
+   "netty-4.1.79.Final",
+   "netty-4.1.78.Final",
+   "netty-4.1.77.Final",
+   "netty-4.1.76.Final",
+   "netty-4.1.75.Final",
+   "netty-4.1.74.Final",
+   "netty-4.1.73.Final",
+   "netty-4.1.72.Final",
+   "netty-4.1.71.Final",
+   "netty-4.1.70.Final",
+   "netty-4.1.69.Final",
+   "netty-4.1.68.Final",
+   "netty-4.1.67.Final",
+   "netty-4.1.66.Final",
+   "netty-4.1.65.Final",
+   "netty-4.1.64.Final",
+   "netty-4.1.63.Final",
+   "netty-4.1.62.Final",
+   "netty-4.1.61.Final",
+   "netty-4.1.60.Final",
+   "netty-4.1.59.Final",
+   "netty-4.1.58.Final",
+   "netty-4.1.57.Final",
+   "netty-4.1.56.Final",
+   "netty-4.1.55.Final",
+   "netty-4.1.54.Final",
+   "netty-4.1.53.Final",
+   "netty-4.1.52.Final",
+   "netty-4.1.51.Final",
+   "netty-4.1.50.Final",
+   "netty-4.1.49.Final",
+   "netty-4.1.48.Final",
+   "netty-4.1.47.Final",
+   "netty-4.1.46.Final",
+   "netty-4.1.45.Final",
+   "netty-4.1.44.Final",
+   "netty-4.1.43.Final",
+   "netty-4.1.42.Final",
+   "netty-4.1.41.Final",
+   "netty-4.1.40.Final",
+   "netty-4.1.39.Final",
+   "netty-4.1.38.Final",
+   "netty-4.1.37.Final",
+   "netty-4.1.36.Final",
+   "netty-4.1.35.Final",
+   "netty-4.1.34.Final",
+   "netty-4.1.33.Final",
+   "netty-4.1.32.Final",
+   "netty-4.1.31.Final",
+   "netty-4.1.30.Final",
+   "netty-4.1.29.Final",
+   "netty-4.1.28.Final",
+   "netty-4.1.27.Final",
+   "netty-4.1.26.Final",
+   "netty-4.1.25.Final",
+   "netty-4.1.24.Final",
+   "netty-4.1.23.Final",
+   "netty-4.1.22.Final",
+   "netty-4.1.21.Final",
+   "netty-4.1.20.Final",
+   "netty-4.1.19.Final",
+   "netty-4.1.18.Final",
+   "netty-4.1.17.Final",
+   "netty-4.1.16.Final",
+   "netty-4.1.15.Final",
+   "netty-4.1.14.Final",
+   "netty-4.1.13.Final",
+   "netty-4.1.12.Final",
+   "netty-4.1.11.Final",
+   "netty-4.1.10.Final",
+   "netty-4.1.9.Final",
+   "netty-4.1.8.Final",
+   "netty-4.1.7.Final",
+   "netty-4.1.6.Final",
+   "netty-4.1.5.Final",
+   "netty-4.1.4.Final",
+   "netty-4.1.3.Final",
+   "netty-4.1.2.Final",
+   "netty-4.1.1.Final",
+   "netty-4.1.0.Final",
+   "netty-4.1.0.CR7",
+   "netty-4.1.0.CR6",
+   "netty-4.1.0.CR5",
+   "netty-4.1.0.CR4",
+   "netty-4.1.0.CR3",
+   "netty-4.1.0.CR2",
+   "netty-4.1.0.CR1",
+   "netty-4.1.0.Beta8",
+   "netty-4.1.0.Beta7",
+   "netty-4.1.0.Beta6",
+   "netty-4.1.0.Beta5",
+   "netty-4.1.0.Beta4",
+   "netty-4.1.0.Beta3",
+   "netty-4.1.0.Beta2",
+   "netty-4.1.0.Beta1",
+   "netty-4.0.15.Final",
+   "netty-4.0.14.Final",
+   "netty-4.0.14.Beta1",
+   "netty-4.0.13.Final",
+   "netty-4.0.12.Final",
+   "netty-4.0.11.Final",
+   "netty-4.0.10.Final",
+   "netty-4.0.8.Final",
+   "netty-4.0.7.Final",
+   "netty-4.0.6.Final",
+   "netty-4.0.5.Final",
+   "netty-4.0.4.Final",
+   "netty-4.0.3.Final",
+   "netty-4.0.2.Final",
+   "netty-4.0.1.Final",
+   "netty-4.0.0.Final",
+   "netty-4.0.0.CR9",
+   "netty-4.0.0.CR8",
+   "netty-4.0.0.CR7",
+   "netty-4.0.0.CR5",
+   "netty-4.0.0.CR4",
+   "netty-4.0.0.CR3",
+   "netty-4.0.0.CR2",
+   "netty-4.0.0.CR1",
+   "netty-4.0.0.Beta3",
+   "netty-4.0.0.Beta2",
+   "netty-4.0.0.Beta1",
+   "netty-4.0.0.Alpha8",
+   "netty-4.0.0.Alpha7",
+   "netty-4.0.0.Alpha6",
+   "netty-4.0.0.Alpha5",
+   "netty-4.0.0.Alpha4",
+   "netty-4.0.0.Alpha3",
+   "netty-4.0.0.Alpha2",
+   "netty-4.0.0.Alpha1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.94"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.94"
+   }
+  ]
+ },
+ "dubbo-qos-netty-4.1.25": {
+  "pkgs": [],
+  "versions": [
+   "netty-4.1.107.Final",
+   "netty-4.1.106.Final",
+   "netty-4.1.105.Final",
+   "netty-4.1.104.Final",
+   "netty-4.1.103.Final",
+   "netty-4.1.102.Final",
+   "netty-4.1.101.Final",
+   "netty-4.1.100.Final",
+   "netty-4.1.99.Final",
+   "netty-4.1.98.Final",
+   "netty-4.1.97.Final",
+   "netty-4.1.96.Final",
+   "netty-4.1.95.Final",
+   "netty-4.1.94.Final",
+   "netty-4.1.93.Final",
+   "netty-4.1.92.Final",
+   "netty-4.1.91.Final",
+   "netty-4.1.90.Final",
+   "netty-4.1.89.Final",
+   "netty-4.1.88.Final",
+   "netty-4.1.87.Final",
+   "netty-4.1.86.Final",
+   "netty-4.1.85.Final",
+   "netty-4.1.84.Final",
+   "netty-4.1.83.Final",
+   "netty-4.1.82.Final",
+   "netty-4.1.81.Final",
+   "netty-4.1.80.Final",
+   "netty-4.1.79.Final",
+   "netty-4.1.78.Final",
+   "netty-4.1.77.Final",
+   "netty-4.1.76.Final",
+   "netty-4.1.75.Final",
+   "netty-4.1.74.Final",
+   "netty-4.1.73.Final",
+   "netty-4.1.72.Final",
+   "netty-4.1.71.Final",
+   "netty-4.1.70.Final",
+   "netty-4.1.69.Final",
+   "netty-4.1.68.Final",
+   "netty-4.1.67.Final",
+   "netty-4.1.66.Final",
+   "netty-4.1.65.Final",
+   "netty-4.1.64.Final",
+   "netty-4.1.63.Final",
+   "netty-4.1.62.Final",
+   "netty-4.1.61.Final",
+   "netty-4.1.60.Final",
+   "netty-4.1.59.Final",
+   "netty-4.1.58.Final",
+   "netty-4.1.57.Final",
+   "netty-4.1.56.Final",
+   "netty-4.1.55.Final",
+   "netty-4.1.54.Final",
+   "netty-4.1.53.Final",
+   "netty-4.1.52.Final",
+   "netty-4.1.51.Final",
+   "netty-4.1.50.Final",
+   "netty-4.1.49.Final",
+   "netty-4.1.48.Final",
+   "netty-4.1.47.Final",
+   "netty-4.1.46.Final",
+   "netty-4.1.45.Final",
+   "netty-4.1.44.Final",
+   "netty-4.1.43.Final",
+   "netty-4.1.42.Final",
+   "netty-4.1.41.Final",
+   "netty-4.1.40.Final",
+   "netty-4.1.39.Final",
+   "netty-4.1.38.Final",
+   "netty-4.1.37.Final",
+   "netty-4.1.36.Final",
+   "netty-4.1.35.Final",
+   "netty-4.1.34.Final",
+   "netty-4.1.33.Final",
+   "netty-4.1.32.Final",
+   "netty-4.1.31.Final",
+   "netty-4.1.30.Final",
+   "netty-4.1.29.Final",
+   "netty-4.1.28.Final",
+   "netty-4.1.27.Final",
+   "netty-4.1.26.Final",
+   "netty-4.1.25.Final",
+   "netty-4.1.24.Final",
+   "netty-4.1.23.Final",
+   "netty-4.1.22.Final",
+   "netty-4.1.21.Final",
+   "netty-4.1.20.Final",
+   "netty-4.1.19.Final",
+   "netty-4.1.18.Final",
+   "netty-4.1.17.Final",
+   "netty-4.1.16.Final",
+   "netty-4.1.15.Final",
+   "netty-4.1.14.Final",
+   "netty-4.1.13.Final",
+   "netty-4.1.12.Final",
+   "netty-4.1.11.Final",
+   "netty-4.1.10.Final",
+   "netty-4.1.9.Final",
+   "netty-4.1.8.Final",
+   "netty-4.1.7.Final",
+   "netty-4.1.6.Final",
+   "netty-4.1.5.Final",
+   "netty-4.1.4.Final",
+   "netty-4.1.3.Final",
+   "netty-4.1.2.Final",
+   "netty-4.1.1.Final",
+   "netty-4.1.0.Final",
+   "netty-4.1.0.CR7",
+   "netty-4.1.0.CR6",
+   "netty-4.1.0.CR5",
+   "netty-4.1.0.CR4",
+   "netty-4.1.0.CR3",
+   "netty-4.1.0.CR2",
+   "netty-4.1.0.CR1",
+   "netty-4.1.0.Beta8",
+   "netty-4.1.0.Beta7",
+   "netty-4.1.0.Beta6",
+   "netty-4.1.0.Beta5",
+   "netty-4.1.0.Beta4",
+   "netty-4.1.0.Beta3",
+   "netty-4.1.0.Beta2",
+   "netty-4.1.0.Beta1",
+   "netty-4.0.15.Final",
+   "netty-4.0.14.Final",
+   "netty-4.0.14.Beta1",
+   "netty-4.0.13.Final",
+   "netty-4.0.12.Final",
+   "netty-4.0.11.Final",
+   "netty-4.0.10.Final",
+   "netty-4.0.8.Final",
+   "netty-4.0.7.Final",
+   "netty-4.0.6.Final",
+   "netty-4.0.5.Final",
+   "netty-4.0.4.Final",
+   "netty-4.0.3.Final",
+   "netty-4.0.2.Final",
+   "netty-4.0.1.Final",
+   "netty-4.0.0.Final",
+   "netty-4.0.0.CR9",
+   "netty-4.0.0.CR8",
+   "netty-4.0.0.CR7",
+   "netty-4.0.0.CR5",
+   "netty-4.0.0.CR4",
+   "netty-4.0.0.CR3",
+   "netty-4.0.0.CR2",
+   "netty-4.0.0.CR1",
+   "netty-4.0.0.Beta3",
+   "netty-4.0.0.Beta2",
+   "netty-4.0.0.Beta1",
+   "netty-4.0.0.Alpha8",
+   "netty-4.0.0.Alpha7",
+   "netty-4.0.0.Alpha6",
+   "netty-4.0.0.Alpha5",
+   "netty-4.0.0.Alpha4",
+   "netty-4.0.0.Alpha3",
+   "netty-4.0.0.Alpha2",
+   "netty-4.0.0.Alpha1"
+  ],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:netty:netty:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "4.1.108"
+     }
+    ]
+   },
+   {
+    "source": "REFERENCES_COMMIT",
+    "range": [
+     {
+      "fixed": "0d0c6ed782d13d423586ad0c71737b2c7d02058c"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.108"
+   },
+   {
+    "fixed": "0d0c6ed782d13d423586ad0c71737b2c7d02058c"
+   }
+  ]
+ },
+ "easyexcel-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "easyexcel-spring-core-5.3.37": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": false,
+  "flat_events": []
+ },
+ "eladmin-freemarker-2.3.32": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": false,
+  "flat_events": []
+ },
+ "fastapi-fastapi-febf6b6-CVE-2024-47874": {
+  "pkgs": [],
+  "versions": [
+   "0.39.2",
+   "0.39.1",
+   "0.39.0",
+   "0.38.6",
+   "0.38.5",
+   "0.38.4",
+   "0.38.3",
+   "0.38.2",
+   "0.38.1",
+   "0.38.0",
+   "0.37.2",
+   "0.37.1",
+   "0.37.0",
+   "0.36.3",
+   "0.36.2",
+   "0.36.1",
+   "0.36.0",
+   "0.35.1",
+   "0.35.0",
+   "0.34.0",
+   "0.33.0",
+   "0.32.0.post1",
+   "0.32.0",
+   "0.31.1",
+   "0.31.0",
+   "0.30.0",
+   "0.29.0",
+   "0.28.0",
+   "0.27.0",
+   "0.26.1",
+   "0.26.0.post1",
+   "0.26.0",
+   "0.25.0",
+   "0.24.0",
+   "0.23.1",
+   "0.23.0",
+   "0.22.0",
+   "0.21.0",
+   "0.20.4",
+   "0.20.3",
+   "0.20.2",
+   "0.20.1",
+   "0.20.0",
+   "0.19.1",
+   "0.19.0",
+   "0.18.0",
+   "0.17.1",
+   "0.17.0",
+   "0.16.0",
+   "0.15.0",
+   "0.14.2",
+   "0.14.1",
+   "0.14.0",
+   "0.13.8",
+   "0.13.7",
+   "0.13.6",
+   "0.13.5",
+   "0.13.4",
+   "0.13.3",
+   "0.13.2",
+   "0.13.1",
+   "0.13.0",
+   "0.12.13",
+   "0.12.12",
+   "0.12.11",
+   "0.12.9",
+   "0.12.8",
+   "0.12.7",
+   "0.12.6",
+   "0.12.5",
+   "0.12.4",
+   "0.12.3",
+   "0.12.2",
+   "0.12.0",
+   "0.12.0.b3",
+   "0.12.0.b2",
+   "0.12.0.b1",
+   "0.11.4",
+   "0.11.3",
+   "0.11.2",
+   "0.11.1",
+   "0.10.4",
+   "0.10.1",
+   "0.10.0",
+   "0.9.11",
+   "0.9.10",
+   "0.9.9",
+   "0.9.8",
+   "0.9.7",
+   "0.9.6",
+   "0.9.5",
+   "0.9.4",
+   "0.9.3",
+   "0.9.2",
+   "0.9.1",
+   "0.9.0",
+   "0.8.8",
+   "0.8.7",
+   "0.8.6",
+   "0.8.5",
+   "0.8.4",
+   "0.8.3",
+   "0.8.2",
+   "0.8.1",
+   "0.8.0",
+   "0.7.4",
+   "0.7.3",
+   "0.7.2",
+   "0.7.1",
+   "0.7.0",
+   "0.6.3",
+   "0.6.2",
+   "0.6.1",
+   "0.5.5",
+   "0.5.4",
+   "0.5.3",
+   "0.5.2",
+   "0.5.1",
+   "0.5.0",
+   "0.4.2",
+   "0.4.1",
+   "0.4.0",
+   "0.3.7",
+   "0.3.6",
+   "0.3.5",
+   "0.3.4",
+   "0.3.3",
+   "0.3.2",
+   "0.3.1",
+   "0.3.0",
+   "0.2.3",
+   "0.2.2",
+   "0.2.1",
+   "0.1.17",
+   "0.1.16",
+   "0.1.15",
+   "0.1.14",
+   "0.1.13",
+   "0.1.12",
+   "0.1.11",
+   "0.1.10",
+   "0.1.9",
+   "0.1.8",
+   "0.1.7",
+   "0.1.6",
+   "0.1.5",
+   "0.1.4",
+   "0.1.3",
+   "0.1.2",
+   "0.1.1",
+   "0.1.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "0.40.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "0.40.0"
+   }
+  ]
+ },
+ "home-assistant-core-44293a3-CVE-2021-21330": {
+  "pkgs": [],
+  "versions": [
+   "v3.7.3",
+   "v3.7.2",
+   "v3.7.1",
+   "v3.7.0",
+   "v3.7.0b1",
+   "v3.7.0b0",
+   "v3.6.2",
+   "v3.6.2a2",
+   "v3.6.2a1",
+   "v4.0.0a1",
+   "v3.6.1",
+   "v3.6.1b4",
+   "v3.6.1b3",
+   "v3.6.0",
+   "v3.6.0b0",
+   "v3.6.0a12",
+   "v3.6.0a11",
+   "v3.6.0a10",
+   "v3.6.0a9",
+   "v3.6.0a8",
+   "v3.6.0a7",
+   "v3.6.0a6",
+   "v3.6.0a5",
+   "v3.6.0a4",
+   "v3.6.0a3",
+   "v3.6.0a2",
+   "v3.6.0a1",
+   "v3.6.0a0",
+   "v3.5.4",
+   "v3.5.3",
+   "v3.5.2",
+   "v4.0.0a0",
+   "v3.5.1",
+   "v3.5.0",
+   "v3.5.0b3",
+   "v3.5.0b2",
+   "v3.5.0b1",
+   "v3.5.0a1",
+   "v3.4.0",
+   "v3.4.0b2",
+   "v3.4.0b1",
+   "v3.4.0a3",
+   "v3.4.0a0",
+   "v3.2.0",
+   "v3.1.0",
+   "v3.0.0b4",
+   "v3.0.0b3",
+   "v3.0.0b2",
+   "v3.0.0b1",
+   "v3.0.0b0",
+   "v2.3.0",
+   "v2.3.0a4",
+   "v2.3.0a3",
+   "v2.3.0a2",
+   "v2.3.0a1",
+   "v2.2.0",
+   "v2.1.0",
+   "2.0.0",
+   "2.0.0rc1",
+   "1.3.0",
+   "v1.2.0",
+   "v1.1.1",
+   "v1.1.0",
+   "v1.0.1",
+   "v1.0.0",
+   "v0.22.1",
+   "v0.22.0",
+   "v0.22.0b6",
+   "v0.22.0b5",
+   "v0.22.0b4",
+   "v0.22.0b3",
+   "v0.22.0b2",
+   "v0.22.0b1",
+   "v0.22.0b0",
+   "4v0.21.6",
+   "v0.21.0",
+   "v0.20.1",
+   "v0.20.0",
+   "v0.19.0",
+   "v0.18.0",
+   "v0.17.0",
+   "v0.16.3",
+   "v0.16.2",
+   "v0.16.1",
+   "v0.16.0",
+   "v0.15.3",
+   "0.15.2",
+   "v0.15.2",
+   "v0.15.1",
+   "v0.15.0",
+   "v0.14.4",
+   "v0.14.3",
+   "v0.14.2",
+   "v0.14.1",
+   "v0.14.0",
+   "v0.13.1",
+   "v0.13.0",
+   "v0.12.0",
+   "v0.11.0",
+   "v0.10.1",
+   "v0.10.0",
+   "v0.9.2",
+   "v0.9.1",
+   "v0.9.0",
+   "v0.8.4",
+   "v0.8.3",
+   "0.8.2",
+   "v0.8.1",
+   "v0.8.0",
+   "v0.7.3",
+   "v0.7.2",
+   "v0.7.1",
+   "v0.7.0",
+   "v.0.6.5",
+   "v0.6.4",
+   "v0.6.3",
+   "v0.6.2",
+   "v0.6.1",
+   "v0.5.0",
+   "v0.4.2",
+   "v0.4.1",
+   "v0.4",
+   "v0.3",
+   "v0.2",
+   "v0.1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.7.4"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.7.4"
+   }
+  ]
+ },
+ "home-assistant-core-cd0e983-CVE-2023-38325": {
+  "pkgs": [],
+  "versions": [
+   "41.0.1",
+   "41.0.0",
+   "40.0.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "41.0.2"
+   },
+   {
+    "introduced": "40.0.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "41.0.2"
+   },
+   {
+    "introduced": "40.0.0"
+   }
+  ]
+ },
+ "infiniflow-ragflow-5c955a3-CVE-2026-28804": {
+  "pkgs": [],
+  "versions": [
+   "6.7.4",
+   "6.7.3",
+   "6.7.2",
+   "6.7.1",
+   "6.7.0",
+   "6.6.2",
+   "6.6.1",
+   "6.6.0",
+   "6.5.0",
+   "6.4.2",
+   "6.4.1",
+   "6.4.0",
+   "6.3.0",
+   "6.2.0",
+   "6.1.3",
+   "6.1.2",
+   "6.1.1",
+   "6.1.0",
+   "6.0.0",
+   "5.9.0",
+   "5.8.0",
+   "5.7.0",
+   "5.6.1",
+   "5.6.0",
+   "5.5.0",
+   "5.4.0",
+   "5.3.1",
+   "5.3.0",
+   "5.2.0",
+   "5.1.0",
+   "5.0.1",
+   "5.0.0",
+   "4.3.1",
+   "4.3.0",
+   "4.2.0",
+   "4.1.0",
+   "4.0.2",
+   "4.0.1",
+   "4.0.0",
+   "3.17.4",
+   "3.17.3",
+   "3.17.2",
+   "3.17.1",
+   "3.17.0",
+   "3.16.4",
+   "3.16.3",
+   "3.16.2",
+   "3.16.1",
+   "3.16.0",
+   "3.15.5",
+   "3.15.4",
+   "3.15.3",
+   "3.15.2",
+   "3.15.1",
+   "3.15.0",
+   "3.14.0",
+   "3.13.0",
+   "3.12.2",
+   "3.12.1",
+   "3.12.0",
+   "3.11.1",
+   "3.11.0",
+   "3.10.0",
+   "3.9.1",
+   "3.9.0",
+   "3.8.1",
+   "3.8.0",
+   "3.7.1",
+   "3.7.0",
+   "3.6.0",
+   "3.5.2",
+   "3.5.1",
+   "3.5.0",
+   "3.4.1",
+   "3.4.0",
+   "3.3.0",
+   "3.2.1",
+   "3.2.0",
+   "3.0.0",
+   "3.1.0",
+   "2.12.1",
+   "2.12.0",
+   "2.11.2",
+   "2.11.1",
+   "2.11.0",
+   "2.10.9",
+   "2.10.8",
+   "2.10.7",
+   "2.10.6",
+   "2.10.5",
+   "2.10.4",
+   "2.10.3",
+   "2.10.2",
+   "2.10.1",
+   "2.10.0",
+   "2.9.0",
+   "2.8.1",
+   "2.8.0",
+   "2.7.0",
+   "2.6.0",
+   "2.5.0",
+   "2.4.2",
+   "2.4.1",
+   "2.4.0",
+   "2.3.1",
+   "2.3.0",
+   "2.2.1",
+   "2.2.0",
+   "2.1.1",
+   "2.1.0",
+   "2.0.0",
+   "1.28.2",
+   "1.28.1",
+   "1.28.0",
+   "1.27.12",
+   "1.27.11",
+   "1.27.10",
+   "1.27.9",
+   "1.27.8",
+   "1.27.7",
+   "1.27.6",
+   "1.27.5",
+   "1.27.4",
+   "1.27.3",
+   "1.27.2",
+   "1.27.1",
+   "1.27.0",
+   "v1.24",
+   "1.26.0",
+   "v1.25.1",
+   "v1.25",
+   "v1.23",
+   "v1.22",
+   "v1.21",
+   "v1.20",
+   "v1.19",
+   "v1.18",
+   "v1.17"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "6.7.5"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "6.7.5"
+   }
+  ]
+ },
+ "infiniflow-ragflow-5c955a3-CVE-2026-31826": {
+  "pkgs": [],
+  "versions": [
+   "6.7.5",
+   "6.7.4",
+   "6.7.3",
+   "6.7.2",
+   "6.7.1",
+   "6.7.0",
+   "6.6.2",
+   "6.6.1",
+   "6.6.0",
+   "6.5.0",
+   "6.4.2",
+   "6.4.1",
+   "6.4.0",
+   "6.3.0",
+   "6.2.0",
+   "6.1.3",
+   "6.1.2",
+   "6.1.1",
+   "6.1.0",
+   "6.0.0",
+   "5.9.0",
+   "5.8.0",
+   "5.7.0",
+   "5.6.1",
+   "5.6.0",
+   "5.5.0",
+   "5.4.0",
+   "5.3.1",
+   "5.3.0",
+   "5.2.0",
+   "5.1.0",
+   "5.0.1",
+   "5.0.0",
+   "4.3.1",
+   "4.3.0",
+   "4.2.0",
+   "4.1.0",
+   "4.0.2",
+   "4.0.1",
+   "4.0.0",
+   "3.17.4",
+   "3.17.3",
+   "3.17.2",
+   "3.17.1",
+   "3.17.0",
+   "3.16.4",
+   "3.16.3",
+   "3.16.2",
+   "3.16.1",
+   "3.16.0",
+   "3.15.5",
+   "3.15.4",
+   "3.15.3",
+   "3.15.2",
+   "3.15.1",
+   "3.15.0",
+   "3.14.0",
+   "3.13.0",
+   "3.12.2",
+   "3.12.1",
+   "3.12.0",
+   "3.11.1",
+   "3.11.0",
+   "3.10.0",
+   "3.9.1",
+   "3.9.0",
+   "3.8.1",
+   "3.8.0",
+   "3.7.1",
+   "3.7.0",
+   "3.6.0",
+   "3.5.2",
+   "3.5.1",
+   "3.5.0",
+   "3.4.1",
+   "3.4.0",
+   "3.3.0",
+   "3.2.1",
+   "3.2.0",
+   "3.0.0",
+   "3.1.0",
+   "2.12.1",
+   "2.12.0",
+   "2.11.2",
+   "2.11.1",
+   "2.11.0",
+   "2.10.9",
+   "2.10.8",
+   "2.10.7",
+   "2.10.6",
+   "2.10.5",
+   "2.10.4",
+   "2.10.3",
+   "2.10.2",
+   "2.10.1",
+   "2.10.0",
+   "2.9.0",
+   "2.8.1",
+   "2.8.0",
+   "2.7.0",
+   "2.6.0",
+   "2.5.0",
+   "2.4.2",
+   "2.4.1",
+   "2.4.0",
+   "2.3.1",
+   "2.3.0",
+   "2.2.1",
+   "2.2.0",
+   "2.1.1",
+   "2.1.0",
+   "2.0.0",
+   "1.28.2",
+   "1.28.1",
+   "1.28.0",
+   "1.27.12",
+   "1.27.11",
+   "1.27.10",
+   "1.27.9",
+   "1.27.8",
+   "1.27.7",
+   "1.27.6",
+   "1.27.5",
+   "1.27.4",
+   "1.27.3",
+   "1.27.2",
+   "1.27.1",
+   "1.27.0",
+   "v1.24",
+   "1.26.0",
+   "v1.25.1",
+   "v1.25",
+   "v1.23",
+   "v1.22",
+   "v1.21",
+   "v1.20",
+   "v1.19",
+   "v1.18",
+   "v1.17"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "6.8.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "6.8.0"
+   }
+  ]
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-28219": {
+  "pkgs": [],
+  "versions": [
+   "10.2.0",
+   "10.1.0",
+   "10.0.0",
+   "9.5.0",
+   "9.4.0",
+   "9.3.0",
+   "9.2.0",
+   "9.1.0",
+   "9.0.0",
+   "8.4.0",
+   "8.3.0",
+   "8.2.0",
+   "8.1.0",
+   "8.0.0",
+   "7.2.0",
+   "7.1.0",
+   "7.0.0",
+   "6.2.0",
+   "6.1.0",
+   "6.0.0",
+   "5.4.0",
+   "5.3.0",
+   "5.2.0",
+   "5.1.0",
+   "5.0.0",
+   "4.3.0",
+   "4.2.0",
+   "4.1.0",
+   "4.0.0",
+   "4.0.0a",
+   "3.4.0",
+   "3.3.0",
+   "3.2.0",
+   "3.1.0",
+   "3.1.0-rc1",
+   "2.9.0",
+   "2.9.0.dev2",
+   "2.9.0.dev1",
+   "2.9.0.dev0",
+   "2.8.1",
+   "2.8.0",
+   "2.7.0",
+   "2.5.0",
+   "2.3.0",
+   "2.2.1",
+   "2.2.0",
+   "2.1.0",
+   "2.0.0",
+   "1.7.8",
+   "1.7.7",
+   "1.2",
+   "1.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "10.3.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "10.3.0"
+   }
+  ]
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-34069": {
+  "pkgs": [],
+  "versions": [
+   "3.0.2",
+   "2.2.0",
+   "2.2.0a1",
+   "2.1.0",
+   "2.0.0",
+   "2.0.0rc5",
+   "2.0.0rc4",
+   "2.0.0rc3",
+   "2.0.0rc2",
+   "2.0.0rc1",
+   "1.0.0",
+   "1.0.0rc1",
+   "0.15.0",
+   "0.14",
+   "0.13",
+   "0.12",
+   "0.11",
+   "0.10",
+   "0.9",
+   "0.8",
+   "0.7",
+   "0.6.2",
+   "0.6.1",
+   "0.6",
+   "0.4.1",
+   "0.4",
+   "0.3",
+   "0.2",
+   "0.1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.0.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.0.3"
+   }
+  ]
+ },
+ "infiniflow-ragflow-c68767a-CVE-2024-36039": {
+  "pkgs": [],
+  "versions": [
+   "v1.1.0",
+   "v1.1.0rc2",
+   "v1.1.0rc1",
+   "v1.0.3",
+   "v1.0.3rc1",
+   "v1.0.2",
+   "v1.0.1",
+   "v1.0.0",
+   "v0.10.1",
+   "v0.10.0",
+   "v0.9.3",
+   "v0.9.2",
+   "v0.9.1",
+   "v0.9.0",
+   "v0.8.1",
+   "v0.8.0",
+   "v0.7.11",
+   "v0.7.10",
+   "v0.7.9",
+   "v0.7.8",
+   "v0.7.7",
+   "v0.7.6",
+   "v0.7.5",
+   "v0.7.4",
+   "v0.7.3",
+   "v0.7.2",
+   "0.7.2",
+   "v0.7.1",
+   "0.7.1",
+   "v0.7.0",
+   "0.7.0",
+   "v0.6.7",
+   "0.6.7",
+   "pymysql-0.6.6",
+   "pymysql-0.6.5",
+   "pymysql-0.6.4",
+   "pymysql-0.6.3",
+   "pymysql-0.6.2",
+   "pymysql-0.6.1",
+   "pymysql-0.6",
+   "pymysql-0.5"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.1.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.1.0"
+   }
+  ]
+ },
+ "jackrabbit-oak-CVE-2025-66516": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:tika:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.13"
+     },
+     {
+      "fixed": "3.2.2"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.13"
+   },
+   {
+    "fixed": "3.2.2"
+   }
+  ]
+ },
+ "jeecg-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "jeecg-commons-fileupload-1.5": {
+  "pkgs": [],
+  "versions": [
+   "2.0.0-m1",
+   "2.0.0-m2",
+   "2.0.0-m3",
+   "2.0.0-m3\\-rc1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.0"
+     },
+     {
+      "fixed": "1.6"
+     }
+    ],
+    "source": "CPE_RANGE"
+   },
+   {
+    "range": [
+     {
+      "introduced": "2.0.0-m1"
+     },
+     {
+      "last_affected": "2.0.0-m1"
+     }
+    ],
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m1:*:*:*:*:*:*"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m1-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m1\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m1\\-rc1"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m2:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m2"
+     },
+     {
+      "last_affected": "2.0.0-m2"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m2-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m2\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m2\\-rc1"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m3:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m3"
+     },
+     {
+      "last_affected": "2.0.0-m3"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m3-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m3\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m3\\-rc1"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.0"
+   },
+   {
+    "fixed": "1.6"
+   },
+   {
+    "introduced": "2.0.0-m1"
+   },
+   {
+    "last_affected": "2.0.0-m1"
+   },
+   {
+    "introduced": "2.0.0-m1\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m1\\-rc1"
+   },
+   {
+    "introduced": "2.0.0-m2"
+   },
+   {
+    "last_affected": "2.0.0-m2"
+   },
+   {
+    "introduced": "2.0.0-m2\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m2\\-rc1"
+   },
+   {
+    "introduced": "2.0.0-m3"
+   },
+   {
+    "last_affected": "2.0.0-m3"
+   },
+   {
+    "introduced": "2.0.0-m3\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m3\\-rc1"
+   }
+  ]
+ },
+ "jeecg-commons-lang-2.6": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "jeecg-freemarker-2.3.34": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": false,
+  "flat_events": []
+ },
+ "jeecg-snakeyaml-1.30": {
+  "pkgs": [],
+  "versions": [
+   "snakeyaml-1.33",
+   "snakeyaml-1.32",
+   "snakeyaml-1.30",
+   "snakeyaml-1.27",
+   "snakeyaml-1.26",
+   "snakeyaml-1.25",
+   "snakeyaml-1.24",
+   "snakeyaml-1.23",
+   "snakeyaml-1.22",
+   "snakeyaml-1.21",
+   "snakeyaml-1.20",
+   "snakeyaml-1.19",
+   "v1.18",
+   "v1.17",
+   "v1.16",
+   "v1.15",
+   "v1.13",
+   "v1.12",
+   "v1.11",
+   "v1.10",
+   "v1.9",
+   "v1.8",
+   "v1.7",
+   "v1.7rc1",
+   "v1.6",
+   "1.6rc2",
+   "v1.6rc1",
+   "v1.5",
+   "v1.5rc1",
+   "v1.4rc1",
+   "v1.3",
+   "v1.2",
+   "v1.1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:snakeyaml_project:snakeyaml:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.0"
+   }
+  ]
+ },
+ "jeecgboot-CVE-2026-75140": {
+  "pkgs": [],
+  "versions": [
+   "jsoup-1.23.1",
+   "jsoup-1.22.2",
+   "jsoup-1.22.1",
+   "jsoup-1.21.2",
+   "jsoup-1.21.1",
+   "jsoup-1.20.1",
+   "jsoup-1.19.1",
+   "jsoup-1.18.3",
+   "jsoup-1.18.2",
+   "jsoup-1.18.1",
+   "jsoup-1.17.2",
+   "jsoup-1.17.1",
+   "jsoup-1.16.2",
+   "jsoup-1.16.1",
+   "jsoup-1.15.4",
+   "jsoup-1.15.3",
+   "jsoup-1.15.2",
+   "jsoup-1.15.1",
+   "jsoup-1.14.3",
+   "jsoup-1.14.2",
+   "jsoup-1.14.1",
+   "jsoup-1.13.1",
+   "jsoup-1.12.2",
+   "1.12.2",
+   "jsoup-1.12.1",
+   "jsoup-1.11.3",
+   "jsoup-1.11.2",
+   "jsoup-1.11.1",
+   "jsoup-1.10.2",
+   "jsoup-1.10.1",
+   "jsoup-1.9.2",
+   "jsoup-1.9.1a",
+   "jsoup-1.9.1",
+   "jsoup-1.8.3a",
+   "jsoup-1.8.3",
+   "jsoup-1.8.2",
+   "jsoup-1.8.1.a",
+   "jsoup-1.7.3",
+   "jsoup-1.7.2",
+   "jsoup-1.7.1",
+   "jsoup-1.6.3",
+   "jsoup-1.6.2"
+  ],
+  "events": [
+   {
+    "strategy": "StandardRange",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "last_affected": "1.23.1"
+     }
+    ],
+    "source": "AFFECTED_FIELD"
+   },
+   {
+    "range": [
+     {
+      "fixed": "862ba2f1d48ee95609183dbcfc848c9fd7afc76a"
+     }
+    ],
+    "source": "REFERENCES_COMMIT"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "last_affected": "1.23.1"
+   },
+   {
+    "fixed": "862ba2f1d48ee95609183dbcfc848c9fd7afc76a"
+   }
+  ]
+ },
+ "jeecgboot-okhttp-4.4.1": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": false,
+  "flat_events": []
+ },
+ "keycloak-keycloak-731414e-CVE-2019-17571": {
+  "pkgs": [],
+  "versions": [
+   "release-4.14.2",
+   "release-4.14.1",
+   "release-4.14.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.14.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.14.3"
+   }
+  ]
+ },
+ "keycloak-keycloak-9b01bf3-CVE-2022-3143": {
+  "pkgs": [],
+  "versions": [
+   "1.15.15",
+   "1.15.15.Final"
+  ],
+  "events": [
+   {
+    "introduced": "1.15.15"
+   },
+   {
+    "last_affected": "1.15.15"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.15.15"
+   },
+   {
+    "last_affected": "1.15.15"
+   }
+  ]
+ },
+ "kylin-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "kylin-commons-compress-1.26.1": {
+  "pkgs": [],
+  "versions": [
+   "rel/commons-compress-1.23.0",
+   "commons-compress-1.23.0-RC1",
+   "rel/1.21",
+   "1.21-RC1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:commons_compress:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.21"
+     },
+     {
+      "fixed": "1.26.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.21"
+   },
+   {
+    "fixed": "1.26.0"
+   }
+  ]
+ },
+ "kylin-commons-lang-2.6": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "kylin-freemarker-2.3.31": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": false,
+  "flat_events": []
+ },
+ "kylin-jettison-1.5.2": {
+  "pkgs": [],
+  "versions": [
+   "jettison-1.5.3",
+   "jettison-1.5.2",
+   "jettison-1.5.1",
+   "jettison-1.5.0",
+   "jettison-1.4.1",
+   "jettison-1.4.0",
+   "jettison-1.3.8"
+  ],
+  "events": [
+   {
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "1.5.4"
+     }
+    ],
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:jettison_project:jettison:*:*:*:*:*:*:*:*"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.5.4"
+   }
+  ]
+ },
+ "kylin-log4j-core-2.18.0": {
+  "pkgs": [],
+  "versions": [
+   "3.0.0-alpha1",
+   "3.0.0-beta1",
+   "3.0.0-beta2",
+   "3.0.0-beta3",
+   "rel/3.0.0-beta3",
+   "rel/3.0.0-alpha1",
+   "log4j-3.0.0-alpha1-rc2"
+  ],
+  "events": [
+   {
+    "range": [
+     {
+      "introduced": "2.0"
+     },
+     {
+      "fixed": "2.25.4"
+     }
+    ],
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*"
+   },
+   {
+    "range": [
+     {
+      "introduced": "3.0.0-alpha1"
+     },
+     {
+      "last_affected": "3.0.0-alpha1"
+     }
+    ],
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:log4j:3.0.0:alpha1:*:*:*:*:*:*"
+   },
+   {
+    "range": [
+     {
+      "introduced": "3.0.0-beta1"
+     },
+     {
+      "last_affected": "3.0.0-beta1"
+     }
+    ],
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:log4j:3.0.0:beta1:*:*:*:*:*:*"
+   },
+   {
+    "range": [
+     {
+      "introduced": "3.0.0-beta2"
+     },
+     {
+      "last_affected": "3.0.0-beta2"
+     }
+    ],
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:log4j:3.0.0:beta2:*:*:*:*:*:*"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:log4j:3.0.0:beta3:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "3.0.0-beta3"
+     },
+     {
+      "last_affected": "3.0.0-beta3"
+     }
+    ],
+    "source": "CPE_STRING"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.25.4"
+   },
+   {
+    "introduced": "3.0.0-alpha1"
+   },
+   {
+    "last_affected": "3.0.0-alpha1"
+   },
+   {
+    "introduced": "3.0.0-beta1"
+   },
+   {
+    "last_affected": "3.0.0-beta1"
+   },
+   {
+    "introduced": "3.0.0-beta2"
+   },
+   {
+    "last_affected": "3.0.0-beta2"
+   },
+   {
+    "introduced": "3.0.0-beta3"
+   },
+   {
+    "last_affected": "3.0.0-beta3"
+   }
+  ]
+ },
+ "kylin-snakeyaml-1.32": {
+  "pkgs": [],
+  "versions": [
+   "snakeyaml-1.33",
+   "snakeyaml-1.32",
+   "snakeyaml-1.30",
+   "snakeyaml-1.27",
+   "snakeyaml-1.26",
+   "snakeyaml-1.25",
+   "snakeyaml-1.24",
+   "snakeyaml-1.23",
+   "snakeyaml-1.22",
+   "snakeyaml-1.21",
+   "snakeyaml-1.20",
+   "snakeyaml-1.19",
+   "v1.18",
+   "v1.17",
+   "v1.16",
+   "v1.15",
+   "v1.13",
+   "v1.12",
+   "v1.11",
+   "v1.10",
+   "v1.9",
+   "v1.8",
+   "v1.7",
+   "v1.7rc1",
+   "v1.6",
+   "1.6rc2",
+   "v1.6rc1",
+   "v1.5",
+   "v1.5rc1",
+   "v1.4rc1",
+   "v1.3",
+   "v1.2",
+   "v1.1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:snakeyaml_project:snakeyaml:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.0"
+   }
+  ]
+ },
+ "langchain-ai-langchain-fa6397d-CVE-2024-21503": {
+  "pkgs": [],
+  "versions": [
+   "24.2.0",
+   "24.1.1",
+   "24.1.0",
+   "23.12.1",
+   "23.12.0",
+   "23.11.0",
+   "23.10.1",
+   "23.10.0",
+   "23.9.1",
+   "23.9.0",
+   "23.7.0",
+   "23.3.0",
+   "23.1.0",
+   "22.12.0",
+   "22.10.0",
+   "22.8.0",
+   "22.6.0",
+   "22.3.0",
+   "22.1.0",
+   "21.12b0",
+   "21.11b1",
+   "21.11b0",
+   "21.10b0",
+   "21.9b0",
+   "21.8b0",
+   "21.7b0",
+   "21.6b0",
+   "21.5b2",
+   "21.5b1",
+   "21.5b0",
+   "21.4b2",
+   "21.4b1",
+   "21.4b0",
+   "20.8b1",
+   "20.8b0",
+   "19.10b0",
+   "19.3b0",
+   "18.9b0",
+   "18.6b4",
+   "18.6b3",
+   "18.6b2",
+   "18.6b1",
+   "18.6b0",
+   "18.5b1",
+   "18.5b0",
+   "18.4a4",
+   "18.4a3",
+   "18.4a2",
+   "18.4a1",
+   "18.4a0",
+   "18.3a4",
+   "18.3a3",
+   "18.3a2",
+   "18.3a1",
+   "18.3a0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "24.3.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "24.3.0"
+   }
+  ]
+ },
+ "langflow-ai-langflow-374508c-CVE-2024-1135": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": true,
+  "flat_events": []
+ },
+ "langflow-ai-langflow-c46a3ee-CVE-2024-23342": {
+  "pkgs": [],
+  "versions": [
+   "python-ecdsa-0.18.0",
+   "python-ecdsa-0.18.0b2",
+   "python-ecdsa-0.18.0b1",
+   "python-ecdsa-0.17.0",
+   "python-ecdsa-0.16.1",
+   "python-ecdsa-0.16.0",
+   "python-ecdsa-0.15",
+   "python-ecdsa-0.14.1",
+   "python-ecdsa-0.14",
+   "python-ecdsa-0.13",
+   "python-ecdsa-0.12",
+   "python-ecdsa-0.11",
+   "python-ecdsa-0.10",
+   "python-ecdsa-0.9",
+   "python-ecdsa-0.8",
+   "python-ecdsa-0.7",
+   "python-ecdsa-0.6",
+   "python-ecdsa-0.5"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "last_affected": "0.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "last_affected": "0.18.0"
+   }
+  ]
+ },
+ "linkis-CVE-2022-21724": {
+  "pkgs": [],
+  "versions": [
+   "42.3.2-rc1",
+   "REL42.2.24-rc2",
+   "REL42.2.24-rc1",
+   "REL42.2.24",
+   "REL42.3.1-rc2",
+   "REL42.3.1",
+   "REL42.3.1-rc1",
+   "REL42.3.0-rc2",
+   "REL42.3.0",
+   "REL42.2.23-rc6",
+   "REL42.2.23",
+   "REL42.2.23-rc5",
+   "REL42.2.23-rc4",
+   "REL42.2.23-rc3",
+   "REL42.2.23-rc1",
+   "REL42.2.22-rc1",
+   "REL42.2.22",
+   "REL42.2.21-rc2",
+   "REL42.2.21-rc1",
+   "REL42.2.21",
+   "REL42.2.20-rc2",
+   "REL42.2.20-rc1",
+   "REL42.2.20",
+   "REL42.2.19-rc2",
+   "REL42.2.19",
+   "REL42.2.19-rc1",
+   "REL42.2.18-rc1",
+   "REL42.2.18",
+   "REL42.2.17-rc1",
+   "REL42.2.17",
+   "REL42.2.16-rc2",
+   "REL42.2.16",
+   "REL42.2.15-rc2",
+   "REL42.2.15",
+   "REL42.2.15-rc1",
+   "REL42.2.14-rc1",
+   "REL42.2.14",
+   "REL42.2.13",
+   "REL42.3.0-rc1",
+   "REL42.2.12",
+   "REL42.2.11",
+   "REL42.2.10",
+   "REL42.2.9",
+   "REL42.2.8",
+   "REL42.2.7",
+   "REL42.2.6",
+   "REL42.2.5",
+   "REL42.2.4",
+   "REL42.2.3",
+   "REL42.2.2",
+   "REL42.2.1",
+   "REL42.2.0",
+   "REL42.1.4",
+   "REL42.1.3",
+   "REL42.1.2",
+   "REL42.1.1",
+   "REL42.1.0",
+   "REL42.0.0",
+   "REL9.4.1212",
+   "REL9.4.1211",
+   "REL9.4.1210",
+   "REL9.4.1209",
+   "REL9.4.1208",
+   "REL9.4.1207",
+   "REL9_4_1206",
+   "REL9_4_1205",
+   "REL9_4_1204",
+   "REL9_4_1203",
+   "REL9_4_1201",
+   "REL9_3_1100",
+   "REL9_0_801",
+   "REL8_4_701",
+   "REL8_3_603",
+   "REL8_2_504",
+   "REL8_1_404",
+   "REL8_0_309",
+   "REL7_4_RC2",
+   "REL7_4_RC1",
+   "REL7_4_BETA5",
+   "REL7_4_BETA4",
+   "REL7_4_BETA3",
+   "REL7_4_BETA2",
+   "REL7_4_BETA1",
+   "REL7_2_RC2",
+   "REL7_2_RC1",
+   "REL7_2_4",
+   "REL7_2_3",
+   "REL7_2",
+   "REL7_2_BETA5",
+   "REL7_2_BETA4",
+   "REL7_2_BETA3",
+   "REL7_2_BETA2",
+   "REL7_2_BETA1",
+   "REL7_1",
+   "REL7_1_BETA3",
+   "REL7_1_BETA2",
+   "REL7_1_BETA",
+   "REL7_0",
+   "REL6_5",
+   "release-6-3"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ]
+ },
+ "linkis-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "linkis-beanutils-1.11.0": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": true,
+  "flat_events": []
+ },
+ "linkis-commons-compress-1.26.0": {
+  "pkgs": [],
+  "versions": [
+   "rel/commons-compress-1.23.0",
+   "commons-compress-1.23.0-RC1",
+   "rel/1.21",
+   "1.21-RC1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:commons_compress:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.21"
+     },
+     {
+      "fixed": "1.26.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.21"
+   },
+   {
+    "fixed": "1.26.0"
+   }
+  ]
+ },
+ "linkis-commons-fileupload-1.6.0": {
+  "pkgs": [],
+  "versions": [
+   "2.0.0-m1",
+   "2.0.0-m2",
+   "2.0.0-m3",
+   "2.0.0-m3\\-rc1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.0"
+     },
+     {
+      "fixed": "1.6"
+     }
+    ],
+    "source": "CPE_RANGE"
+   },
+   {
+    "range": [
+     {
+      "introduced": "2.0.0-m1"
+     },
+     {
+      "last_affected": "2.0.0-m1"
+     }
+    ],
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m1:*:*:*:*:*:*"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m1-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m1\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m1\\-rc1"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m2:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m2"
+     },
+     {
+      "last_affected": "2.0.0-m2"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m2-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m2\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m2\\-rc1"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m3:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m3"
+     },
+     {
+      "last_affected": "2.0.0-m3"
+     }
+    ],
+    "source": "CPE_STRING"
+   },
+   {
+    "source": "CPE_STRING",
+    "cpe": "cpe:2.3:a:apache:commons_fileupload:2.0.0:m3-rc1:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.0.0-m3\\-rc1"
+     },
+     {
+      "last_affected": "2.0.0-m3\\-rc1"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.0"
+   },
+   {
+    "fixed": "1.6"
+   },
+   {
+    "introduced": "2.0.0-m1"
+   },
+   {
+    "last_affected": "2.0.0-m1"
+   },
+   {
+    "introduced": "2.0.0-m1\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m1\\-rc1"
+   },
+   {
+    "introduced": "2.0.0-m2"
+   },
+   {
+    "last_affected": "2.0.0-m2"
+   },
+   {
+    "introduced": "2.0.0-m2\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m2\\-rc1"
+   },
+   {
+    "introduced": "2.0.0-m3"
+   },
+   {
+    "last_affected": "2.0.0-m3"
+   },
+   {
+    "introduced": "2.0.0-m3\\-rc1"
+   },
+   {
+    "last_affected": "2.0.0-m3\\-rc1"
+   }
+  ]
+ },
+ "mall-CVE-2026-89407": {
+  "pkgs": [],
+  "versions": [
+   "jackson-core-2.17.0-rc1",
+   "jackson-core-2.16.0",
+   "jackson-core-2.16.0-rc1",
+   "jackson-core-2.15.0",
+   "jackson-core-2.15.0-rc3",
+   "jackson-core-2.15.0-rc2",
+   "jackson-core-2.15.0-rc1",
+   "jackson-core-2.14.0",
+   "jackson-core-2.14.0-rc3",
+   "jackson-core-2.14.0-rc2",
+   "jackson-core-2.14.0-rc1",
+   "jackson-core-2.13.0",
+   "jackson-core-2.13.0-rc2",
+   "jackson-core-2.13.0-rc1",
+   "jackson-core-2.12.1",
+   "jackson-core-2.12.0",
+   "jackson-core-2.12.0-rc2",
+   "jackson-core-2.12.0-rc1",
+   "jackson-core-2.11.0",
+   "jackson-core-2.11.0.rc1",
+   "jackson-core-2.10.0",
+   "jackson-core-2.10.0.pr3",
+   "jackson-core-2.10.0.pr2",
+   "jackson-core-2.10.0.pr1",
+   "jackson-core-2.9.6",
+   "jackson-core-2.9.5",
+   "jackson-core-2.9.4",
+   "jackson-core-2.9.3",
+   "jackson-core-2.9.2",
+   "jackson-core-2.9.1",
+   "jackson-core-2.9.0",
+   "jackson-core-2.9.0.pr4",
+   "jackson-core-2.9.0.pr3",
+   "jackson-core-2.9.0.pr2",
+   "jackson-core-2.9.0.pr1",
+   "jackson-core-2.8.2",
+   "jackson-core-2.8.1",
+   "jackson-core-2.8.0",
+   "jackson-core-2.7.3b",
+   "jackson-core-2.7.3",
+   "jackson-core-2.7.2",
+   "jackson-core-2.7.1",
+   "jackson-core-2.7.0",
+   "jackson-core-2.7.0-rc3",
+   "jackson-core-2.7.0-rc2",
+   "jackson-core-2.7.0-rc1",
+   "jackson-core-2.6.1",
+   "jackson-core-2.6.0",
+   "jackson-core-2.6.0-rc4",
+   "jackson-core-2.6.0-rc3",
+   "jackson-core-2.6.0-rc2",
+   "jackson-core-2.6.0-rc1",
+   "jackson-core-2.5.0",
+   "jackson-core-2.5.0-rc1",
+   "jackson-core-2.4.1.1",
+   "jackson-core-2.4.1",
+   "jackson-core-2.4.0",
+   "jackson-core-2.4.0-rc3",
+   "jackson-core-2.4.0-rc2",
+   "jackson-core-2.4.0-rc1",
+   "jackson-core-2.3.0",
+   "jackson-core-2.3.0-rc1",
+   "jackson-core-2.2.2",
+   "jackson-core-2.2.1",
+   "jackson-core-2.2.0b",
+   "jackson-core-2.2.0-rc1",
+   "jackson-core-2.0.2",
+   "jackson-core-2.0.1",
+   "jackson-core-2.0.0"
+  ],
+  "events": [
+   {
+    "source": "DESCRIPTION",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.17.0"
+     }
+    ]
+   },
+   {
+    "source": "DESCRIPTION",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "last_affected": "2.16.x"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.17.0"
+   },
+   {
+    "introduced": "0"
+   },
+   {
+    "last_affected": "2.16.x"
+   }
+  ]
+ },
+ "mall-swarm-CVE-2026-89407": {
+  "pkgs": [],
+  "versions": [
+   "jackson-core-2.17.0-rc1",
+   "jackson-core-2.16.0",
+   "jackson-core-2.16.0-rc1",
+   "jackson-core-2.15.0",
+   "jackson-core-2.15.0-rc3",
+   "jackson-core-2.15.0-rc2",
+   "jackson-core-2.15.0-rc1",
+   "jackson-core-2.14.0",
+   "jackson-core-2.14.0-rc3",
+   "jackson-core-2.14.0-rc2",
+   "jackson-core-2.14.0-rc1",
+   "jackson-core-2.13.0",
+   "jackson-core-2.13.0-rc2",
+   "jackson-core-2.13.0-rc1",
+   "jackson-core-2.12.1",
+   "jackson-core-2.12.0",
+   "jackson-core-2.12.0-rc2",
+   "jackson-core-2.12.0-rc1",
+   "jackson-core-2.11.0",
+   "jackson-core-2.11.0.rc1",
+   "jackson-core-2.10.0",
+   "jackson-core-2.10.0.pr3",
+   "jackson-core-2.10.0.pr2",
+   "jackson-core-2.10.0.pr1",
+   "jackson-core-2.9.6",
+   "jackson-core-2.9.5",
+   "jackson-core-2.9.4",
+   "jackson-core-2.9.3",
+   "jackson-core-2.9.2",
+   "jackson-core-2.9.1",
+   "jackson-core-2.9.0",
+   "jackson-core-2.9.0.pr4",
+   "jackson-core-2.9.0.pr3",
+   "jackson-core-2.9.0.pr2",
+   "jackson-core-2.9.0.pr1",
+   "jackson-core-2.8.2",
+   "jackson-core-2.8.1",
+   "jackson-core-2.8.0",
+   "jackson-core-2.7.3b",
+   "jackson-core-2.7.3",
+   "jackson-core-2.7.2",
+   "jackson-core-2.7.1",
+   "jackson-core-2.7.0",
+   "jackson-core-2.7.0-rc3",
+   "jackson-core-2.7.0-rc2",
+   "jackson-core-2.7.0-rc1",
+   "jackson-core-2.6.1",
+   "jackson-core-2.6.0",
+   "jackson-core-2.6.0-rc4",
+   "jackson-core-2.6.0-rc3",
+   "jackson-core-2.6.0-rc2",
+   "jackson-core-2.6.0-rc1",
+   "jackson-core-2.5.0",
+   "jackson-core-2.5.0-rc1",
+   "jackson-core-2.4.1.1",
+   "jackson-core-2.4.1",
+   "jackson-core-2.4.0",
+   "jackson-core-2.4.0-rc3",
+   "jackson-core-2.4.0-rc2",
+   "jackson-core-2.4.0-rc1",
+   "jackson-core-2.3.0",
+   "jackson-core-2.3.0-rc1",
+   "jackson-core-2.2.2",
+   "jackson-core-2.2.1",
+   "jackson-core-2.2.0b",
+   "jackson-core-2.2.0-rc1",
+   "jackson-core-2.0.2",
+   "jackson-core-2.0.1",
+   "jackson-core-2.0.0"
+  ],
+  "events": [
+   {
+    "source": "DESCRIPTION",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.17.0"
+     }
+    ]
+   },
+   {
+    "source": "DESCRIPTION",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "last_affected": "2.16.x"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.17.0"
+   },
+   {
+    "introduced": "0"
+   },
+   {
+    "last_affected": "2.16.x"
+   }
+  ]
+ },
+ "manifoldcf-CVE-2025-66516": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:tika:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.13"
+     },
+     {
+      "fixed": "3.2.2"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.13"
+   },
+   {
+    "fixed": "3.2.2"
+   }
+  ]
+ },
+ "mitmproxy-mitmproxy-0ace627-CVE-2023-30861": {
+  "pkgs": [],
+  "versions": [
+   "2.2.2",
+   "2.2.1",
+   "2.2.0",
+   "2.1.0",
+   "2.0.0",
+   "2.0.0rc2",
+   "2.0.0rc1",
+   "1.1.0",
+   "0.10.1",
+   "0.10",
+   "0.9",
+   "0.8",
+   "0.7",
+   "0.6",
+   "0.5",
+   "0.4",
+   "0.3",
+   "0.2",
+   "0.1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.2.5"
+   },
+   {
+    "introduced": "2.3.0"
+   },
+   {
+    "fixed": "2.3.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.2.5"
+   },
+   {
+    "introduced": "2.3.0"
+   },
+   {
+    "fixed": "2.3.2"
+   }
+  ]
+ },
+ "mitmproxy-mitmproxy-3214581-CVE-2020-8927": {
+  "pkgs": [],
+  "versions": [
+   "v6.0.2",
+   "v5.0.14",
+   "v6.0.1",
+   "v5.0.13",
+   "v3.1.22",
+   "v6.0.0",
+   "v5.0.12",
+   "v3.1.21",
+   "v6.0.0-rc.2",
+   "v5.0.11",
+   "v3.1.20",
+   "v6.0.0-rc.1",
+   "v5.0.10",
+   "v3.1.19",
+   "v2.1.30",
+   "v2.1.29",
+   "v6.0.0-preview.7",
+   "v5.0.9",
+   "v3.1.18",
+   "v6.0.0-preview.6",
+   "v5.0.8",
+   "v3.1.17",
+   "v6.0.0-preview.5",
+   "v5.0.7",
+   "v3.1.16",
+   "v6.0.0-preview.4",
+   "v5.0.6",
+   "v3.1.15",
+   "v3.1.14",
+   "v6.0.0-preview.3",
+   "v5.0.5",
+   "v6.0.0-preview.2",
+   "v5.0.4",
+   "v3.1.13",
+   "v6.0.0-preview.1",
+   "v5.0.3",
+   "v3.1.12",
+   "v2.1.25",
+   "v5.0.2",
+   "v3.1.11",
+   "v2.1.24",
+   "v5.0.1",
+   "v5.0.0",
+   "v3.1.10",
+   "v1.0.8",
+   "v1.0.7",
+   "v1.0.6",
+   "v1.0.5",
+   "v1.0.4",
+   "v1.0.3",
+   "v1.0.2",
+   "v1.0.1",
+   "v1.0.0",
+   "v0.6.0",
+   "v0.4.0",
+   "v0.3.0",
+   "v0.2.0",
+   "v0.1.0",
+   "v7.0.8",
+   "v7.1.5",
+   "v7.2.1",
+   "v7.2.0",
+   "v7.1.4",
+   "v7.0.7",
+   "v7.0.6",
+   "v7.1.3",
+   "v7.0.5",
+   "v7.1.2",
+   "v7.0.4",
+   "v7.1.1",
+   "v7.1.0",
+   "v7.0.3",
+   "v7.0.2",
+   "v7.0.1",
+   "v7.0.0"
+  ],
+  "events": [
+   {
+    "introduced": "5.0"
+   },
+   {
+    "last_affected": "5.0.14"
+   },
+   {
+    "introduced": "3.1"
+   },
+   {
+    "last_affected": "3.1.22"
+   },
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.0.8"
+   },
+   {
+    "introduced": "7.0"
+   },
+   {
+    "fixed": "7.0.9"
+   },
+   {
+    "introduced": "7.1"
+   },
+   {
+    "fixed": "7.1.6"
+   },
+   {
+    "introduced": "7.2"
+   },
+   {
+    "fixed": "7.2.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "5.0"
+   },
+   {
+    "last_affected": "5.0.14"
+   },
+   {
+    "introduced": "3.1"
+   },
+   {
+    "last_affected": "3.1.22"
+   },
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.0.8"
+   },
+   {
+    "introduced": "7.0"
+   },
+   {
+    "fixed": "7.0.9"
+   },
+   {
+    "introduced": "7.1"
+   },
+   {
+    "fixed": "7.1.6"
+   },
+   {
+    "introduced": "7.2"
+   },
+   {
+    "fixed": "7.2.2"
+   }
+  ]
+ },
+ "mitmproxy-mitmproxy-ab470e5-CVE-2026-27448": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "0.14"
+   },
+   {
+    "fixed": "26.0.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0.14"
+   },
+   {
+    "fixed": "26.0.0"
+   }
+  ]
+ },
+ "mitmproxy-mitmproxy-b089c5f-CVE-2025-43859": {
+  "pkgs": [],
+  "versions": [
+   "v0.15.0",
+   "v0.14.0",
+   "v0.13.0",
+   "v0.12.0",
+   "v0.11.0",
+   "v0.9.0",
+   "v0.8.0",
+   "v0.7.0",
+   "v0.6.0",
+   "v0.5.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "0.16.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "0.16.0"
+   }
+  ]
+ },
+ "nacos-commons-lang-2.6": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "nacos-snakeyaml-1.23": {
+  "pkgs": [],
+  "versions": [
+   "snakeyaml-1.33",
+   "snakeyaml-1.32",
+   "snakeyaml-1.30",
+   "snakeyaml-1.27",
+   "snakeyaml-1.26",
+   "snakeyaml-1.25",
+   "snakeyaml-1.24",
+   "snakeyaml-1.23",
+   "snakeyaml-1.22",
+   "snakeyaml-1.21",
+   "snakeyaml-1.20",
+   "snakeyaml-1.19",
+   "v1.18",
+   "v1.17",
+   "v1.16",
+   "v1.15",
+   "v1.13",
+   "v1.12",
+   "v1.11",
+   "v1.10",
+   "v1.9",
+   "v1.8",
+   "v1.7",
+   "v1.7rc1",
+   "v1.6",
+   "1.6rc2",
+   "v1.6rc1",
+   "v1.5",
+   "v1.5rc1",
+   "v1.4rc1",
+   "v1.3",
+   "v1.2",
+   "v1.1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:snakeyaml_project:snakeyaml:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.0"
+   }
+  ]
+ },
+ "pallets-flask-708d62d-CVE-2023-46136": {
+  "pkgs": [],
+  "versions": [
+   "3.0.0",
+   "2.3.7",
+   "2.2.0",
+   "2.2.0a1",
+   "2.1.0",
+   "2.0.0",
+   "2.0.0rc5",
+   "2.0.0rc4",
+   "2.0.0rc3",
+   "2.0.0rc2",
+   "2.0.0rc1"
+  ],
+  "events": [
+   {
+    "introduced": "3.0.0"
+   },
+   {
+    "fixed": "3.0.1"
+   },
+   {
+    "introduced": "2.0.0rc1"
+   },
+   {
+    "fixed": "2.3.8"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "3.0.0"
+   },
+   {
+    "fixed": "3.0.1"
+   },
+   {
+    "introduced": "2.0.0rc1"
+   },
+   {
+    "fixed": "2.3.8"
+   }
+  ]
+ },
+ "prestodb-presto-368bcc7-CVE-2025-58457": {
+  "pkgs": [],
+  "versions": [
+   "release-3.9.4-1",
+   "release-3.9.4-0",
+   "release-3.9.3-2",
+   "release-3.9.3",
+   "release-3.9.3-1",
+   "release-3.9.3-0",
+   "release-3.9.2-0",
+   "release-3.9.2",
+   "release-3.9.1-0",
+   "release-3.9.1",
+   "release-3.9.0-1",
+   "release-3.9.0"
+  ],
+  "events": [
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.4"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "3.9.0"
+   },
+   {
+    "fixed": "3.9.4"
+   }
+  ]
+ },
+ "prestodb-presto-8136f7c-CVE-2024-47535": {
+  "pkgs": [],
+  "versions": [
+   "netty-4.1.114.Final",
+   "netty-4.1.113.Final",
+   "netty-4.1.112.Final",
+   "netty-4.1.111.Final",
+   "netty-4.1.110.Final",
+   "netty-4.1.109.Final",
+   "netty-4.1.108.Final",
+   "netty-4.1.107.Final",
+   "netty-4.1.106.Final",
+   "netty-4.1.105.Final",
+   "netty-4.1.104.Final",
+   "netty-4.1.103.Final",
+   "netty-4.1.102.Final",
+   "netty-4.1.101.Final",
+   "netty-4.1.100.Final",
+   "netty-4.1.99.Final",
+   "netty-4.1.98.Final",
+   "netty-4.1.97.Final",
+   "netty-4.1.96.Final",
+   "netty-4.1.95.Final",
+   "netty-4.1.94.Final",
+   "netty-4.1.93.Final",
+   "netty-4.1.92.Final",
+   "netty-4.1.91.Final",
+   "netty-4.1.90.Final",
+   "netty-4.1.89.Final",
+   "netty-4.1.88.Final",
+   "netty-4.1.87.Final",
+   "netty-4.1.86.Final",
+   "netty-4.1.85.Final",
+   "netty-4.1.84.Final",
+   "netty-4.1.83.Final",
+   "netty-4.1.82.Final",
+   "netty-4.1.81.Final",
+   "netty-4.1.80.Final",
+   "netty-4.1.79.Final",
+   "netty-4.1.78.Final",
+   "netty-4.1.77.Final",
+   "netty-4.1.76.Final",
+   "netty-4.1.75.Final",
+   "netty-4.1.74.Final",
+   "netty-4.1.73.Final",
+   "netty-4.1.72.Final",
+   "netty-4.1.71.Final",
+   "netty-4.1.70.Final",
+   "netty-4.1.69.Final",
+   "netty-4.1.68.Final",
+   "netty-4.1.67.Final",
+   "netty-4.1.66.Final",
+   "netty-4.1.65.Final",
+   "netty-4.1.64.Final",
+   "netty-4.1.63.Final",
+   "netty-4.1.62.Final",
+   "netty-4.1.61.Final",
+   "netty-4.1.60.Final",
+   "netty-4.1.59.Final",
+   "netty-4.1.58.Final",
+   "netty-4.1.57.Final",
+   "netty-4.1.56.Final",
+   "netty-4.1.55.Final",
+   "netty-4.1.54.Final",
+   "netty-4.1.53.Final",
+   "netty-4.1.52.Final",
+   "netty-4.1.51.Final",
+   "netty-4.1.50.Final",
+   "netty-4.1.49.Final",
+   "netty-4.1.48.Final",
+   "netty-4.1.47.Final",
+   "netty-4.1.46.Final",
+   "netty-4.1.45.Final",
+   "netty-4.1.44.Final",
+   "netty-4.1.43.Final",
+   "netty-4.1.42.Final",
+   "netty-4.1.41.Final",
+   "netty-4.1.40.Final",
+   "netty-4.1.39.Final",
+   "netty-4.1.38.Final",
+   "netty-4.1.37.Final",
+   "netty-4.1.36.Final",
+   "netty-4.1.35.Final",
+   "netty-4.1.34.Final",
+   "netty-4.1.33.Final",
+   "netty-4.1.32.Final",
+   "netty-4.1.31.Final",
+   "netty-4.1.30.Final",
+   "netty-4.1.29.Final",
+   "netty-4.1.28.Final",
+   "netty-4.1.27.Final",
+   "netty-4.1.26.Final",
+   "netty-4.1.25.Final",
+   "netty-4.1.24.Final",
+   "netty-4.1.23.Final",
+   "netty-4.1.22.Final",
+   "netty-4.1.21.Final",
+   "netty-4.1.20.Final",
+   "netty-4.1.19.Final",
+   "netty-4.1.18.Final",
+   "netty-4.1.17.Final",
+   "netty-4.1.16.Final",
+   "netty-4.1.15.Final",
+   "netty-4.1.14.Final",
+   "netty-4.1.13.Final",
+   "netty-4.1.12.Final",
+   "netty-4.1.11.Final",
+   "netty-4.1.10.Final",
+   "netty-4.1.9.Final",
+   "netty-4.1.8.Final",
+   "netty-4.1.7.Final",
+   "netty-4.1.6.Final",
+   "netty-4.1.5.Final",
+   "netty-4.1.4.Final",
+   "netty-4.1.3.Final",
+   "netty-4.1.2.Final",
+   "netty-4.1.1.Final",
+   "netty-4.1.0.Final",
+   "netty-4.1.0.CR7",
+   "netty-4.1.0.CR6",
+   "netty-4.1.0.CR5",
+   "netty-4.1.0.CR4",
+   "netty-4.1.0.CR3",
+   "netty-4.1.0.CR2",
+   "netty-4.1.0.CR1",
+   "netty-4.1.0.Beta8",
+   "netty-4.1.0.Beta7",
+   "netty-4.1.0.Beta6",
+   "netty-4.1.0.Beta5",
+   "netty-4.1.0.Beta4",
+   "netty-4.1.0.Beta3",
+   "netty-4.1.0.Beta2",
+   "netty-4.1.0.Beta1",
+   "netty-4.0.15.Final",
+   "netty-4.0.14.Final",
+   "netty-4.0.14.Beta1",
+   "netty-4.0.13.Final",
+   "netty-4.0.12.Final",
+   "netty-4.0.11.Final",
+   "netty-4.0.10.Final",
+   "netty-4.0.8.Final",
+   "netty-4.0.7.Final",
+   "netty-4.0.6.Final",
+   "netty-4.0.5.Final",
+   "netty-4.0.4.Final",
+   "netty-4.0.3.Final",
+   "netty-4.0.2.Final",
+   "netty-4.0.1.Final",
+   "netty-4.0.0.Final",
+   "netty-4.0.0.CR9",
+   "netty-4.0.0.CR8",
+   "netty-4.0.0.CR7",
+   "netty-4.0.0.CR5",
+   "netty-4.0.0.CR4",
+   "netty-4.0.0.CR3",
+   "netty-4.0.0.CR2",
+   "netty-4.0.0.CR1",
+   "netty-4.0.0.Beta3",
+   "netty-4.0.0.Beta2",
+   "netty-4.0.0.Beta1",
+   "netty-4.0.0.Alpha8",
+   "netty-4.0.0.Alpha7",
+   "netty-4.0.0.Alpha6",
+   "netty-4.0.0.Alpha5",
+   "netty-4.0.0.Alpha4",
+   "netty-4.0.0.Alpha3",
+   "netty-4.0.0.Alpha2",
+   "netty-4.0.0.Alpha1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.115"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.115"
+   }
+  ]
+ },
+ "quarkusio-quarkus-34accfc-CVE-2023-28867": {
+  "pkgs": [],
+  "versions": [
+   "20.0",
+   "v17.4",
+   "v18.3",
+   "v19.3",
+   "v20.0",
+   "v19.2",
+   "v19.1",
+   "v19.0",
+   "v17.3",
+   "v18.2",
+   "v18.1",
+   "v18.0",
+   "v17.2",
+   "v17.0",
+   "v17.0.0-beta1",
+   "v17.0-beta1",
+   "v16.2",
+   "v16.1",
+   "v16.0",
+   "v15.0",
+   "v9.7",
+   "v14.0",
+   "v13.0",
+   "v12.0",
+   "12.0",
+   "v11.0",
+   "v10.0",
+   "v9.1",
+   "v9.0",
+   "v8.0",
+   "v7.0",
+   "v6.0",
+   "v5.0",
+   "v4.0",
+   "v3.0.0",
+   "v2.4.0",
+   "v2.3.0",
+   "v2.2.0",
+   "v2.1.0",
+   "v2.0.0",
+   "v1.3",
+   "v1.2",
+   "v1.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "17.5"
+   },
+   {
+    "introduced": "18.0"
+   },
+   {
+    "fixed": "18.4"
+   },
+   {
+    "introduced": "19.0"
+   },
+   {
+    "fixed": "19.4"
+   },
+   {
+    "introduced": "20.0"
+   },
+   {
+    "last_affected": "20.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "17.5"
+   },
+   {
+    "introduced": "18.0"
+   },
+   {
+    "fixed": "18.4"
+   },
+   {
+    "introduced": "19.0"
+   },
+   {
+    "fixed": "19.4"
+   },
+   {
+    "introduced": "20.0"
+   },
+   {
+    "last_affected": "20.0"
+   }
+  ]
+ },
+ "quarkusio-quarkus-5c7a469-CVE-2024-1300": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": true,
+  "flat_events": []
+ },
+ "quarkusio-quarkus-8280c53-CVE-2022-21724": {
+  "pkgs": [],
+  "versions": [
+   "42.3.2-rc1",
+   "REL42.2.24-rc2",
+   "REL42.2.24-rc1",
+   "REL42.2.24",
+   "REL42.3.1-rc2",
+   "REL42.3.1",
+   "REL42.3.1-rc1",
+   "REL42.3.0-rc2",
+   "REL42.3.0",
+   "REL42.2.23-rc6",
+   "REL42.2.23",
+   "REL42.2.23-rc5",
+   "REL42.2.23-rc4",
+   "REL42.2.23-rc3",
+   "REL42.2.23-rc1",
+   "REL42.2.22-rc1",
+   "REL42.2.22",
+   "REL42.2.21-rc2",
+   "REL42.2.21-rc1",
+   "REL42.2.21",
+   "REL42.2.20-rc2",
+   "REL42.2.20-rc1",
+   "REL42.2.20",
+   "REL42.2.19-rc2",
+   "REL42.2.19",
+   "REL42.2.19-rc1",
+   "REL42.2.18-rc1",
+   "REL42.2.18",
+   "REL42.2.17-rc1",
+   "REL42.2.17",
+   "REL42.2.16-rc2",
+   "REL42.2.16",
+   "REL42.2.15-rc2",
+   "REL42.2.15",
+   "REL42.2.15-rc1",
+   "REL42.2.14-rc1",
+   "REL42.2.14",
+   "REL42.2.13",
+   "REL42.3.0-rc1",
+   "REL42.2.12",
+   "REL42.2.11",
+   "REL42.2.10",
+   "REL42.2.9",
+   "REL42.2.8",
+   "REL42.2.7",
+   "REL42.2.6",
+   "REL42.2.5",
+   "REL42.2.4",
+   "REL42.2.3",
+   "REL42.2.2",
+   "REL42.2.1",
+   "REL42.2.0",
+   "REL42.1.4",
+   "REL42.1.3",
+   "REL42.1.2",
+   "REL42.1.1",
+   "REL42.1.0",
+   "REL42.0.0",
+   "REL9.4.1212",
+   "REL9.4.1211",
+   "REL9.4.1210",
+   "REL9.4.1209",
+   "REL9.4.1208",
+   "REL9.4.1207",
+   "REL9_4_1206",
+   "REL9_4_1205",
+   "REL9_4_1204",
+   "REL9_4_1203",
+   "REL9_4_1201",
+   "REL9_3_1100",
+   "REL9_0_801",
+   "REL8_4_701",
+   "REL8_3_603",
+   "REL8_2_504",
+   "REL8_1_404",
+   "REL8_0_309",
+   "REL7_4_RC2",
+   "REL7_4_RC1",
+   "REL7_4_BETA5",
+   "REL7_4_BETA4",
+   "REL7_4_BETA3",
+   "REL7_4_BETA2",
+   "REL7_4_BETA1",
+   "REL7_2_RC2",
+   "REL7_2_RC1",
+   "REL7_2_4",
+   "REL7_2_3",
+   "REL7_2",
+   "REL7_2_BETA5",
+   "REL7_2_BETA4",
+   "REL7_2_BETA3",
+   "REL7_2_BETA2",
+   "REL7_2_BETA1",
+   "REL7_1",
+   "REL7_1_BETA3",
+   "REL7_1_BETA2",
+   "REL7_1_BETA",
+   "REL7_0",
+   "REL6_5",
+   "release-6-3"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "42.2.25"
+   },
+   {
+    "introduced": "42.3.0"
+   },
+   {
+    "fixed": "42.3.2"
+   },
+   {
+    "introduced": "42.3.2-rc1"
+   },
+   {
+    "last_affected": "42.3.2-rc1"
+   },
+   {
+    "fixed": "2.7.2"
+   }
+  ]
+ },
+ "quarkusio-quarkus-d392404-CVE-2017-18640": {
+  "pkgs": [],
+  "versions": [
+   "snakeyaml-1.25",
+   "snakeyaml-1.24",
+   "snakeyaml-1.23",
+   "snakeyaml-1.22",
+   "snakeyaml-1.21",
+   "snakeyaml-1.20",
+   "snakeyaml-1.19",
+   "v1.18",
+   "v1.17",
+   "v1.16",
+   "v1.15",
+   "v1.13",
+   "v1.12",
+   "v1.11",
+   "v1.10",
+   "v1.9",
+   "v1.8",
+   "v1.7",
+   "v1.7rc1",
+   "v1.6",
+   "1.6rc2",
+   "v1.6rc1",
+   "v1.5",
+   "v1.5rc1",
+   "v1.4rc1",
+   "v1.3",
+   "v1.2",
+   "v1.1",
+   "1.3.4.Final"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.26"
+   },
+   {
+    "last_affected": "1.3.4"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "1.26"
+   },
+   {
+    "last_affected": "1.3.4"
+   }
+  ]
+ },
+ "quarkusio-quarkus-f4a1bce-CVE-2021-20218": {
+  "pkgs": [],
+  "versions": [
+   "v4.11.1",
+   "v5.0.1",
+   "v4.13.1",
+   "v4.13.0",
+   "v5.0.0",
+   "v4.12.0",
+   "v4.11.0",
+   "v4.10.2",
+   "v4.9.1",
+   "v4.10.1",
+   "v4.10.0",
+   "v4.9.0",
+   "v4.8.0"
+  ],
+  "events": [
+   {
+    "introduced": "4.2.0"
+   },
+   {
+    "fixed": "4.7.2"
+   },
+   {
+    "introduced": "4.8.0"
+   },
+   {
+    "fixed": "4.11.2"
+   },
+   {
+    "introduced": "4.12.0"
+   },
+   {
+    "fixed": "4.13.2"
+   },
+   {
+    "introduced": "5.0.0"
+   },
+   {
+    "fixed": "5.0.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "4.2.0"
+   },
+   {
+    "fixed": "4.7.2"
+   },
+   {
+    "introduced": "4.8.0"
+   },
+   {
+    "fixed": "4.11.2"
+   },
+   {
+    "introduced": "4.12.0"
+   },
+   {
+    "fixed": "4.13.2"
+   },
+   {
+    "introduced": "5.0.0"
+   },
+   {
+    "fixed": "5.0.2"
+   }
+  ]
+ },
+ "redisson-redisson-47f6a39-CVE-2020-25638": {
+  "pkgs": [],
+  "versions": [
+   "5.3.19",
+   "5.4.23",
+   "5.4.22",
+   "5.4.21",
+   "5.4.20",
+   "5.3.18",
+   "5.4.19",
+   "5.4.18",
+   "5.4.17",
+   "5.4.16",
+   "5.4.15",
+   "5.3.17",
+   "5.4.14",
+   "5.3.16",
+   "5.4.13",
+   "5.4.12",
+   "5.4.11",
+   "5.3.15",
+   "5.4.10",
+   "5.4.9",
+   "5.3.14",
+   "5.4.8",
+   "5.4.7",
+   "5.3.13",
+   "5.4.6",
+   "5.4.5",
+   "5.3.12",
+   "5.3.11",
+   "5.4.4",
+   "5.4.3",
+   "5.3.10",
+   "5.4.2",
+   "5.3.9",
+   "5.3.8",
+   "5.4.1",
+   "5.4.0",
+   "5.3.7",
+   "5.3.6",
+   "5.3.5",
+   "5.3.4",
+   "5.3.3",
+   "5.3.2",
+   "5.3.1",
+   "5.3.0.Final",
+   "5.3.0.CR2",
+   "5.3.0.Beta2",
+   "5.3.0.Beta1",
+   "5.2.12",
+   "5.2.11",
+   "5.2.10",
+   "5.2.9",
+   "5.2.8",
+   "5.2.7",
+   "5.2.6",
+   "5.2.5",
+   "5.2.4",
+   "5.2.3",
+   "5.2.2",
+   "5.2.1",
+   "5.2.0",
+   "5.1.0",
+   "5.0.0.Final",
+   "5.0.0.CR4",
+   "5.0.0.CR3",
+   "5.0.0.CR2",
+   "5.0.0.CR1",
+   "5.0.0.Beta2",
+   "5.0.0.Beta1",
+   "4.3.6.Final",
+   "4.3.5.Final",
+   "4.3.4.Final",
+   "4.3.3.Final",
+   "4.3.2.Final",
+   "4.3.1.Final",
+   "4.3.0.CR2",
+   "4.3.0.CR1",
+   "4.3.0.Beta5",
+   "4.3.0.Beta4",
+   "4.3.0.Beta3",
+   "4.3.0.Beta2",
+   "4.3.0.Beta1",
+   "4.1.5.SP1",
+   "4.1.5.Final",
+   "4.1.4.Final",
+   "4.1.3.Final",
+   "4.1.2.Final",
+   "4.1.2",
+   "4.1.1",
+   "4.1.0.Final",
+   "4.0.1",
+   "4.0.0.Final",
+   "4.0.0.CR7",
+   "4.0.0.CR6",
+   "4.0.0.CR5",
+   "4.0.0.CR4",
+   "4.0.0.CR3",
+   "4.0.0.CR2",
+   "4.0.0.CR1",
+   "4.0.0.Beta5",
+   "4.0.0.Beta4",
+   "4.0.0.Beta3",
+   "4.0.0.Beta2",
+   "4.0.0.Beta1",
+   "4.0.0.Alpha2",
+   "4.0.0.Alpha1",
+   "1.9.2.Final"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.3.20"
+   },
+   {
+    "introduced": "5.4.0"
+   },
+   {
+    "fixed": "5.4.24"
+   },
+   {
+    "last_affected": "1.9.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.3.20"
+   },
+   {
+    "introduced": "5.4.0"
+   },
+   {
+    "fixed": "5.4.24"
+   },
+   {
+    "last_affected": "1.9.2"
+   }
+  ]
+ },
+ "roboflow-supervision-1bbe03c-CVE-2024-35195": {
+  "pkgs": [],
+  "versions": [
+   "v2.31.0",
+   "v2.30.0",
+   "v2.29.0",
+   "v2.28.2",
+   "v2.28.1",
+   "v2.28.0",
+   "v2.27.1",
+   "v2.27.0",
+   "v2.26.0",
+   "v2.25.1",
+   "v2.25.0",
+   "v2.24.0",
+   "v2.20.1",
+   "v2.19.1",
+   "v2.19.0",
+   "v2.18.3",
+   "v2.18.2",
+   "v2.17.3",
+   "v2.17.1",
+   "v2.17.0",
+   "v2.16.5",
+   "v2.16.4",
+   "v2.16.2",
+   "v2.16.1",
+   "v2.16.0",
+   "v2.15.1",
+   "v2.16.3",
+   "v2.15.0",
+   "v2.14.2",
+   "v2.14.1",
+   "v2.14.0",
+   "v2.12.5",
+   "v2.12.4",
+   "v2.12.3",
+   "v2.12.2",
+   "v2.12.0",
+   "v2.12.1",
+   "v2.11.1",
+   "v2.11.0",
+   "v2.10.0",
+   "v2.9.2",
+   "v2.9.1",
+   "v2.9.0",
+   "v2.8.1",
+   "v2.8.0",
+   "v2.6.0",
+   "v2.5.2",
+   "v2.5.1",
+   "v2.5.0",
+   "v2.4.3",
+   "v2.4.2",
+   "v2.4.1",
+   "v2.4.0",
+   "v2.3.0",
+   "v2.2.1",
+   "v2.2.0",
+   "v2.1.0",
+   "v2.0.1",
+   "v2.0.0",
+   "v2.0",
+   "2.0",
+   "v1.2.3",
+   "v1.2.2",
+   "v1.2.1",
+   "v1.2.0",
+   "v1.1.0",
+   "v1.0.4",
+   "v1.0.3",
+   "v1.0.2",
+   "v1.0.1",
+   "v1.0.0",
+   "v0.14.2",
+   "v0.14.0",
+   "v0.14.1",
+   "v0.13.9",
+   "v0.13.7",
+   "v0.13.6",
+   "v0.13.5",
+   "v0.13.4",
+   "v0.13.3",
+   "v0.13.2",
+   "v0.13.1",
+   "v0.13.0",
+   "v0.12.1",
+   "v0.12.0",
+   "v0.11.1",
+   "v0.10.8",
+   "v0.10.7",
+   "v0.10.6",
+   "v0.10.5",
+   "v0.10.4",
+   "v0.10.3",
+   "v0.10.2",
+   "v0.10.1",
+   "v0.10.0",
+   "v0.9.3",
+   "v0.9.1",
+   "v0.9.0",
+   "v0.8.9",
+   "v0.8.8",
+   "v0.6.4",
+   "v0.6.3",
+   "v0.5.1",
+   "v0.5.0",
+   "v0.4.1",
+   "v0.4.0",
+   "v0.3.4",
+   "v0.3.3",
+   "v0.3.2",
+   "v0.3.0",
+   "v0.2.4",
+   "v0.2.3",
+   "v0.2.2",
+   "v0.2.1",
+   "v0.2.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.32.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.32.0"
+   }
+  ]
+ },
+ "run-llama-llama_index-c7d061e-CVE-2025-6176": {
+  "pkgs": [],
+  "versions": [],
+  "events": [],
+  "has_osv": true,
+  "flat_events": []
+ },
+ "run-llama-llama_index-f1124cf-CVE-2024-3651": {
+  "pkgs": [],
+  "versions": [
+   "v3.3",
+   "v3.2",
+   "v3.1",
+   "v3.0",
+   "v2.10",
+   "v2.9",
+   "v2.8",
+   "v2.7",
+   "v2.6",
+   "v2.5",
+   "v2.4",
+   "v2.3",
+   "v2.2",
+   "v2.1",
+   "v2.0",
+   "v1.1",
+   "v1.0",
+   "v0.9",
+   "v0.8",
+   "v0.7",
+   "v0.6",
+   "v0.5",
+   "v0.4",
+   "v0.3",
+   "v0.2"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.7"
+   },
+   {
+    "introduced": "0.2"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "3.7"
+   },
+   {
+    "introduced": "0.2"
+   }
+  ]
+ },
+ "ruoyi-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "seatunnel-CVE-2021-35517": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:apache:commons_compress:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "1.1"
+     },
+     {
+      "last_affected": "1.20"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.1"
+   },
+   {
+    "last_affected": "1.20"
+   }
+  ]
+ },
+ "seatunnel-CVE-2025-31672": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:poi:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "5.4.0"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "5.4.0"
+   }
+  ]
+ },
+ "seatunnel-commons-compress-1.20": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "range": [
+     {
+      "introduced": "1.3"
+     },
+     {
+      "fixed": "1.26.0"
+     }
+    ],
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:apache:commons_compress:*:*:*:*:*:*:*:*"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.3"
+   },
+   {
+    "fixed": "1.26.0"
+   }
+  ]
+ },
+ "seatunnel-commons-lang3-3.18.0": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "seatunnel-graphql-java-20.0": {
+  "pkgs": [],
+  "versions": [
+   "20.0",
+   "v17.4",
+   "v18.3",
+   "v19.3",
+   "v20.0",
+   "v19.2",
+   "v19.1",
+   "v19.0",
+   "v17.3",
+   "v18.2",
+   "v18.1",
+   "v18.0",
+   "v17.2",
+   "v17.0",
+   "v17.0.0-beta1",
+   "v17.0-beta1",
+   "v16.2",
+   "v16.1",
+   "v16.0",
+   "v15.0",
+   "v9.7",
+   "v14.0",
+   "v13.0",
+   "v12.0",
+   "12.0",
+   "v11.0",
+   "v10.0",
+   "v9.1",
+   "v9.0",
+   "v8.0",
+   "v7.0",
+   "v6.0",
+   "v5.0",
+   "v4.0",
+   "v3.0.0",
+   "v2.4.0",
+   "v2.3.0",
+   "v2.2.0",
+   "v2.1.0",
+   "v2.0.0",
+   "v1.3",
+   "v1.2",
+   "v1.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "17.5"
+   },
+   {
+    "introduced": "18.0"
+   },
+   {
+    "fixed": "18.4"
+   },
+   {
+    "introduced": "19.0"
+   },
+   {
+    "fixed": "19.4"
+   },
+   {
+    "introduced": "20.0"
+   },
+   {
+    "last_affected": "20.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "17.5"
+   },
+   {
+    "introduced": "18.0"
+   },
+   {
+    "fixed": "18.4"
+   },
+   {
+    "introduced": "19.0"
+   },
+   {
+    "fixed": "19.4"
+   },
+   {
+    "introduced": "20.0"
+   },
+   {
+    "last_affected": "20.0"
+   }
+  ]
+ },
+ "sentinel-commons-lang-2.6": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0"
+   },
+   {
+    "fixed": "2.6"
+   },
+   {
+    "introduced": "3.0"
+   },
+   {
+    "fixed": "3.18.0"
+   }
+  ]
+ },
+ "sentinel-jackson-datasource-eureka": {
+  "pkgs": [],
+  "versions": [
+   "jackson-databind-3.1.3",
+   "jackson-databind-2.21.3",
+   "jackson-databind-2.18.7",
+   "jackson-databind-3.1.2",
+   "jackson-databind-3.1.1",
+   "jackson-databind-2.21.2",
+   "jackson-databind-3.1.0",
+   "jackson-databind-2.21.1",
+   "jackson-databind-2.18.6",
+   "jackson-databind-3.1.0-rc1",
+   "jackson-databind-2.21.0",
+   "jackson-databind-2.18.5",
+   "jackson-databind-3.0.1",
+   "jackson-databind-3.0.0",
+   "jackson-databind-2.20.0",
+   "jackson-databind-2.20.0-rc1",
+   "jackson-databind-2.18.4",
+   "jackson-databind-2.19.0",
+   "jackson-databind-2.18.3",
+   "jackson-databind-2.18.2",
+   "jackson-databind-2.18.1",
+   "jackson-databind-2.18.0",
+   "jackson-databind-2.18.0-rc1",
+   "jackson-databind-2.17.0-rc1",
+   "jackson-databind-2.16.0",
+   "jackson-databind-2.16.0-rc1",
+   "jackson-databind-2.15.0",
+   "jackson-databind-2.15.0-rc3",
+   "jackson-databind-2.15.0-rc2",
+   "jackson-databind-2.15.0-rc1",
+   "jackson-databind-2.14.0",
+   "jackson-databind-2.14.0-rc3",
+   "jackson-databind-2.14.0-rc2",
+   "jackson-databind-2.14.0-rc1",
+   "jackson-databind-2.13.0",
+   "jackson-databind-2.13.0-rc2",
+   "jackson-databind-2.13.0-rc1",
+   "jackson-databind-2.12.1",
+   "jackson-databind-2.12.0",
+   "jackson-databind-2.12.0-rc2",
+   "jackson-databind-2.12.0-rc1",
+   "jackson-databind-2.11.0",
+   "jackson-databind-2.11.0.rc1",
+   "jackson-databind-2.10.0",
+   "jackson-databind-2.10.0.pr3",
+   "jackson-databind-2.10.0.pr2",
+   "jackson-databind-2.10.0.pr1",
+   "jackson-databind-2.9.6",
+   "jackson-databind-2.9.5",
+   "jackson-databind-2.9.4",
+   "jackson-databind-2.9.3",
+   "jackson-databind-2.9.1",
+   "jackson-databind-2.9.0",
+   "jackson-databind-2.9.0.pr4",
+   "jackson-databind-2.9.0.pr3",
+   "jackson-databind-2.9.0.pr2",
+   "jackson-databind-2.9.0.pr1",
+   "jackson-databind-2.8.2",
+   "jackson-databind-2.8.1",
+   "jackson-databind-2.8.0",
+   "jackson-databind-2.7.1-1",
+   "jackson-databind-2.7.1",
+   "jackson-databind-2.7.0",
+   "jackson-databind-2.7.0-rc3",
+   "jackson-databind-2.7.0-rc2",
+   "jackson-databind-2.7.0-rc1",
+   "jackson-databind-2.6.1",
+   "jackson-databind-2.6.0",
+   "jackson-databind-2.6.0-rc4",
+   "2.6.0-rc3b",
+   "jackson-databind-2.6.0-rc1",
+   "jackson-databind-2.5.0",
+   "jackson-databind-2.5.0-rc1",
+   "jackson-databind-2.4.1.3",
+   "jackson-databind-2.4.1.2",
+   "jackson-databind-2.4.1.1",
+   "jackson-databind-2.4.1",
+   "jackson-databind-2.4.0",
+   "jackson-databind-2.4.0-rc3",
+   "jackson-databind-2.4.0-rc2",
+   "jackson-databind-2.4.0-rc1",
+   "jackson-databind-2.3.1",
+   "jackson-databind-2.3.0",
+   "jackson-databind-2.3.0-rc1",
+   "jackson-databind-2.2.2",
+   "jackson-databind-2.2.1",
+   "2.2.0c",
+   "jackson-databind-2.2.0",
+   "jackson-databind-2.1.1",
+   "jackson-databind-2.1.0",
+   "jackson-databind-2.0.2",
+   "jackson-databind-2.0.1",
+   "jackson-databind-2.0.0"
+  ],
+  "events": [
+   {
+    "range": [
+     {
+      "introduced": "2.0.0"
+     },
+     {
+      "fixed": "2.18.8"
+     }
+    ],
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:fasterxml:jackson-databind:*:*:*:*:*:*:*:*"
+   },
+   {
+    "cpe": "cpe:2.3:a:fasterxml:jackson-databind:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "2.19.0"
+     },
+     {
+      "fixed": "2.21.4"
+     }
+    ],
+    "source": "CPE_RANGE"
+   },
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:fasterxml:jackson-databind:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "3.0.0"
+     },
+     {
+      "fixed": "3.1.4"
+     }
+    ]
+   },
+   {
+    "source": "REFERENCES_COMMIT",
+    "range": [
+     {
+      "fixed": "1f5a1037b1e9e05920e755cb35f198bcd46667e4"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0.0"
+   },
+   {
+    "fixed": "2.18.8"
+   },
+   {
+    "introduced": "2.19.0"
+   },
+   {
+    "fixed": "2.21.4"
+   },
+   {
+    "introduced": "3.0.0"
+   },
+   {
+    "fixed": "3.1.4"
+   },
+   {
+    "fixed": "1f5a1037b1e9e05920e755cb35f198bcd46667e4"
+   }
+  ]
+ },
+ "sentinel-jackson-zuul-gateway": {
+  "pkgs": [],
+  "versions": [
+   "jackson-databind-2.13.4",
+   "jackson-databind-2.12.7",
+   "jackson-databind-2.13.3",
+   "jackson-databind-2.13.2.2",
+   "jackson-databind-2.12.6.1",
+   "jackson-databind-2.13.2.1",
+   "jackson-databind-2.13.2",
+   "jackson-databind-2.13.1",
+   "jackson-databind-2.12.6",
+   "jackson-databind-2.13.0",
+   "jackson-databind-2.12.5",
+   "jackson-databind-2.12.4",
+   "jackson-databind-2.12.3",
+   "jackson-databind-2.12.2",
+   "jackson-databind-2.12.1",
+   "jackson-databind-2.12.0",
+   "jackson-databind-2.12.0-rc2",
+   "jackson-databind-2.12.0-rc1",
+   "jackson-databind-2.11.0",
+   "jackson-databind-2.11.0.rc1",
+   "jackson-databind-2.10.0",
+   "jackson-databind-2.10.0.pr3",
+   "jackson-databind-2.10.0.pr2",
+   "jackson-databind-2.10.0.pr1",
+   "jackson-databind-2.9.6",
+   "jackson-databind-2.9.5",
+   "jackson-databind-2.9.4",
+   "jackson-databind-2.9.3",
+   "jackson-databind-2.9.1",
+   "jackson-databind-2.9.0",
+   "jackson-databind-2.9.0.pr4",
+   "jackson-databind-2.9.0.pr3",
+   "jackson-databind-2.9.0.pr2",
+   "jackson-databind-2.9.0.pr1",
+   "jackson-databind-2.8.2",
+   "jackson-databind-2.8.1",
+   "jackson-databind-2.8.0",
+   "jackson-databind-2.7.1-1",
+   "jackson-databind-2.7.1",
+   "jackson-databind-2.7.0",
+   "jackson-databind-2.7.0-rc3",
+   "jackson-databind-2.7.0-rc2",
+   "jackson-databind-2.7.0-rc1",
+   "jackson-databind-2.6.1",
+   "jackson-databind-2.6.0",
+   "jackson-databind-2.6.0-rc4",
+   "2.6.0-rc3b",
+   "jackson-databind-2.6.0-rc1",
+   "jackson-databind-2.5.0",
+   "jackson-databind-2.5.0-rc1",
+   "jackson-databind-2.4.1.3",
+   "jackson-databind-2.4.1.2",
+   "jackson-databind-2.4.1.1",
+   "jackson-databind-2.4.1",
+   "jackson-databind-2.4.0",
+   "jackson-databind-2.4.0-rc3",
+   "jackson-databind-2.4.0-rc2",
+   "jackson-databind-2.4.0-rc1",
+   "jackson-databind-2.3.1",
+   "jackson-databind-2.3.0",
+   "jackson-databind-2.3.0-rc1",
+   "jackson-databind-2.2.2",
+   "jackson-databind-2.2.1",
+   "2.2.0c",
+   "jackson-databind-2.2.0",
+   "jackson-databind-2.1.1",
+   "jackson-databind-2.1.0",
+   "jackson-databind-2.0.2",
+   "jackson-databind-2.0.1",
+   "jackson-databind-2.0.0",
+   "jackson-databind-2.0.0-RC3",
+   "jackson-databind-2.0.0-RC2",
+   "jackson-databind-2.0.0-RC1"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.12.7.1"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.13.4.1"
+   },
+   {
+    "fixed": "2.13.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.12.7.1"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.13.4.1"
+   },
+   {
+    "fixed": "2.13.3"
+   }
+  ]
+ },
+ "sentinel-log4j-1.2.17": {
+  "pkgs": [],
+  "versions": [
+   "release-4.14.2",
+   "release-4.14.1",
+   "release-4.14.0"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.14.3"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.14.3"
+   }
+  ]
+ },
+ "sentinel-logback-1.2.3": {
+  "pkgs": [],
+  "versions": [
+   "v_1.3.11",
+   "v_1.4.11",
+   "v_1.3.10",
+   "v_1.4.10",
+   "v_1.3.9",
+   "v_1.4.9",
+   "v_1.4.8",
+   "v_1.3.8",
+   "v_1.3.7",
+   "v_1.4.7",
+   "v_1.2.12",
+   "v_1.3.6",
+   "v_1.4.6",
+   "v_1.3.5",
+   "v_1.4.5",
+   "v_1.3.4",
+   "v_1.4.4",
+   "v_1.3.3",
+   "v_1.4.3",
+   "v1.3.2",
+   "v1.4.2",
+   "possible_mvn_issue",
+   "v_1.3.1",
+   "v_1.4.1",
+   "v_1.4.0",
+   "v_1.3.0",
+   "v_1.2.11",
+   "v_1.2.10",
+   "v_1.2.9",
+   "v_1.2.8",
+   "v_1.2.7",
+   "v_1.2.6",
+   "v_1.2.5",
+   "v_1.2.4",
+   "v_1.2.3",
+   "v_1.2.2",
+   "v_1.2.1",
+   "v_1.2.0"
+  ],
+  "events": [
+   {
+    "introduced": "1.2.0"
+   },
+   {
+    "fixed": "1.2.13"
+   },
+   {
+    "introduced": "1.3.0"
+   },
+   {
+    "fixed": "1.3.12"
+   },
+   {
+    "introduced": "1.4.0"
+   },
+   {
+    "fixed": "1.4.12"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "1.2.0"
+   },
+   {
+    "fixed": "1.2.13"
+   },
+   {
+    "introduced": "1.3.0"
+   },
+   {
+    "fixed": "1.3.12"
+   },
+   {
+    "introduced": "1.4.0"
+   },
+   {
+    "fixed": "1.4.12"
+   }
+  ]
+ },
+ "sentinel-netty-4.1.31": {
+  "pkgs": [],
+  "versions": [
+   "netty-4.1.107.Final",
+   "netty-4.1.106.Final",
+   "netty-4.1.105.Final",
+   "netty-4.1.104.Final",
+   "netty-4.1.103.Final",
+   "netty-4.1.102.Final",
+   "netty-4.1.101.Final",
+   "netty-4.1.100.Final",
+   "netty-4.1.99.Final",
+   "netty-4.1.98.Final",
+   "netty-4.1.97.Final",
+   "netty-4.1.96.Final",
+   "netty-4.1.95.Final",
+   "netty-4.1.94.Final",
+   "netty-4.1.93.Final",
+   "netty-4.1.92.Final",
+   "netty-4.1.91.Final",
+   "netty-4.1.90.Final",
+   "netty-4.1.89.Final",
+   "netty-4.1.88.Final",
+   "netty-4.1.87.Final",
+   "netty-4.1.86.Final",
+   "netty-4.1.85.Final",
+   "netty-4.1.84.Final",
+   "netty-4.1.83.Final",
+   "netty-4.1.82.Final",
+   "netty-4.1.81.Final",
+   "netty-4.1.80.Final",
+   "netty-4.1.79.Final",
+   "netty-4.1.78.Final",
+   "netty-4.1.77.Final",
+   "netty-4.1.76.Final",
+   "netty-4.1.75.Final",
+   "netty-4.1.74.Final",
+   "netty-4.1.73.Final",
+   "netty-4.1.72.Final",
+   "netty-4.1.71.Final",
+   "netty-4.1.70.Final",
+   "netty-4.1.69.Final",
+   "netty-4.1.68.Final",
+   "netty-4.1.67.Final",
+   "netty-4.1.66.Final",
+   "netty-4.1.65.Final",
+   "netty-4.1.64.Final",
+   "netty-4.1.63.Final",
+   "netty-4.1.62.Final",
+   "netty-4.1.61.Final",
+   "netty-4.1.60.Final",
+   "netty-4.1.59.Final",
+   "netty-4.1.58.Final",
+   "netty-4.1.57.Final",
+   "netty-4.1.56.Final",
+   "netty-4.1.55.Final",
+   "netty-4.1.54.Final",
+   "netty-4.1.53.Final",
+   "netty-4.1.52.Final",
+   "netty-4.1.51.Final",
+   "netty-4.1.50.Final",
+   "netty-4.1.49.Final",
+   "netty-4.1.48.Final",
+   "netty-4.1.47.Final",
+   "netty-4.1.46.Final",
+   "netty-4.1.45.Final",
+   "netty-4.1.44.Final",
+   "netty-4.1.43.Final",
+   "netty-4.1.42.Final",
+   "netty-4.1.41.Final",
+   "netty-4.1.40.Final",
+   "netty-4.1.39.Final",
+   "netty-4.1.38.Final",
+   "netty-4.1.37.Final",
+   "netty-4.1.36.Final",
+   "netty-4.1.35.Final",
+   "netty-4.1.34.Final",
+   "netty-4.1.33.Final",
+   "netty-4.1.32.Final",
+   "netty-4.1.31.Final",
+   "netty-4.1.30.Final",
+   "netty-4.1.29.Final",
+   "netty-4.1.28.Final",
+   "netty-4.1.27.Final",
+   "netty-4.1.26.Final",
+   "netty-4.1.25.Final",
+   "netty-4.1.24.Final",
+   "netty-4.1.23.Final",
+   "netty-4.1.22.Final",
+   "netty-4.1.21.Final",
+   "netty-4.1.20.Final",
+   "netty-4.1.19.Final",
+   "netty-4.1.18.Final",
+   "netty-4.1.17.Final",
+   "netty-4.1.16.Final",
+   "netty-4.1.15.Final",
+   "netty-4.1.14.Final",
+   "netty-4.1.13.Final",
+   "netty-4.1.12.Final",
+   "netty-4.1.11.Final",
+   "netty-4.1.10.Final",
+   "netty-4.1.9.Final",
+   "netty-4.1.8.Final",
+   "netty-4.1.7.Final",
+   "netty-4.1.6.Final",
+   "netty-4.1.5.Final",
+   "netty-4.1.4.Final",
+   "netty-4.1.3.Final",
+   "netty-4.1.2.Final",
+   "netty-4.1.1.Final",
+   "netty-4.1.0.Final",
+   "netty-4.1.0.CR7",
+   "netty-4.1.0.CR6",
+   "netty-4.1.0.CR5",
+   "netty-4.1.0.CR4",
+   "netty-4.1.0.CR3",
+   "netty-4.1.0.CR2",
+   "netty-4.1.0.CR1",
+   "netty-4.1.0.Beta8",
+   "netty-4.1.0.Beta7",
+   "netty-4.1.0.Beta6",
+   "netty-4.1.0.Beta5",
+   "netty-4.1.0.Beta4",
+   "netty-4.1.0.Beta3",
+   "netty-4.1.0.Beta2",
+   "netty-4.1.0.Beta1",
+   "netty-4.0.15.Final",
+   "netty-4.0.14.Final",
+   "netty-4.0.14.Beta1",
+   "netty-4.0.13.Final",
+   "netty-4.0.12.Final",
+   "netty-4.0.11.Final",
+   "netty-4.0.10.Final",
+   "netty-4.0.8.Final",
+   "netty-4.0.7.Final",
+   "netty-4.0.6.Final",
+   "netty-4.0.5.Final",
+   "netty-4.0.4.Final",
+   "netty-4.0.3.Final",
+   "netty-4.0.2.Final",
+   "netty-4.0.1.Final",
+   "netty-4.0.0.Final",
+   "netty-4.0.0.CR9",
+   "netty-4.0.0.CR8",
+   "netty-4.0.0.CR7",
+   "netty-4.0.0.CR5",
+   "netty-4.0.0.CR4",
+   "netty-4.0.0.CR3",
+   "netty-4.0.0.CR2",
+   "netty-4.0.0.CR1",
+   "netty-4.0.0.Beta3",
+   "netty-4.0.0.Beta2",
+   "netty-4.0.0.Beta1",
+   "netty-4.0.0.Alpha8",
+   "netty-4.0.0.Alpha7",
+   "netty-4.0.0.Alpha6",
+   "netty-4.0.0.Alpha5",
+   "netty-4.0.0.Alpha4",
+   "netty-4.0.0.Alpha3",
+   "netty-4.0.0.Alpha2",
+   "netty-4.0.0.Alpha1"
+  ],
+  "events": [
+   {
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:netty:netty:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "4.1.108"
+     }
+    ]
+   },
+   {
+    "source": "REFERENCES_COMMIT",
+    "range": [
+     {
+      "fixed": "0d0c6ed782d13d423586ad0c71737b2c7d02058c"
+     }
+    ]
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "4.1.108"
+   },
+   {
+    "fixed": "0d0c6ed782d13d423586ad0c71737b2c7d02058c"
+   }
+  ]
+ },
+ "sentinel-snakeyaml-1.32": {
+  "pkgs": [],
+  "versions": [
+   "snakeyaml-1.33",
+   "snakeyaml-1.32",
+   "snakeyaml-1.30",
+   "snakeyaml-1.27",
+   "snakeyaml-1.26",
+   "snakeyaml-1.25",
+   "snakeyaml-1.24",
+   "snakeyaml-1.23",
+   "snakeyaml-1.22",
+   "snakeyaml-1.21",
+   "snakeyaml-1.20",
+   "snakeyaml-1.19",
+   "v1.18",
+   "v1.17",
+   "v1.16",
+   "v1.15",
+   "v1.13",
+   "v1.12",
+   "v1.11",
+   "v1.10",
+   "v1.9",
+   "v1.8",
+   "v1.7",
+   "v1.7rc1",
+   "v1.6",
+   "1.6rc2",
+   "v1.6rc1",
+   "v1.5",
+   "v1.5rc1",
+   "v1.4rc1",
+   "v1.3",
+   "v1.2",
+   "v1.1"
+  ],
+  "events": [
+   {
+    "cpe": "cpe:2.3:a:snakeyaml_project:snakeyaml:*:*:*:*:*:*:*:*",
+    "range": [
+     {
+      "introduced": "0"
+     },
+     {
+      "fixed": "2.0"
+     }
+    ],
+    "source": "CPE_RANGE"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.0"
+   }
+  ]
+ },
+ "sentinel-spring-expression-5.2.24": {
+  "pkgs": [],
+  "versions": [],
+  "events": [
+   {
+    "range": [
+     {
+      "introduced": "5.3.0"
+     },
+     {
+      "fixed": "5.3.39"
+     }
+    ],
+    "source": "CPE_RANGE",
+    "cpe": "cpe:2.3:a:vmware:spring_framework:*:*:*:*:*:*:*:*"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "5.3.0"
+   },
+   {
+    "fixed": "5.3.39"
+   }
+  ]
+ },
+ "spring-projects-spring-boot-1fecd4b-CVE-2021-44228": {
+  "pkgs": [],
+  "versions": [
+   "2.0-NA",
+   "rel/2.3",
+   "log4j-2.3",
+   "rel/2.12.1",
+   "log4j-2.12.1-rc1",
+   "log4j-2.12.1",
+   "log4j-2.15.0-rc1",
+   "rel/2.14.1",
+   "log4j-2.14.1-rc1",
+   "rel/2.14.0",
+   "log4j-2.14.0-rc1",
+   "rel/2.13.3",
+   "log4j-2.13.3-rc1",
+   "log4j-2.13.3",
+   "rel/2.13.2",
+   "log4j-2.13.2-rc1",
+   "log4j-2.13.2",
+   "rel/2.13.1",
+   "log4j-2.13.1-rc2",
+   "log4j-2.13.1",
+   "log4j-2.13.1-rc1",
+   "rel/2.13.0",
+   "log4j-2.13.0-rc2",
+   "log4j-2.12.0-rc2",
+   "rel/2.12.0",
+   "log4j-2.12.0-rc1",
+   "log4j-2.12.0",
+   "rel/2.11.2",
+   "log4j-2.11.2-rc3",
+   "log4j-2.11.2",
+   "log4j-2.11.2-rc2",
+   "log4j-2.11.2-rc1",
+   "rel/2.11.1",
+   "log4j-2.11.1-rc1",
+   "log4j-2.11.1",
+   "rel/2.11.0",
+   "log4j-2.11.0-rc1",
+   "log4j-2.11.0",
+   "rel/2.10.0",
+   "log4j-2.10.0",
+   "log4j-2.10-rc1",
+   "log4j-2.9.1-rc1",
+   "rel/2.9.0",
+   "log4j-2.9.0",
+   "log4j-2.9-rc1",
+   "rel/2.8.1",
+   "log4j-2.8.1-rc1",
+   "log4j-2.8.1",
+   "rel/2.8",
+   "log4j-2.8-rc1",
+   "log4j-2.8",
+   "rel/2.7",
+   "log4j-2.7-rc2",
+   "log4j-2.7",
+   "log4j-2.7-rc1",
+   "rel/2.5",
+   "log4j-2.5-rc1",
+   "log4j-2.5",
+   "rel/2.4.1",
+   "log4j-2.4.1",
+   "rel/2.4",
+   "log4j-2.4",
+   "rel/2.1",
+   "log4j-2.1",
+   "log4j-2.1-rc3",
+   "log4j-2.1-rc2",
+   "rel/2.0",
+   "log4j-2.0"
+  ],
+  "events": [
+   {
+    "introduced": "2.0.1"
+   },
+   {
+    "fixed": "2.3.1"
+   },
+   {
+    "introduced": "2.4.0"
+   },
+   {
+    "fixed": "2.12.2"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.15.0"
+   },
+   {
+    "introduced": "2.0-NA"
+   },
+   {
+    "last_affected": "2.0-NA"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "2.0.1"
+   },
+   {
+    "fixed": "2.3.1"
+   },
+   {
+    "introduced": "2.4.0"
+   },
+   {
+    "fixed": "2.12.2"
+   },
+   {
+    "introduced": "2.13.0"
+   },
+   {
+    "fixed": "2.15.0"
+   },
+   {
+    "introduced": "2.0-NA"
+   },
+   {
+    "last_affected": "2.0-NA"
+   }
+  ]
+ },
+ "surveyking-CVE-2023-4639": {
+  "pkgs": [
+   "undertow"
+  ],
+  "versions": [
+   "1.3.11-1",
+   "1.3.16-1",
+   "1.3.19-1",
+   "1.3.21-1",
+   "1.3.23-1",
+   "1.3.4-1",
+   "1.3.5-1",
+   "1.3.7-1",
+   "1.4.0-1",
+   "1.4.1-1",
+   "1.4.18-1",
+   "1.4.20-1",
+   "1.4.21-1",
+   "1.4.21-2",
+   "1.4.22-1",
+   "1.4.23-1",
+   "1.4.23-2",
+   "1.4.23-3",
+   "1.4.25-1",
+   "1.4.25-2",
+   "1.4.3-1",
+   "1.4.4-1",
+   "1.4.6-1",
+   "1.4.7-1",
+   "1.4.8-1",
+   "2.0.23-1",
+   "2.0.25-1",
+   "2.0.26-1",
+   "2.0.27-1",
+   "2.0.28-1",
+   "2.0.29-1",
+   "2.0.30-1",
+   "2.1.0-1",
+   "2.1.1-1",
+   "2.1.3-1",
+   "2.2.0-1",
+   "2.2.10-1",
+   "2.2.12-1",
+   "2.2.13-1",
+   "2.2.14-1",
+   "2.2.16-1",
+   "2.2.17-1",
+   "2.2.18-1",
+   "2.2.19-1",
+   "2.2.2-1",
+   "2.2.20-1",
+   "2.2.21-1",
+   "2.2.3-1",
+   "2.2.4-1",
+   "2.2.5-1",
+   "2.2.8-1",
+   "2.3.8-1",
+   "2.3.8-2"
+  ],
+  "events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.3.18-1"
+   }
+  ],
+  "has_osv": true,
+  "flat_events": [
+   {
+    "introduced": "0"
+   },
+   {
+    "fixed": "2.3.18-1"
+   }
+  ]
+ }
+}

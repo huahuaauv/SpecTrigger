@@ -1,0 +1,102 @@
+{
+ "task": "seatunnel-commons-compress-1.20",
+ "cve": "CVE-2024-25710",
+ "verdict": "exploitable",
+ "driver": "",
+ "suspend_bucket": "",
+ "files_seen": 5245,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.20; entry range and osv-events agree",
+   "text": "项目解析到的 commons-compress 版本落在受影响区间内。",
+   "quote": "from 1.3 through 1.25.0",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:23 import org.apache.commons.compress.archivers.dump.DumpArchiveInputStream;",
+   "text": "项目源码中存在对 DumpArchiveInputStream 的引用或调用。",
+   "quote": "corrupted DUMP file",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:49 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;",
+   "text": "项目源码中存在对 ArchiveStreamFactory 或 ArchiveInputStream 的引用或调用。",
+   "quote": "Apache Commons Compress",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:452 while ((entry = zis.getNextEntry()) != null) {",
+   "text": "项目源码中存在对 getNextDumpEntry 或 getNextEntry 的引用或调用。",
+   "quote": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "5 hit(s); first seatunnel-core/seatunnel-core-starter/src/main/java/org/apache/seatunnel/core/starter/utils/CompressionUtils.java:21 import org.apache.commons.compress.archivers.ArchiveStreamFactory;",
+   "text": "项目源码中存在把归档数据交给 DumpArchiveInputStream（或经 ArchiveStreamFactory / DumpArchiveUtil 走到 DUMP 解析路径）的调用点或引用。",
+   "quote": "an infinite loop for a corrupted DUMP file",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no class matches, open enumeration",
+   "text": "项目运行时 classpath 上的 commons-compress 制品内确实存在 org.apache.commons.compress.archivers.dump.DumpArchiveInputStream 这个类（未被裁剪或改写）。",
+   "quote": "corrupted DUMP file",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first seatunnel-connectors-v2/connector-file/connector-file-base/src/main/java/org/apache/seatunnel/connectors/seatunnel/file/source/reader/AbstractReadStrategy.java:452 while ((entry = zis.getNextEntry()) != null) {",
+   "text": "项目源码中存在对 getNextDumpEntry 或 getNextEntry 的引用或调用。",
+   "quote": "Loop with Unreachable Exit Condition ('Infinite Loop')",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no class matches, open enumeration",
+   "text": "项目运行时 classpath 上的 commons-compress 制品内确实存在 org.apache.commons.compress.archivers.dump.DumpArchiveInputStream 这个类（未被裁剪或改写）。",
+   "quote": "corrupted DUMP file",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

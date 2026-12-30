@@ -1,0 +1,177 @@
+{
+ "task": "sentinel-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在受影响区间 [2.0, 2.6] 内（2.6 为最后受影响版本）。",
+   "upstream_quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "commons-lang:commons-lang",
+    "enumerates": "项目所有构建文件与依赖锁定文件中该 artifact 的解析版本",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在受影响区间 [3.0, 3.18.0) 内。",
+   "upstream_quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.commons:commons-lang3",
+    "enumerates": "项目所有构建文件与依赖锁定文件中该 artifact 的解析版本",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在对 ClassUtils.getClass 的调用点。",
+   "upstream_quote": "ClassUtils.getClass(...)",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\.getClass\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目中所有 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目调用 ClassUtils.getClass 时传入的第一个实参不是字符串字面量（即非常量表达式）。",
+   "upstream_quote": "StackOverflowError on very long inputs",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\.getClass\\s*\\(\\s*[^\"']",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目中所有 .java 源文件中 ClassUtils.getClass 的调用点",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": false,
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点",
+   "upstream_quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "ClassUtils\\.getClass",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目所有 .java 源码文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 97.2,
+   "usage": {
+    "completion_tokens": 10437,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9628,
+     "text_tokens": 808
+    },
+    "prompt_tokens": 1603,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "text_tokens": 1603
+    },
+    "total_tokens": 12040
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 ClassUtils.getClass 接收到足够长的类名字符串，以触发不受控递归并抛出 StackOverflowError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"commons-lang\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 commons-lang:commons-lang 版本落在受影响区间 [2.0, 2.6] 内（2.6 为最后受影响版本）。\",\n      \"upstream_quote\": \"commons-lang:commons-lang 2.0 to 2.6\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"commons-lang:commons-lang\",\n        \"enumerates\": \"项目所有构建文件与依赖锁定文件中该 artifact 的解析版本\",\n        \"closed_enumeration\": false\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.apache.com",
+   "shape": "攻击者必须让上游库的 ClassUtils.getClass 接收到足够长的类名字符串，以触发不受控递归并抛出 StackOverflowError。",
+   "attacker_position": "unknown"
+  },
+  {
+   "k": 1,
+   "secs": 97.6,
+   "usage": {
+    "completion_tokens": 10234,
+    "completion_tokens_details": {
+     "reasoning_tokens": 9572,
+     "text_tokens": 661
+    },
+    "prompt_tokens": 1603,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1603
+    },
+    "total_tokens": 11837
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 ClassUtils.getClass(...) 接收到足够长的输入字符串，从而触发不受控递归并抛出 StackOverflowError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"commons-lang\",\n    \"symbols\": [\"ClassUtils.getClass\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 commons-lang:commons-lang 版本落在 2.0 到 2.6 之间（含 2.6）\",\n      \"upstream_quote\": \"commons-lang:commons-lang 2.0 to 2.6\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"commons-lang:commons-lang\",\n        \"enumerates\": \"\",\n        \"closed_enumeration\": false\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.apache",
+   "shape": "攻击者必须让上游库的 ClassUtils.getClass(...) 接收到足够长的输入字符串，从而触发不受控递归并抛出 StackOverflowError。",
+   "attacker_position": "unknown"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 10437,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9628,
+    "text_tokens": 808
+   },
+   "prompt_tokens": 1603,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "text_tokens": 1603
+   },
+   "total_tokens": 12040
+  },
+  {
+   "completion_tokens": 10234,
+   "completion_tokens_details": {
+    "reasoning_tokens": 9572,
+    "text_tokens": 661
+   },
+   "prompt_tokens": 1603,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1603
+   },
+   "total_tokens": 11837
+  }
+ ]
+}

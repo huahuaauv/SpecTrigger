@@ -1,0 +1,308 @@
+{
+ "PowerJob-CVE-2022-21724": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 4,
+  "kept": 4
+ },
+ "alibaba-nacos-20caf99-CVE-2025-55752": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "apache-dubbo-1d1bb26-CVE-2023-6378": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 5,
+  "kept": 5
+ },
+ "apache-flink-0630952-CVE-2022-42003": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 5,
+  "kept": 5
+ },
+ "apache-flink-46cbe8b-CVE-2025-12183": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "apache-flink-46cbe8b-CVE-2025-66566": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "apache-hadoop-3bf43b4-CVE-2024-47535": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "apache-hadoop-5b1346f-CVE-2024-23944": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 15,
+  "kept": 15
+ },
+ "apache-hadoop-c528566-CVE-2025-14763": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 41,
+  "kept": 41
+ },
+ "apache-hadoop-ff451f5-CVE-2025-66566": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "apache-pulsar-137df29-CVE-2024-51504": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 25,
+  "kept": 25
+ },
+ "apache-pulsar-5e6e6ce-CVE-2023-2976": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 9,
+  "kept": 9
+ },
+ "dubbo-qos-netty-4.1.25": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 10,
+  "kept": 10
+ },
+ "easyexcel-CVE-2025-31672": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 14,
+  "kept": 14
+ },
+ "eladmin-freemarker-2.3.32": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "jackrabbit-oak-CVE-2025-66516": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "jeecg-CVE-2025-31672": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 14,
+  "kept": 14
+ },
+ "jeecg-commons-fileupload-1.5": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 4,
+  "kept": 4
+ },
+ "jeecg-commons-lang-2.6": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "jeecg-freemarker-2.3.34": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "jeecgboot-CVE-2026-75140": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "keycloak-keycloak-731414e-CVE-2019-17571": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "kylin-commons-lang-2.6": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "kylin-freemarker-2.3.31": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "kylin-log4j-core-2.18.0": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 4,
+  "kept": 4
+ },
+ "kylin-snakeyaml-1.32": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "linkis-CVE-2025-31672": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 14,
+  "kept": 14
+ },
+ "mall-CVE-2026-89407": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "mall-swarm-CVE-2026-89407": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "manifoldcf-CVE-2025-66516": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "nacos-commons-lang-2.6": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "nacos-snakeyaml-1.23": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "prestodb-presto-8136f7c-CVE-2024-47535": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "quarkusio-quarkus-34accfc-CVE-2023-28867": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 15,
+  "kept": 15
+ },
+ "quarkusio-quarkus-5c7a469-CVE-2024-1300": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 17,
+  "kept": 17
+ },
+ "quarkusio-quarkus-8280c53-CVE-2022-21724": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 4,
+  "kept": 4
+ },
+ "quarkusio-quarkus-f4a1bce-CVE-2021-20218": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 36,
+  "kept": 36
+ },
+ "redisson-redisson-47f6a39-CVE-2020-25638": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 14,
+  "kept": 14
+ },
+ "ruoyi-CVE-2025-31672": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 14,
+  "kept": 14
+ },
+ "seatunnel-CVE-2021-35517": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "seatunnel-CVE-2025-31672": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 12,
+  "kept": 12
+ },
+ "seatunnel-commons-compress-1.20": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "seatunnel-commons-lang3-3.18.0": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "seatunnel-graphql-java-20.0": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 6,
+  "kept": 6
+ },
+ "sentinel-commons-lang-2.6": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "sentinel-jackson-datasource-eureka": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 5,
+  "kept": 5
+ },
+ "sentinel-jackson-zuul-gateway": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 5,
+  "kept": 5
+ },
+ "sentinel-logback-1.2.3": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "sentinel-netty-4.1.31": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 10,
+  "kept": 10
+ },
+ "sentinel-snakeyaml-1.32": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 3,
+  "kept": 3
+ },
+ "sentinel-spring-expression-5.2.24": {
+  "status": "ok",
+  "mode": "offline",
+  "n_jars": 5,
+  "kept": 5
+ }
+}

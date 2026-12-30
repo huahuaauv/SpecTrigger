@@ -1,0 +1,102 @@
+{
+ "task": "kylin-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "verdict": "not_exploitable",
+ "driver": "c3",
+ "suspend_bucket": "",
+ "files_seen": 4576,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.12.0; osv-events only",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在 >= 3.0 且 < 3.18.0 区间内",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.12.0; osv-events only",
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在 >= 2.0 且 <= 2.6 区间内",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目自身的 .java 源码目录与多模块子模块源码目录",
+   "text": "项目自身源码中存在把字符串交给 ClassUtils.getClass(...) 处理的调用点",
+   "quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "satisfied",
+   "evidence": "class com.google.errorprone.annotations.CanIgnoreReturnValue present in jar",
+   "text": "解析到的 org.apache.commons:commons-lang3 构件 jar 内存在 org.apache.commons.lang3.ClassUtils 类",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 所有 .java 源文件中的方法调用表达式",
+   "text": "被测代码的源码中存在调用 ClassUtils.getClass(...) 的方法调用表达式",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 所有 .java 源文件中的异常捕获块",
+   "text": "被测代码的源码中不存在捕获 StackOverflowError 的 try/catch 处理逻辑",
+   "quote": "Because an Error is usually not handled by applications and libraries, a StackOverflowError could cause an application to stop.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "satisfied",
+   "evidence": "class com.google.errorprone.annotations.CanIgnoreReturnValue present in jar",
+   "text": "解析到的 org.apache.commons:commons-lang3 构件 jar 内存在 org.apache.commons.lang3.ClassUtils 类",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 所有 .java 源文件中的异常捕获块",
+   "text": "被测代码的源码中不存在捕获 StackOverflowError 的 try/catch 处理逻辑",
+   "quote": "Because an Error is usually not handled by applications and libraries, a StackOverflowError could cause an application to stop.",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

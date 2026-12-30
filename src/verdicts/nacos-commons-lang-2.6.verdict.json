@@ -1,0 +1,143 @@
+{
+ "task": "nacos-commons-lang-2.6",
+ "cve": "CVE-2025-48924",
+ "verdict": "not_exploitable",
+ "driver": "c3",
+ "suspend_bucket": "",
+ "files_seen": 994,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.4,2.6; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 commons-lang:commons-lang 版本在 2.0（含）至 2.6（含）区间内。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.4; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本在 3.0（含）至 3.18.0（不含）区间内。",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源码文件",
+   "text": "项目源码中存在 ClassUtils.getClass 的调用或静态导入。",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源码文件",
+   "text": "项目源码中没有出现 StackOverflowError 的捕获或显式处理。",
+   "quote": "StackOverflowError could cause an application to stop",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.4,2.6; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在 2.0 至 2.6（含）区间内",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.4; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在 3.0（含）至 3.18.0（不含）之间",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件中的调用点与引用点",
+   "text": "项目源码中存在调用 ClassUtils.getClass(...) 的位置",
+   "quote": "The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "8 code hit(s); first client/src/main/java/com/alibaba/nacos/client/naming/net/HttpClient.java:196 if (sb.length() > 0) {",
+   "text": "项目源码中不存在对字符串长度做上限比较的保护语句",
+   "quote": "ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 8
+   }
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c2",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "resolves to 3.4; sources disagree (entry range says clear, osv-events says affected) -> not comparable",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本在 3.0（含）至 3.18.0（不含）区间内。",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源码文件",
+   "text": "项目源码中没有出现 StackOverflowError 的捕获或显式处理。",
+   "quote": "StackOverflowError could cause an application to stop",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "8 code hit(s); first client/src/main/java/com/alibaba/nacos/client/naming/net/HttpClient.java:196 if (sb.length() > 0) {",
+   "text": "项目源码中不存在对字符串长度做上限比较的保护语句",
+   "quote": "ClassUtils.getClass(...) can throw a StackOverflowError on very long inputs",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 8
+   }
+  }
+ ],
+ "label": null
+}

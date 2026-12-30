@@ -1,0 +1,69 @@
+{
+ "task": "sentinel-jackson-zuul-gateway",
+ "cve": "CVE-2022-42003",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 2.13.2.1; osv-events only",
+   "text": "项目解析到的 com.fasterxml.jackson.core:jackson-databind 版本落在 2.4.0-rc1 至 2.13.x（不含 2.13.4.2）这一段受影响的版本区间内。",
+   "quote": "2.4.0-rc1 until 2.12.7.1 and in 2.13.x before 2.13.4.2",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt,.scala,.xml,.properties,.yml,.yaml; enumerated: 项目源码树与配置文件中出现的 UNWRAP_SINGLE_VALUE_ARRAYS 字样",
+   "text": "项目源码或配置中存在开启 UNWRAP_SINGLE_VALUE_ARRAYS 这一反序列化特性的设置（对 ObjectMapper/JsonMapper 启用该 DeserializationFeature）。",
+   "quote": "when the UNWRAP_SINGLE_VALUE_ARRAYS feature is enabled",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java,.kt,.scala; enumerated: 项目源码中所有引用 jackson-databind 反序列化入口的调用点",
+   "text": "项目代码中存在把 JSON 交给 jackson-databind 反序列化的调用点（ObjectMapper/JsonMapper/ObjectReader 的 readValue 等方法），使得基本类型目标值会经由 primitive value deserializers 处理。",
+   "quote": "primitive value deserializers",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.scala,.xml,.properties,.yml,.yaml; enumerated: 项目源码与配置文件中出现的嵌套深度限制相关设置",
+   "text": "项目在把待解析 JSON 交给 jackson-databind 之前没有对嵌套深度或数组包裹层数做限制（例如未设置 StreamReadConstraints/maxNestingDepth 之类的深度上限）。",
+   "quote": "a lack of a check in primitive value deserializers to avoid deep wrapper array nesting",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.kt,.scala,.xml,.properties,.yml,.yaml; enumerated: 项目源码与配置文件中出现的嵌套深度限制相关设置",
+   "text": "项目在把待解析 JSON 交给 jackson-databind 之前没有对嵌套深度或数组包裹层数做限制（例如未设置 StreamReadConstraints/maxNestingDepth 之类的深度上限）。",
+   "quote": "a lack of a check in primitive value deserializers to avoid deep wrapper array nesting",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

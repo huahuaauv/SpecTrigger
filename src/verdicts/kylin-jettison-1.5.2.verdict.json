@@ -1,0 +1,162 @@
+{
+ "task": "kylin-jettison-1.5.2",
+ "cve": "CVE-2023-1436",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 4576,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.5.2; entry range and osv-events agree",
+   "text": "项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4（即落在受影响区间内）。",
+   "quote": "org.codehaus.jettison:jettison",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中 JSONArray 构造调用",
+   "text": "项目源码中存在把集合对象作为实参传给该库 JSONArray 构造器的调用点（形如 new JSONArray(...)）。",
+   "quote": "constructing a JSONArray from a Collection",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中该库 JSON 类型的构造调用",
+   "text": "项目源码中存在由外部 JSON 内容驱动该库 JSON 类型构造的调用点（形如 new JSONObject(...) 或 new JSONArray(...)）。",
+   "quote": "creating a crafted JSONArray",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "7 code hit(s); first src/core-metadata/src/main/java/org/apache/kylin/metadata/querymeta/TableMeta.java:39 protected String SELF_REFERENCING_COL_NAME;",
+   "text": "项目源码中不存在对集合自引用/循环结构的检测或递归深度上限控制（无 circular、cycle、selfRef、depthLimit、maxDepth 之类标识符）。",
+   "quote": "a self-reference in one of its elements",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 5,
+    "code_hits": 7
+   }
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.5.2; entry range and osv-events agree",
+   "text": "项目依赖解析得到的 org.codehaus.jettison:jettison 版本低于 1.5.4，落在受影响区间内。",
+   "quote": "1.5.2 is inside [0, 1.5.4)",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目中所有 .java 源文件",
+   "text": "项目源码里存在把集合或变量交给 Jettison JSONArray 构造函数创建 JSON 数组的调用点。",
+   "quote": "constructing a JSONArray from a Collection",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "4 code hit(s); first src/query-common/src/main/java/org/apache/kylin/query/util/ConvertToComputedColumn.java:256 int maxRecursionTimes = projectConfig.getConvertCcMaxIterations();",
+   "text": "项目在把集合交给 Jettison 构造 JSONArray 之前，没有对集合做自引用检测或递归深度限制。",
+   "quote": "An infinite recursion is triggered in Jettison when constructing a JSONArray from a Collection that contains a self-reference",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 4
+   }
+  },
+  {
+   "id": "c8",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-server/src/main/java/org/apache/kylin/rest/controller/BroadcastController.java:26 import javax.servlet.http.HttpServletRequest;",
+   "text": "项目存在接收外部请求体、请求参数或反序列化数据并可能将其组织成 Collection 的入口点。",
+   "quote": "denial of service when creating a crafted JSONArray",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中该库 JSON 类型的构造调用",
+   "text": "项目源码中存在由外部 JSON 内容驱动该库 JSON 类型构造的调用点（形如 new JSONObject(...) 或 new JSONArray(...)）。",
+   "quote": "creating a crafted JSONArray",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "7 code hit(s); first src/core-metadata/src/main/java/org/apache/kylin/metadata/querymeta/TableMeta.java:39 protected String SELF_REFERENCING_COL_NAME;",
+   "text": "项目源码中不存在对集合自引用/循环结构的检测或递归深度上限控制（无 circular、cycle、selfRef、depthLimit、maxDepth 之类标识符）。",
+   "quote": "a self-reference in one of its elements",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 5,
+    "code_hits": 7
+   }
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "4 code hit(s); first src/query-common/src/main/java/org/apache/kylin/query/util/ConvertToComputedColumn.java:256 int maxRecursionTimes = projectConfig.getConvertCcMaxIterations();",
+   "text": "项目在把集合交给 Jettison 构造 JSONArray 之前，没有对集合做自引用检测或递归深度限制。",
+   "quote": "An infinite recursion is triggered in Jettison when constructing a JSONArray from a Collection that contains a self-reference",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 0,
+    "code_hits": 4
+   }
+  },
+  {
+   "id": "c8",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first src/common-server/src/main/java/org/apache/kylin/rest/controller/BroadcastController.java:26 import javax.servlet.http.HttpServletRequest;",
+   "text": "项目存在接收外部请求体、请求参数或反序列化数据并可能将其组织成 Collection 的入口点。",
+   "quote": "denial of service when creating a crafted JSONArray",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

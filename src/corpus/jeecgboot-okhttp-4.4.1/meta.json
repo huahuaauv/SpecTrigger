@@ -1,0 +1,8 @@
+{
+ "id": "jeecgboot-okhttp-4.4.1",
+ "cve": "CVE-2021-0341",
+ "osv_source": "osv404",
+ "osv_present": false,
+ "isolation_redactions": [],
+ "chars": 775
+}

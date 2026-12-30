@@ -1,0 +1,113 @@
+{
+ "task": "dubbo-qos-netty-4.1.25",
+ "cve": "CVE-2024-29025",
+ "verdict": "suspend",
+ "driver": "c1",
+ "suspend_bucket": "suspend-evidence",
+ "files_seen": 1579,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'io.netty:netty-codec-http' not declared in any build file",
+   "text": "构建解析到的 io.netty:netty-codec-http 依赖版本低于 4.1.108.Final。",
+   "quote": "fixed_in: 4.1.108.Final",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/command/decoder/HttpCommandDecoder.java:26 import io.netty.handler.codec.http.multipart.HttpPostRequestDecoder;",
+   "text": "项目源码中存在对 HttpPostRequestDecoder（或其 HttpPostStandardRequestDecoder / HttpPostMultipartRequestDecoder 子类）的构造或使用。",
+   "quote": "HttpPostRequestDecoder",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/server/handler/QosProcessHandler.java:25 import io.netty.handler.codec.http.HttpObjectAggregator;",
+   "text": "项目源码中配置了服务端 HTTP 处理管线（包含 HttpServerCodec 或 HttpObjectAggregator），使远端请求体能到达该解码器。",
+   "quote": "chunked post",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "satisfied",
+   "evidence": "class org.apache.maven.wrapper.BootstrapMainStarter present in jar",
+   "text": "解析到的 netty-codec-http jar 中，io.netty.handler.codec.http.HttpPostRequestDecoder 类声明了无上限的字段列表域 bodyListHttpData。",
+   "quote": "bodyListHttpData",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "3 hit(s); first dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/command/decoder/HttpCommandDecoder.java:26 import io.netty.handler.codec.http.multipart.HttpPostRequestDecoder;",
+   "text": "项目源码中存在对 HttpPostRequestDecoder 或其子类的引用，说明该库的解码能力被项目使用。",
+   "quote": "Netty HttpPostRequestDecoder can OOM",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "1 hit(s); first dubbo-plugin/dubbo-qos/src/main/java/org/apache/dubbo/qos/command/decoder/HttpCommandDecoder.java:56 HttpPostRequestDecoder httpPostRequestDecoder = new HttpPostRequestDecoder(request);",
+   "text": "项目源码中存在 new HttpPostRequestDecoder(...) 或对应子类的实例化调用点，说明解码器会被实际构造并处理请求体。",
+   "quote": "The HttpPostRequestDecoder can be tricked to accumulate data",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 Java 源码文件",
+   "text": "项目源码中没有对该解码器可解析的表单字段数量施加任何上限（如 maxFields 之类的字段数限制配置）。",
+   "quote": "there are no limits to the number of fields the form can have",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "satisfied",
+   "evidence": "class org.apache.maven.wrapper.BootstrapMainStarter present in jar",
+   "text": "解析到的 netty-codec-http jar 中，io.netty.handler.codec.http.HttpPostRequestDecoder 类声明了无上限的字段列表域 bodyListHttpData。",
+   "quote": "bodyListHttpData",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 Java 源码文件",
+   "text": "项目源码中没有对该解码器可解析的表单字段数量施加任何上限（如 maxFields 之类的字段数限制配置）。",
+   "quote": "there are no limits to the number of fields the form can have",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

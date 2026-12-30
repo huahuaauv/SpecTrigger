@@ -1,0 +1,18 @@
+### vulnerability record
+cve: CVE-2021-0341
+ghsa: GHSA-3cqm-mf7h-prrj
+component: com.squareup.okhttp3:okhttp
+affected_range (as recorded by the advisory): okhttp <= 4.9.1
+fixed_in: 4.9.2
+
+### advisory prose
+(no OSV record available; use the advisory quote below)
+
+### advisory quote (verbatim excerpt)
+In verifyHostName of OkHostnameVerifier.java, there is a possible way to accept a certificate for the wrong domain due to improperly used crypto. This could lead to remote information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation. Product: AndroidVersions: Android-8.1 Android-9 Android-10 Android-11 Android ID: A-171980069
+
+### machine-readable affected ranges
+- (none)
+
+### references (upstream only)
+- (none)

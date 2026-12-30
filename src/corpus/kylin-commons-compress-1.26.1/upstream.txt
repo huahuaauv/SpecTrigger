@@ -1,0 +1,30 @@
+### vulnerability record
+cve: CVE-2024-26308
+ghsa: GHSA-4265-ccf5-phj5
+cwe: ['CWE-770']
+severity: MODERATE
+component: org.apache.commons:commons-compress
+affected_range (as recorded by the advisory): 1.26.1 is outside [1.21, 1.26.0)
+fixed_in: 1.26.0
+
+### advisory prose
+summary: Apache Commons Compress: OutOfMemoryError unpacking broken Pack200 file
+Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.This issue affects Apache Commons Compress: from 1.21 before 1.26.
+
+Users are recommended to upgrade to version 1.26, which fixes the issue.
+aliases: GHSA-4265-ccf5-phj5
+
+### advisory quote (verbatim excerpt)
+Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress. This issue affects Apache Commons Compress: from 1.21 before 1.26.
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=60e3d9f6bef1e431f8738e881c051d706f81e6cf, fixed=acaf5642b1e16d872870a4dc4618e46ccd349493
+- None/None explicit versions: rel/commons-compress-1.23.0, commons-compress-1.23.0-RC1, rel/1.21, 1.21-RC1
+
+### references (upstream only)
+- WEB http://www.openwall.com/lists/oss-security/2024/02/19/2
+- WEB https://repo.maven.apache.org/maven2/
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2024/26xxx/CVE-2024-26308.json
+- ADVISORY https://lists.apache.org/thread/ch5yo2d21p7vlqrhll9b17otbyq4npfg
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2024-26308
+- ADVISORY https://security.netapp.com/advisory/ntap-20240307-0009/

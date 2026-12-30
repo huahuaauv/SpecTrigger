@@ -1,0 +1,113 @@
+{
+ "task": "nacos-snakeyaml-1.23",
+ "cve": "CVE-2022-1471",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 994,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'org.yaml:snakeyaml' not declared in any build file",
+   "text": "项目依赖解析出的 snakeyaml 版本落在 [0, 2.0) 区间内。",
+   "quote": "affected_range (as recorded by the advisory): 1.23 is inside [0, 2.0)",
+   "agreement": 2
+  },
+  {
+   "id": "c2",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中的 new Yaml(new Constructor(...)) 调用点",
+   "text": "项目源码中存在把非受限的 Constructor 传入 Yaml 构造函数的调用点。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first client/src/main/java/com/alibaba/nacos/client/config/impl/ConfigChangeHandler.java:41 ServiceLoader<ConfigChangeParser> loader = ServiceLoader.load(ConfigChangeParser.class);",
+   "text": "项目源码中存在对该 Yaml 实例调用 load 方法执行反序列化的位置。",
+   "quote": "load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件中 SafeConstructor 的出现",
+   "text": "项目源码中没有使用 SafeConstructor 来限制反序列化可实例化的类型。",
+   "quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content",
+   "agreement": 2
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在直接构造 snakeyaml Constructor 并用于 Yaml 解析的调用点。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first client/src/main/java/com/alibaba/nacos/client/config/impl/ConfigChangeHandler.java:41 ServiceLoader<ConfigChangeParser> loader = ServiceLoader.load(ConfigChangeParser.class);",
+   "text": "项目源码中存在对 Yaml 的 load 或 loadAs 方法的调用点。",
+   "quote": "load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目解析到的 snakeyaml 构件中存在 org.yaml.snakeyaml.Constructor 类。",
+   "quote": "SnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first client/src/main/java/com/alibaba/nacos/client/config/impl/ConfigChangeHandler.java:41 ServiceLoader<ConfigChangeParser> loader = ServiceLoader.load(ConfigChangeParser.class);",
+   "text": "项目源码中存在对 Yaml 的 load 或 loadAs 方法的调用点。",
+   "quote": "load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "unknown",
+   "evidence": "no jar on hand (source-only snapshot)",
+   "text": "项目解析到的 snakeyaml 构件中存在 org.yaml.snakeyaml.Constructor 类。",
+   "quote": "SnakeYaml's Constructor() class does not restrict types which can be instantiated during deserialization.",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

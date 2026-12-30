@@ -1,0 +1,215 @@
+{
+ "task": "sentinel-jackson-datasource-eureka",
+ "cve": "CVE-2026-54514",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 com.fasterxml.jackson.core:jackson-databind 版本位于受影响区间：起点为 2.0.0，且低于 2.18.8（或低于对应的 2.21.4 / 3.1.4 修复线）。",
+   "upstream_quote": "From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4",
+   "gauge": {
+    "channel": "dep_version",
+    "pattern": "",
+    "exts": [],
+    "artifact": "com.fasterxml.jackson.core:jackson-databind",
+    "enumerates": "项目构建文件（pom.xml / build.gradle / build.gradle.kts 等）中解析出的 jackson-databind 依赖版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在含 InetSocketAddress 字段的数据模型类型，该类型可能被交给 jackson-databind 绑定。",
+   "upstream_quote": "An application that binds untrusted JSON into a type containing an InetSocketAddress field",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "InetSocketAddress",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy",
+     ".scala"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在调用 jackson-databind 反序列化入口的调用点（ObjectMapper/JsonMapper/ObjectReader 的 readValue 等），即确有把 JSON 绑定为对象的行为。",
+   "upstream_quote": "issues an attacker-chosen DNS query during readValue",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "readValue|ObjectMapper|JsonMapper|ObjectReader",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy",
+     ".scala"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中没有使用 InetSocketAddress.createUnresolved 构造地址，因而没有以延迟解析的方式绕开库内 new InetSocketAddress(host, port) 的即时解析路径。",
+   "upstream_quote": "The fix uses InetSocketAddress.createUnresolved(host, port), deferring DNS to an explicit connect.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "createUnresolved",
+    "exts": [
+     ".java",
+     ".kt",
+     ".groovy",
+     ".scala"
+    ],
+    "artifact": "",
+    "enumerates": "项目源码树中所有 .java/.kt/.groovy/.scala 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中调用了该库的对象绑定 API（readValue）把外部 JSON 读入对象。",
+   "upstream_quote": "issues an attacker-chosen DNS query during `readValue`",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "readValue",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源文件中的方法调用点",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中没有出现 JDKFromStringDeserializer，即没有通过自定义反序列化器覆盖该库对 InetSocketAddress 的默认绑定路径。",
+   "upstream_quote": "`JDKFromStringDeserializer` constructed `InetSocketAddress` with `new InetSocketAddress(host, port)`",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "JDKFromStringDeserializer",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "项目全部 .java 源文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 79.5,
+   "usage": {
+    "completion_tokens": 8848,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7792,
+     "text_tokens": 1056
+    },
+    "prompt_tokens": 1846,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 1846
+    },
+    "total_tokens": 10694
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让 jackson-databind 在处理不可信 JSON 时，把一个含 InetSocketAddress 字段的类型绑定出来，且其中的主机名是域名，从而在 readValue 阶段触发即时的 DNS 查询。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"jackson-databind\",\n    \"symbols\": [\"JDKFromStringDeserializer\", \"InetSocketAddress\", \"readValue\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 com.fasterxml.jackson.core:jackson-databind 版本位于受影响区间：起点为 2.0.0，且低于 2.18.8（或低于对应的 2.21.4 / 3.1.4 修复线）。\",\n      \"upstream_quote\": \"From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"com.fasterxml.jackson.core:jackson-databind\",\n        \"enumerates\": \"项目构建文件（pom.xml /",
+   "shape": "攻击者必须让 jackson-databind 在处理不可信 JSON 时，把一个含 InetSocketAddress 字段的类型绑定出来，且其中的主机名是域名，从而在 readValue 阶段触发即时的 DNS 查询。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 32.5,
+   "usage": {
+    "completion_tokens": 3137,
+    "completion_tokens_details": {
+     "reasoning_tokens": 2409,
+     "text_tokens": 727
+    },
+    "prompt_tokens": 1846,
+    "prompt_tokens_details": {
+     "cached_tokens": 1024,
+     "text_tokens": 1846
+    },
+    "total_tokens": 4983
+   },
+   "ok": true,
+   "raw_head": "{\"vulnerability_shape\":\"攻击者必须让上游库在 readValue 期间把不可信 JSON 中的 hostname 绑定到 InetSocketAddress 字段，使库在反序列化阶段就对攻击者选定的主机名发起 DNS 解析。\",\"attacker_position\":\"remote\",\"sink\":{\"library\":\"com.fasterxml.jackson.core:jackson-databind\",\"symbols\":[\"JDKFromStringDeserializer\",\"InetSocketAddress\"]},\"conditions\":[{\"id\":\"c1\",\"class\":\"precondition\",\"decisive\":true,\"text\":\"项目构建出的依赖解析结果中，com.fasterxml.jackson.core:jackson-databind 的版本落在修复版本 2.18.8 之前（含 2.x 全部分支）。\",\"upstream_quote\":\"From 2.0.0 until 2.18.8, 2.21.4, and 3.1.4\",\"gauge\":{\"channel\":\"dep_version\",\"pattern\":\"\",\"exts\":[],\"artifact\":\"com.fasterxml.jackson.core:jackson-databind\",\"enumerates\":\"项目依赖清单与依赖解析结果（pom.xml/build.gradle/lockfile）中的 jackson-databind 版本\",\"closed_enumeration\":true}},{\"id\":\"c2\",\"class\":\"entry\",\"decisive\":true,\"text\":\"项目源码中存在类型为 java.net.",
+   "shape": "攻击者必须让上游库在 readValue 期间把不可信 JSON 中的 hostname 绑定到 InetSocketAddress 字段，使库在反序列化阶段就对攻击者选定的主机名发起 DNS 解析。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 8848,
+   "completion_tokens_details": {
+    "reasoning_tokens": 7792,
+    "text_tokens": 1056
+   },
+   "prompt_tokens": 1846,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1846
+   },
+   "total_tokens": 10694
+  },
+  {
+   "completion_tokens": 3137,
+   "completion_tokens_details": {
+    "reasoning_tokens": 2409,
+    "text_tokens": 727
+   },
+   "prompt_tokens": 1846,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "text_tokens": 1846
+   },
+   "total_tokens": 4983
+  }
+ ]
+}

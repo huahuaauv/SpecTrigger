@@ -1,0 +1,197 @@
+{
+ "task": "linkis-commons-compress-1.26.0",
+ "cve": "CVE-2024-26308",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目解析到的 org.apache.commons:commons-compress 版本大于等于 1.21 且小于 1.26.0。",
+   "upstream_quote": "from 1.21 before 1.26",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "org.apache.commons:commons-compress",
+    "enumerates": "项目依赖解析结果中的 org.apache.commons:commons-compress 版本",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在将 Pack200 数据交给该库处理的调用点或符号引用。",
+   "upstream_quote": "broken Pack200 file",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Pack200",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目源码目录下所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码中不存在同时提及 Pack200 与大小/上限词的显式限制语句。",
+   "upstream_quote": "Allocation of Resources Without Limits or Throttling",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "Pack200.*(?:[Ll]imit|[Mm]ax|[Ss]ize)|(?:[Ll]imit|[Mm]ax|[Ss]ize).*Pack200",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目源码目录下所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在引用 commons-compress 中 Pack200 解包相关符号（Pack200 前缀类名或 harmony 包下的解包实现）的调用点，即会把待解包数据交给该库的 Pack200 路径处理。",
+   "upstream_quote": "OutOfMemoryError unpacking broken Pack200 file",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "Pack200|harmony",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部源码根下的 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中不存在对进入 Pack200 解包路径的数据预先施加大小/条目上限的校验符号（如 sizeLimit、maxSize、MAX_SIZE、maxDownloadSize）。",
+   "upstream_quote": "Allocation of Resources Without Limits or Throttling vulnerability in Apache Commons Compress.",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "sizeLimit|maxSize|MAX_SIZE|maxDownloadSize|maxUncompressed",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部源码根下的 .java 文件",
+    "closed_enumeration": false
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "text": "运行期 classpath 上解析到的 commons-compress 构件内仍包含 Pack200 解包实现（org/apache/commons/compress/harmony/unpack200 下的类），未被裁剪、替换或换成其它实现。",
+   "upstream_quote": "component: org.apache.commons:commons-compress",
+   "gauge": {
+    "channel": "bytecode",
+    "pattern": "org/apache/commons/compress/harmony/unpack200/",
+    "artifact": "org.apache.commons:commons-compress",
+    "enumerates": "解析到的 commons-compress jar 的条目（含 shade 后重定位前的原始包名）",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 69.4,
+   "usage": {
+    "completion_tokens": 7859,
+    "completion_tokens_details": {
+     "reasoning_tokens": 7208,
+     "text_tokens": 650
+    },
+    "prompt_tokens": 1381,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1381
+    },
+    "total_tokens": 9240
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让该库解析一个特制的 Pack200 文件，使解包过程在无资源上限的情况下持续分配内存并触发 OutOfMemoryError。\",\n  \"attacker_position\": \"unknown\",\n  \"sink\": {\n    \"library\": \"org.apache.commons:commons-compress\",\n    \"symbols\": [\"Pack200\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 org.apache.commons:commons-compress 版本大于等于 1.21 且小于 1.26.0。\",\n      \"upstream_quote\": \"from 1.21 before 1.26\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-compress\",\n        \"enumerates\": \"项目依赖解析结果中的 org.apache.commons:commons-compress 版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码中存在将 Pack200",
+   "shape": "攻击者必须让该库解析一个特制的 Pack200 文件，使解包过程在无资源上限的情况下持续分配内存并触发 OutOfMemoryError。",
+   "attacker_position": "unknown"
+  },
+  {
+   "k": 1,
+   "secs": 51.6,
+   "usage": {
+    "completion_tokens": 5727,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4783,
+     "text_tokens": 944
+    },
+    "prompt_tokens": 1381,
+    "prompt_tokens_details": {
+     "cached_tokens": 1280,
+     "text_tokens": 1381
+    },
+    "total_tokens": 7108
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让上游库的 Pack200 解包路径接收到一个畸形/声明了过量资源的 Pack200 归档，使该库在没有上限的情况下分配资源直至 OutOfMemoryError。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"org.apache.commons:commons-compress\",\n    \"symbols\": [\"Pack200 解包入口（harmony/unpack200 下的解包实现，如 Pack200UnpackerAdapter）\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"依赖解析结果中 org.apache.commons:commons-compress 的版本落在 [1.21, 1.26.0) 区间内（即大于等于 1.21 且小于 1.26.0）。\",\n      \"upstream_quote\": \"This issue affects Apache Commons Compress: from 1.21 before 1.26.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"org.apache.commons:commons-compress\",\n        \"enumerates\": \"项目构建文件与依赖锁定/解析结果中声明的 commons-compress 版本\",\n        \"closed_en",
+   "shape": "攻击者必须让上游库的 Pack200 解包路径接收到一个畸形/声明了过量资源的 Pack200 归档，使该库在没有上限的情况下分配资源直至 OutOfMemoryError。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 7859,
+   "completion_tokens_details": {
+    "reasoning_tokens": 7208,
+    "text_tokens": 650
+   },
+   "prompt_tokens": 1381,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1381
+   },
+   "total_tokens": 9240
+  },
+  {
+   "completion_tokens": 5727,
+   "completion_tokens_details": {
+    "reasoning_tokens": 4783,
+    "text_tokens": 944
+   },
+   "prompt_tokens": 1381,
+   "prompt_tokens_details": {
+    "cached_tokens": 1280,
+    "text_tokens": 1381
+   },
+   "total_tokens": 7108
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "task": "easyexcel-spring-core-5.3.37",
+ "cve": "CVE-2026-41848",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 353,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "not_satisfied",
+   "evidence": "resolves to 5.3.37; entry range only -> outside",
+   "text": "项目依赖解析得到的该库版本落在 7.0.0 到 7.0.7 的受影响区间内",
+   "quote": "Affected versions: Spring Framework 7.0.0 through 7.0.7",
+   "agreement": 4
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/csv/CsvExcelReadExecutor.java:70 readSheet = SheetUtils.match(readSheet, csvReadContext);",
+   "text": "项目源码中存在对 AntPathMatcher 的引用，或对 match / matchStart / extractUriTemplateVariables 方法的调用点",
+   "quote": "one of the following methods in AntPathMatcher",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "unknown",
+   "evidence": "0 hits, open search",
+   "text": "项目源码中存在将外部可提供的字符串（如请求参数、路径变量、变量 pattern）作为第一个实参传给 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 的调用点",
+   "quote": "directly or indirectly supplied",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "9 code hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/handlers/sax/SharedStringsTableHandler.java:36 private static final Pattern UTF_PATTTERN = Pattern.compile(\"_x([0-9A-Fa-f]{4})_\");",
+   "text": "项目在调用 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 之前，不存在对 pattern 参数的白名单、转义、长度限制或正则元字符过滤",
+   "quote": "directly or indirectly supplied",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 3,
+    "code_hits": 9
+   }
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: all Java source files in the project",
+   "text": "项目源码中引用了 AntPathMatcher 类",
+   "quote": "AntPathMatcher",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/csv/CsvExcelReadExecutor.java:70 readSheet = SheetUtils.match(readSheet, csvReadContext);",
+   "text": "项目源码中调用了 AntPathMatcher 的 match、matchStart 或 extractUriTemplateVariables 方法",
+   "quote": "match(String pattern, String path), matchStart(String pattern, String path), extractUriTemplateVariables(String pattern, String path)",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/csv/CsvExcelReadExecutor.java:70 readSheet = SheetUtils.match(readSheet, csvReadContext);",
+   "text": "项目源码中调用 match、matchStart 或 extractUriTemplateVariables 时，pattern 参数位置传入的是变量或表达式，而不是字符串字面量",
+   "quote": "an attacker is able to provide a pattern",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "not_satisfied",
+   "evidence": "9 code hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/v07/handlers/sax/SharedStringsTableHandler.java:36 private static final Pattern UTF_PATTTERN = Pattern.compile(\"_x([0-9A-Fa-f]{4})_\");",
+   "text": "项目在调用 AntPathMatcher 的 match / matchStart / extractUriTemplateVariables 之前，不存在对 pattern 参数的白名单、转义、长度限制或正则元字符过滤",
+   "quote": "directly or indirectly supplied",
+   "agreement": 1,
+   "guard_hits": {
+    "text_hits": 3,
+    "code_hits": 9
+   }
+  },
+  {
+   "id": "c7",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "4 hit(s); first easyexcel-core/src/main/java/com/alibaba/excel/analysis/csv/CsvExcelReadExecutor.java:70 readSheet = SheetUtils.match(readSheet, csvReadContext);",
+   "text": "项目源码中调用 match、matchStart 或 extractUriTemplateVariables 时，pattern 参数位置传入的是变量或表达式，而不是字符串字面量",
+   "quote": "an attacker is able to provide a pattern",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

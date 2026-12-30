@@ -1,0 +1,91 @@
+{
+ "task": "jeecg-snakeyaml-1.30",
+ "cve": "CVE-2022-1471",
+ "verdict": "not_exploitable",
+ "driver": "c1",
+ "suspend_bucket": "",
+ "files_seen": 3860,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源文件",
+   "text": "项目源码中存在把 Constructor 实例交给 Yaml 构造器的调用点（即显式 new Constructor(...) 参与 Yaml 解析器构造）。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "guard",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中不存在使用 SafeConstructor 构造 Yaml 解析器的调用点。",
+   "quote": "We recommend using SnakeYaml's SafeConsturctor when parsing untrusted content to restrict deserialization.",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "unknown",
+   "evidence": "artifact 'org.yaml:snakeyaml' not declared in any build file",
+   "text": "项目解析到的 org.yaml:snakeyaml 版本落在受影响区间 [0, 2.0) 内（即低于 2.0）。",
+   "quote": "affected_range (as recorded by the advisory): 1.30 is inside [0, 2.0)",
+   "agreement": 2
+  },
+  {
+   "id": "c4",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "12 hit(s); first jeecg-boot/jeecg-module-system/jeecg-system-start/src/main/java/org/jeecg/config/flyway/FlywayConfig.java:126 .load();",
+   "text": "项目源码中存在调用 Yaml 的 load 或 loadAll 方法解析 YAML 文本的位置。",
+   "quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "2 hit(s); first jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/FillRuleUtil.java:89 IFillRuleHandler ruleHandler = (IFillRuleHandler) clazz.getDeclaredConstructor().newInstance();",
+   "text": "项目源码中存在实例化 Constructor 的调用点，即出现了 new Constructor(...) 形式的表达式。",
+   "quote": "new Yaml(new Constructor(TestDataClass.class)).load(yamlContent);",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中构造了 Yaml 实例，即使用了该库的反序列化入口。",
+   "quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中构造了 Yaml 实例，即使用了该库的反序列化入口。",
+   "quote": "Deserializing yaml content provided by an attacker can lead to remote code execution.",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

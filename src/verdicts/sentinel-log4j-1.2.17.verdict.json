@@ -1,0 +1,113 @@
+{
+ "task": "sentinel-log4j-1.2.17",
+ "cve": "CVE-2019-17571",
+ "verdict": "not_exploitable",
+ "driver": "c2",
+ "suspend_bucket": "",
+ "files_seen": 1286,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 1.2.17,1.7.21,2.17.1; osv-events only",
+   "text": "项目的依赖解析结果包含坐标 log4j:log4j（Log4j 1.x 构件）。",
+   "quote": "component: log4j:log4j",
+   "agreement": 3
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件",
+   "text": "项目源码中存在引用 SocketServer（含 SimpleSocketServer）的调用点或入口。",
+   "quote": "is a SocketServer class",
+   "agreement": 2
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.yml,.yaml,.xml,.gradle,.kts; enumerated: 项目全部源码与配置文件",
+   "text": "项目源码与配置中不存在针对该反序列化路径的过滤或白名单（如 ObjectInputFilter、jdk.serialFilter、resolveClass 覆写）。",
+   "quote": "deserialization of untrusted data",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .xml,.properties,.yml,.yaml,.conf,.sh,.bat,.cmd; enumerated: 项目配置与启动脚本文件",
+   "text": "项目的非源码配置或启动脚本中直接声明或启动 log4j SocketServer 监听。",
+   "quote": "when listening to untrusted network traffic for log data",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .java; enumerated: 源码根下所有 .java 文件",
+   "text": "源码中存在让 SocketServer 监听网络端口并接收日志数据的启动逻辑（构造实例、调用 main/start 或配置监听端口）。",
+   "quote": "when listening to untrusted network traffic for log data",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 36 classes",
+   "text": "依赖解析得到的 log4j:log4j jar 内包含 SocketServer 类。",
+   "quote": "Included in Log4j 1.2 is a SocketServer class",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java,.properties,.yml,.yaml,.xml,.gradle,.kts; enumerated: 项目全部源码与配置文件",
+   "text": "项目源码与配置中不存在针对该反序列化路径的过滤或白名单（如 ObjectInputFilter、jdk.serialFilter、resolveClass 覆写）。",
+   "quote": "deserialization of untrusted data",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "not_satisfied",
+   "evidence": "0 hits over .xml,.properties,.yml,.yaml,.conf,.sh,.bat,.cmd; enumerated: 项目配置与启动脚本文件",
+   "text": "项目的非源码配置或启动脚本中直接声明或启动 log4j SocketServer 监听。",
+   "quote": "when listening to untrusted network traffic for log data",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "channel": "bytecode",
+   "status": "not_satisfied",
+   "evidence": "no class matches over 36 classes",
+   "text": "依赖解析得到的 log4j:log4j jar 内包含 SocketServer 类。",
+   "quote": "Included in Log4j 1.2 is a SocketServer class",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

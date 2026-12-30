@@ -1,0 +1,18 @@
+### vulnerability record
+cve: CVE-2026-41848
+ghsa: GHSA-659m-px2c-25wj
+component: org.springframework:spring-core
+affected_range (as recorded by the advisory): spring-core 5.3.37 is inside the affected range of both CVEs (CVE-2026-41848 through the introduced 0 / last_affected 5.3.39 segment, CVE-2025-41249 through 5.3.0 / last_affected 5.3.44)
+fixed_in: 5.3.39 for CVE-2026-41848; 5.3.44 for CVE-2025-41249
+
+### advisory prose
+(no OSV record available; use the advisory quote below)
+
+### advisory quote (verbatim excerpt)
+Applications may be vulnerable to a Regular Expression Denial of Service (ReDoS) attack if an attacker is able to provide a pattern which is then directly or indirectly supplied to one of the following methods in AntPathMatcher: match(String pattern, String path), matchStart(String pattern, String path), extractUriTemplateVariables(String pattern, String path).  Affected versions: Spring Framework 7.0.0 through 7.0.7
+
+### machine-readable affected ranges
+- (none)
+
+### references (upstream only)
+- (none)

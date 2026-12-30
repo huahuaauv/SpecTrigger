@@ -1,0 +1,157 @@
+{
+ "task": "seatunnel-commons-lang3-3.18.0",
+ "cve": "CVE-2025-48924",
+ "verdict": "exploitable",
+ "driver": "",
+ "suspend_bucket": "",
+ "files_seen": 5245,
+ "isolation_violations": [],
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目解析到的 org.apache.commons:commons-lang3 版本落在 [3.0, 3.18.0) 区间内。",
+   "quote": "org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在 [2.0, 2.6] 区间内。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c3",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "2 hit(s); first seatunnel-engine/seatunnel-engine-storage/imap-storage-plugins/imap-storage-file/src/main/java/org/apache/seatunnel/engine/imap/storage/file/common/WALReader.java:23 import org.apache.seatunnel.shade.org.apache.commons.lang3.ClassUtils;",
+   "text": "项目源码中存在对 ClassUtils.getClass(...) 的调用点或符号引用。",
+   "quote": "ClassUtils.getClass(...)",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "2 hit(s); first seatunnel-core/seatunnel-starter/src/main/java/org/apache/seatunnel/core/starter/seatunnel/SeaTunnelClient.java:42 } catch (Error e) {",
+   "text": "项目代码中存在捕获 StackOverflowError 或 Error 的处理器，可能在崩溃前兜住该错误。",
+   "quote": "an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "1 hit(s); first seatunnel-engine/seatunnel-engine-storage/imap-storage-plugins/imap-storage-file/src/main/java/org/apache/seatunnel/engine/imap/storage/file/common/WALReader.java:144 Class<?> clazz = ClassUtils.getClass(resolveClassName(className));",
+   "text": "项目源码中存在把类名字符串交给 ClassUtils.getClass(...) 的调用点。",
+   "quote": "ClassUtils.getClass(...) can throw StackOverflowError on very long inputs",
+   "agreement": 1
+  },
+  {
+   "id": "c6",
+   "class": "entry",
+   "decisive": true,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目实际解析到的 org.apache.commons:commons-lang3 版本落在受影响区间 [3.0, 3.18.0) 内。",
+   "quote": "from org.apache.commons:commons-lang3 3.0 before 3.18.0",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目依赖了旧坐标 commons-lang:commons-lang 且版本落在 2.0 至 2.6 之间。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c8",
+   "class": "precondition",
+   "decisive": true,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件中以字符串字面量直传参数的调用点",
+   "text": "调用 ClassUtils.getClass(...) 的位置没有把参数写成编译期字符串字面量，即传入的是运行期可变字符串。",
+   "quote": "The methods ClassUtils.getClass(...) can throw StackOverflowError on very long inputs.",
+   "agreement": 1
+  },
+  {
+   "id": "c9",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件中对 StackOverflowError 的引用",
+   "text": "项目中没有对 StackOverflowError 的捕获或处理逻辑，因此递归溢出会直接终止应用。",
+   "quote": "Because an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  }
+ ],
+ "audit_only": [
+  {
+   "id": "c2",
+   "class": "precondition",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目解析到的 commons-lang:commons-lang 版本落在 [2.0, 2.6] 区间内。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_present",
+   "status": "satisfied",
+   "evidence": "2 hit(s); first seatunnel-core/seatunnel-starter/src/main/java/org/apache/seatunnel/core/starter/seatunnel/SeaTunnelClient.java:42 } catch (Error e) {",
+   "text": "项目代码中存在捕获 StackOverflowError 或 Error 的处理器，可能在崩溃前兜住该错误。",
+   "quote": "an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  },
+  {
+   "id": "c7",
+   "class": "entry",
+   "decisive": false,
+   "channel": "dep_version",
+   "status": "satisfied",
+   "evidence": "resolves to 3.17.0; entry range and osv-events agree",
+   "text": "项目依赖了旧坐标 commons-lang:commons-lang 且版本落在 2.0 至 2.6 之间。",
+   "quote": "commons-lang:commons-lang 2.0 to 2.6",
+   "agreement": 1
+  },
+  {
+   "id": "c9",
+   "class": "guard",
+   "decisive": false,
+   "channel": "grep_absent",
+   "status": "satisfied",
+   "evidence": "0 hits over .java; enumerated: 项目全部 .java 源码文件中对 StackOverflowError 的引用",
+   "text": "项目中没有对 StackOverflowError 的捕获或处理逻辑，因此递归溢出会直接终止应用。",
+   "quote": "Because an Error is usually not handled by applications and libraries",
+   "agreement": 1
+  }
+ ],
+ "label": null
+}

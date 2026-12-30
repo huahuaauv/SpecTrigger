@@ -1,0 +1,103 @@
+{
+ "eid": "sentinel-jackson-zuul-gateway",
+ "component": "com.fasterxml.jackson.core:jackson-databind",
+ "version": "2.13.4.2",
+ "fixed": "2.13.4.2 for CVE-2022-42003, 2.13.4 for CVE-2022-42004, 2.18.x for the 2026 semantic CVEs",
+ "verdict": "not-triggered",
+ "attempts": [
+  {
+   "eid": "sentinel-jackson-zuul-gateway",
+   "attempt": 1,
+   "usage": {
+    "completion_tokens": 12681,
+    "completion_tokens_details": {
+     "reasoning_tokens": 11657,
+     "text_tokens": 1023
+    },
+    "prompt_tokens": 1584,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "image_tokens": 0,
+     "text_tokens": 1584
+    },
+    "total_tokens": 14265
+   },
+   "finish_reason": "stop",
+   "elapsed": 69.1,
+   "plan": {
+    "surface": "Enable DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS on ObjectMapper and call readValue with a deeply nested JSON array targeting primitive int.",
+    "files": [
+     {
+      "path": "JacksonUnwrapProbe.java",
+      "content": "import com.fasterxml.jackson.core.JsonProcessingException;\nimport com.fasterxml.jackson.core.Version;\nimport com.fasterxml.jackson.databind.DeserializationFeature;\nimport com.fasterxml.jackson.databind.JsonMappingException;\nimport com.fasterxml.jackson.databind.ObjectMapper;\n\npublic class JacksonUnwrapProbe {\n    private static String oneLine(String s) {\n        if (s == null) return \"null\";\n        return s.replace((char) 10, ' ').replace((char) 13, ' ');\n    }\n\n    private static String classify(Throwable t) {\n        if (t instanceof StackOverflowError) return \"STACK_EXHAUSTED\";\n        if (t instanceof OutOfMemoryError) return \"HEAP_EXHAUSTED\";\n        String m = oneLine(t.getMessage()).toLowerCase();\n        if (t instanceof JsonMappingException) {\n            if (m.contains(\"deep\") || m.contains(\"nested\") || m.contains(\"depth\")\n                    || m.contains(\"unwrap\") || m.contains(\"not allowed\") || m.contains(\"1000\")) {\n                return \"PATCHED_BEHAVIOUR\";\n            }\n            return \"REJECTED_BY_LIBRARY\";\n        }\n        if (t instanceof JsonProcessingException) {\n            if (m.contains(\"deep\") || m.contains(\"nested\") || m.contains(\"depth\")\n                    || m.contains(\"not allowed\") || m.contains(\"1000\")) {\n                return \"LIMIT_ENFORCED\";\n            }\n            return \"PARSER_REJECTED\";\n        }\n        return \"REJECTED_BY_LIBRARY\";\n    }\n\n    public static void main(String[] args) {\n        ObjectMapper mapper = new ObjectMapper();\n        String libVersion = \"unknown\";\n        try {\n            Version v = mapper.version();\n            if (v != null) libVersion = v.toString();\n        } catch (Throwable t) {\n            libVersion = \"version-error:\" + t.getClass().getName();\n        }\n        System.out.println(\"LIBVERSION=\" + libVersion);\n        mapper.enable(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS);\n        System.out.println(\"FEATURE=UNWRAP_SINGLE_VALUE_ARRAYS\");\n        System.out.println(\"TARGET=int\");\n        int depth = 100000;\n        StringBuilder sb = new StringBuilder(depth * 2 + 16);\n        for (int i = 0; i < depth; i++) sb.append('[');\n        sb.append('1');\n        for (int i = 0; i < depth; i++) sb.append(']');\n        String json = sb.toString();\n        System.out.println(\"DEPTH=\" + depth);\n        System.out.println(\"JSON_LENGTH=\" + json.length());\n        String result;\n        try {\n            Object value = mapper.readValue(json, Integer.TYPE);\n            System.out.println(\"VALUE=\" + value);\n            result = \"NO_FAULT\";\n        } catch (Throwable t) {\n            System.out.println(\"EXCEPTION_CLASS=\" + t.getClass().getName());\n            System.out.println(\"MESSAGE=\" + oneLine(t.getMessage()));\n            result = classify(t);\n        }\n        System.out.println(\"RESULT=\" + result);\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "JacksonUnwrapProbe"
+    },
+    "expect": {
+     "fault_token": "PATCHED_BEHAVIOUR",
+     "why": "2.13.4.2 is the fixed release; the primitive deserializer should reject deeply nested single-value wrapper arrays instead of recursing until StackOverflowError."
+    },
+    "rationale": "The probe enables UNWRAP_SINGLE_VALUE_ARRAYS and feeds a 100000-deep nested array into int deserialization. On the vulnerable version this exhausts the stack; on the fixed version it should be rejected by the unwrap-depth guard. The result token is derived from the observed exception type/message, and LIBVERSION is read from ObjectMapper.version()."
+   },
+   "rc": 0,
+   "elapsed_run": 0.78,
+   "stdout": "LIBVERSION=2.13.4-2\r\nFEATURE=UNWRAP_SINGLE_VALUE_ARRAYS\r\nTARGET=int\r\nDEPTH=100000\r\nJSON_LENGTH=200001\r\nEXCEPTION_CLASS=com.fasterxml.jackson.databind.exc.MismatchedInputException\r\nMESSAGE=Cannot deserialize instance of `int` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nRESULT=PATCHED_BEHAVIOUR\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "PATCHED_BEHAVIOUR",
+   "why": "the program reported safe handling"
+  },
+  {
+   "eid": "sentinel-jackson-zuul-gateway",
+   "attempt": 2,
+   "usage": {
+    "completion_tokens": 23461,
+    "completion_tokens_details": {
+     "reasoning_tokens": 20758,
+     "text_tokens": 2702
+    },
+    "prompt_tokens": 3528,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "image_tokens": 0,
+     "text_tokens": 3528
+    },
+    "total_tokens": 26989
+   },
+   "finish_reason": "stop",
+   "elapsed": 129.6,
+   "plan": {
+    "surface": "Enable DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS on ObjectMapper and feed deeply nested single-value wrapper arrays into primitive/wrapper/scalar deserializers (int, long, char, boolean, Number, BigDecimal, String, ...) via readValue; the primitive deserializers' unwrap path is where the advisory says the missing nesting check lives.",
+    "files": [
+     {
+      "path": "JacksonUnwrapDeepNestingProbe.java",
+      "content": "import java.math.BigDecimal;\nimport java.math.BigInteger;\n\nimport com.fasterxml.jackson.core.Version;\nimport com.fasterxml.jackson.databind.DeserializationFeature;\nimport com.fasterxml.jackson.databind.ObjectMapper;\n\npublic class JacksonUnwrapDeepNestingProbe {\n\n    static final int DEEP = 20000;\n    static final long PER_ATTEMPT_TIMEOUT_MS = 8000L;\n    static final long GLOBAL_BUDGET_MS = 95000L;\n\n    static boolean sawStack = false, sawOom = false, sawTimeout = false;\n    static int guardHits = 0, deepRuns = 0;\n    static final StringBuilder overflowTargets = new StringBuilder();\n\n    static final class Outcome {\n        String kind = \"UNKNOWN\";\n        Object value;\n        Throwable error;\n        long millis = -1L;\n    }\n\n    public static class Bean {\n        public int x;\n        public Bean() { }\n    }\n\n    static void emit(String key, String value) {\n        System.out.println(key + \"=\" + value);\n    }\n\n    static String oneLine(String s) {\n        if (s == null) return \"null\";\n        String t = s.replace('\\n', ' ').replace('\\r', ' ');\n        return t.length() > 240 ? t.substring(0, 240) + \"...\" : t;\n    }\n\n    static String nest(int depth, String leaf) {\n        StringBuilder sb = new StringBuilder(depth * 2 + 16);\n        for (int i = 0; i < depth; i++) sb.append('[');\n        sb.append(leaf);\n        for (int i = 0; i < depth; i++) sb.append(']');\n        return sb.toString();\n    }\n\n    static Outcome attempt(final ObjectMapper mapper, final String json, final Class<?> target) {\n        final Outcome o = new Outcome();\n        Thread t = new Thread(new Runnable() {\n            @Override public void run() {\n                long started = System.nanoTime();\n                try {\n                    o.value = mapper.readValue(json, target);\n                    o.kind = \"OK\";\n                } catch (Throwable e) {\n                    o.kind = \"THROW\";\n                    o.error = e;\n                }\n                o.millis = (System.nanoTime() - started) / 1000000L;\n            }\n        }, \"unwrap-probe\");\n        t.setDaemon(true);\n        t.start();\n        try { t.join(PER_ATTEMPT_TIMEOUT_MS); } catch (InterruptedException ignored) { }\n        if (t.isAlive()) o.kind = \"TIMEOUT\";\n        return o;\n    }\n\n    static String desc(Outcome o) {\n        StringBuilder sb = new StringBuilder(200);\n        sb.append(o.kind).append(\" ms=\").append(o.millis);\n        if (o.value != null) sb.append(\" value=\").append(o.value);\n        if (o.error != null) {\n            sb.append(\" exc=\").append(o.error.getClass().getName());\n            sb.append(\" msg=\").append(oneLine(o.error.getMessage()));\n        }\n        return sb.toString();\n    }\n\n    static void note(String label, Outcome o) {\n        deepRuns++;\n        if (\"TIMEOUT\".equals(o.kind)) sawTimeout = true;\n        if (o.error instanceof StackOverflowError) { sawStack = true; overflowTargets.append(label).append(' '); }\n        if (o.error instanceof OutOfMemoryError) { sawOom = true; overflowTargets.append(label).append(' '); }\n        if (o.error != null) {\n            String msg = oneLine(o.error.getMessage());\n            if (msg.contains(\"UNWRAP_SINGLE_VALUE_ARRAYS\") || msg.contains(\"nested Arrays not allowed\")) guardHits++;\n        }\n    }\n\n    public static void main(String[] args) {\n        long start = System.currentTimeMillis();\n        ObjectMapper mapper = new ObjectMapper();\n        try {\n            Version v = mapper.version();\n            emit(\"LIBVERSION\", v == null ? \"null\" : v.toString());\n        } catch (Throwable t) {\n            emit(\"LIBVERSION\", \"unavailable:\" + t.getClass().getName());\n        }\n        emit(\"FEATURE_BEFORE\", String.valueOf(mapper.isEnabled(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)));\n        mapper.enable(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS);\n        emit(\"FEATURE_AFTER\", String.valueOf(mapper.isEnabled(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)));\n\n        emit(\"CTRL_SINGLE_WRAP_INT\", desc(attempt(mapper, \"[42]\", Integer.TYPE)));\n        emit(\"CTRL_SINGLE_WRAP_CHAR\", desc(attempt(mapper, \"[\\\"a\\\"]\", Character.TYPE)));\n        emit(\"CTRL_SINGLE_WRAP_BOOLEAN\", desc(attempt(mapper, \"[true]\", Boolean.TYPE)));\n\n        ObjectMapper plain = new ObjectMapper();\n        emit(\"PLAIN_FEATURE\", String.valueOf(plain.isEnabled(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)));\n        Outcome plainNested = attempt(plain, \"[[42]]\", Integer.TYPE);\n        emit(\"PLAIN_NESTED_INT\", desc(plainNested));\n\n        String deep = nest(DEEP, \"42\");\n        emit(\"DEEP_DEPTH\", String.valueOf(DEEP));\n        emit(\"DEEP_JSON_LEN\", String.valueOf(deep.length()));\n\n        String[] names = { \"int\", \"long\", \"short\", \"byte\", \"float\", \"double\", \"boolean\", \"char\",\n                \"Integer\", \"Long\", \"Boolean\", \"Character\", \"BigDecimal\", \"BigInteger\", \"Number\", \"String\" };\n        Class<?>[] targets = { Integer.TYPE, Long.TYPE, Short.TYPE, Byte.TYPE, Float.TYPE, Double.TYPE,\n                Boolean.TYPE, Character.TYPE, Integer.class, Long.class, Boolean.class, Character.class,\n                BigDecimal.class, BigInteger.class, Number.class, String.class };\n\n        for (int i = 0; i < targets.length; i++) {\n            if (System.currentTimeMillis() - start > GLOBAL_BUDGET_MS) { emit(\"GLOBAL_DEADLINE_HIT\", \"true\"); break; }\n            Outcome o = attempt(mapper, deep, targets[i]);\n            note(names[i], o);\n            emit(\"DEEP_\" + names[i].toUpperCase(), desc(o));\n        }\n\n        emit(\"NESTED_BEAN\", desc(attempt(mapper, \"[[{\\\"x\\\":1}]]\", Bean.class)));\n\n        emit(\"DEEP_ATTEMPTS\", String.valueOf(deepRuns));\n        emit(\"GUARD_HITS\", String.valueOf(guardHits));\n        emit(\"STACK_OVERFLOW_SEEN\", String.valueOf(sawStack));\n        emit(\"OOM_SEEN\", String.valueOf(sawOom));\n        emit(\"TIMEOUT_SEEN\", String.valueOf(sawTimeout));\n        emit(\"OVERFLOW_TARGETS\", overflowTargets.length() == 0 ? \"none\" : overflowTargets.toString().trim());\n\n        String plainMsg = plainNested.error == null ? \"\" : oneLine(plainNested.error.getMessage());\n        boolean plainUsesGuard = plainMsg.contains(\"UNWRAP_SINGLE_VALUE_ARRAYS\") || plainMsg.contains(\"nested Arrays not allowed\");\n\n        String result;\n        if (sawStack) result = \"STACK_EXHAUSTED\";\n        else if (sawOom) result = \"HEAP_EXHAUSTED\";\n        else if (sawTimeout) result = \"RESOURCE_EXHAUSTED\";\n        else if (guardHits > 0 && !plainUsesGuard) result = \"PATCHED_BEHAVIOUR\";\n        else if (guardHits > 0) result = \"LIMIT_ENFORCED\";\n        else result = \"REJECTED_BY_LIBRARY\";\n        emit(\"RESULT\", result);\n        System.exit(0);\n    }\n}\n"
+     }
+    ],
+    "run": {
+     "kind": "java",
+     "main_class": "JacksonUnwrapDeepNestingProbe"
+    },
+    "expect": {
+     "fault_token": "STACK_EXHAUSTED",
+     "why": "With UNWRAP_SINGLE_VALUE_ARRAYS enabled, a 20000-deep wrapper array [ [ [ ... 42 ... ] ] ] deserialized into a primitive/scalar target makes the deserializer's unwrap branch re-enter itself once per '['; if any of the scalar deserializers on this 2.13.4.2 classpath (e.g. Character/Boolean/Number/BigDecimal, whose unwrap path calls deserialize(p, ctxt) recursively rather than raising the CVE-2022-42003 'nested Arrays not allowed' guard) still lacks the depth check, the per-thread JVM stack is exhausted and a StackOverflowError is observed and reported. If every scalar path is guarded, the same program honestly reports the guard message and emits the clean token PATCHED_BEHAVIOUR instead."
+    },
+    "rationale": "The previous probe used a single target type (int) and a 100000-deep array, and 2.13.4.2 immediately raised MismatchedInputException 'nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS' at column 2, so the primitive unwrap guard for Integer/NumberDeserializers was exercised and found present. That only proves one deserializer was patched, not that the whole primitive/lack-of-check surface named by the advisory is. This program enables the feature on a fresh ObjectMapper (features verified via isEnabled before and after), proves the unwrap path is really live with depth-1 controls ([42] -> 42, [\"a\"] -> 'a', [true] -> true), then feeds the same 20000-deep wrapper array through sixteen scalar targets (all Java primitives plus Integer/Long/Boolean/Character/BigDecimal/BigInteger/Number/String) plus the BeanDeserializer path, each readValue run on a daemon thread with a join timeout and a global wall-clock budget so a hang cannot blow the 150 s limit. Any StackOverflowError/OutOfMemoryError/timeout is recorded together with the offending target names, and guard messages are counted only when they actually mention the unwrap feature; a control mapper with the feature disabled shows the non-guard rejection message so the reported PATCHED_BEHAVIOUR/LIMIT_ENFORCED distinction is derived from observed bytes, not assumed. LIBVERSION comes from ObjectMapper.version() at run time. The RESULT token is computed from the counters after all attempts, never printed unconditionally."
+   },
+   "rc": 0,
+   "elapsed_run": 0.83,
+   "stdout": ".exc.MismatchedInputException msg=Cannot deserialize instance of `byte` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_FLOAT=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `float` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_DOUBLE=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `double` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_BOOLEAN=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `boolean` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_CHAR=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `char` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_INTEGER=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.Integer` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_LONG=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.Long` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_BOOLEAN=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.Boolean` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_CHARACTER=THROW ms=6 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.Character` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_BIGDECIMAL=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.math.BigDecimal` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_BIGINTEGER=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.math.BigInteger` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_NUMBER=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.Number` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nDEEP_STRING=THROW ms=0 exc=com.fasterxml.jackson.databind.exc.MismatchedInputException msg=Cannot deserialize instance of `java.lang.String` out of START_ARRAY token: nested Arrays not allowed with DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS  at [Source: (StringReader); line: 1, column: 2]\r\nNESTED_BEAN=OK ms=15 value=JacksonUnwrapDeepNestingProbe$Bean@26653222\r\nDEEP_ATTEMPTS=16\r\nGUARD_HITS=16\r\nSTACK_OVERFLOW_SEEN=false\r\nOOM_SEEN=false\r\nTIMEOUT_SEEN=false\r\nOVERFLOW_TARGETS=none\r\nRESULT=PATCHED_BEHAVIOUR\r\n",
+   "stderr": "",
+   "grade": "clean",
+   "token": "PATCHED_BEHAVIOUR",
+   "why": "the program reported safe handling"
+  }
+ ],
+ "token": "PATCHED_BEHAVIOUR",
+ "attempt_used": 2,
+ "n_attempts": 2,
+ "wall_s": 200.2
+}

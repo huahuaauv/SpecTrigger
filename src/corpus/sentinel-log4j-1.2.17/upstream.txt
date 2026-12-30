@@ -1,0 +1,30 @@
+### vulnerability record
+cve: CVE-2019-17571
+ghsa: GHSA-2qrg-x229-3v8q
+severity: CRITICAL
+component: log4j:log4j
+affected_range (as recorded by the advisory): 1.2.17 is the last published Log4j 1.x release, so it is inside the affected range of all six CVEs; four of them have no fixed version at all
+fixed_in: none for four of the six (the advisory marks the line unsupported); CVE-2023-26464 is fixed only by moving to Log4j 2.0
+
+### advisory prose
+Included in Log4j 1.2 is a SocketServer class that is vulnerable to deserialization of untrusted data which can be exploited to remotely execute arbitrary code when combined with a deserialization gadget when listening to untrusted network traffic for log data. This affects Log4j versions up to 1.2 up to 1.2.17.
+aliases: GHSA-2qrg-x229-3v8q
+
+### advisory quote (verbatim excerpt)
+Included in Log4j 1.2 is a SocketServer class that is vulnerable to deserialization of untrusted data which can be exploited to remotely execute arbitrary code when combined with a deserialization gadget when listening to untrusted network traffic for log data. This affects Log4j versions 1.2 up to 1.2.17.  Users are advised to migrate to `org.apache.logging.log4j:log4j-core`.
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=0, fixed=32f9cd7d5ce73cc0f29c7e66ce5adc0e6640d222
+- None/None explicit versions: release-4.14.2, release-4.14.1, release-4.14.0
+
+### references (upstream only)
+- WEB https://lists.apache.org/thread.html/277b4b5c2b0e06a825ccec565fa65bd671f35a4d58e3e2ec5d0618e1%40%3Cdev.tika.apache.org%3E
+- WEB https://lists.apache.org/thread.html/44491fb9cc19acc901f7cff34acb7376619f15638439416e3e14761c%40%3Cdev.tika.apache.org%3E
+- WEB https://lists.apache.org/thread.html/479471e6debd608c837b9815b76eab24676657d4444fcfd5ef96d6e6%40%3Cdev.tika.apache.org%3E
+- WEB https://lists.apache.org/thread.html/564f03b4e9511fcba29c68fc0299372dadbdb002718fa8edcc4325e4%40%3Cjira.kafka.apache.org%3E
+- WEB https://lists.apache.org/thread.html/6114ce566200d76e3cc45c521a62c2c5a4eac15738248f58a99f622c%40%3Cissues.activemq.apache.org%3E
+- WEB https://lists.apache.org/thread.html/752ec92cd1e334a639e79bfbd689a4ec2c6579ec5bb41b53ffdf358d%40%3Cdev.kafka.apache.org%3E
+- WEB https://lists.apache.org/thread.html/8ab32b4c9f1826f20add7c40be08909de9f58a89dc1de9c09953f5ac%40%3Cissues.activemq.apache.org%3E
+- WEB https://lists.apache.org/thread.html/r05755112a8c164abc1004bb44f198b1e3d8ca3d546a8f13ebd3aa05f%40%3Cissues.zookeeper.apache.org%3E
+- WEB https://lists.apache.org/thread.html/r107c8737db39ec9ec4f4e7147b249e29be79170b9ef4b80528105a2d%40%3Cdev.zookeeper.apache.org%3E
+- WEB https://lists.apache.org/thread.html/r13d4b5c60ff63f3c4fab51d6ff266655be503b8a1884e2f2fab67c3a%40%3Ccommon-issues.hadoop.apache.org%3E

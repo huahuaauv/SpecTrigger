@@ -1,0 +1,29 @@
+### vulnerability record
+cve: CVE-2022-42003
+ghsa: GHSA-jjjh-jjxp-wpff
+component: com.fasterxml.jackson.core:jackson-databind
+affected_range (as recorded by the advisory): 2.13.2.1 is inside the affected range of every CVE in cve_list (verified against affected[].versions of each GHSA record)
+fixed_in: 2.13.4.2 for CVE-2022-42003, 2.13.4 for CVE-2022-42004, 2.18.x for the 2026 semantic CVEs
+
+### advisory prose
+In FasterXML jackson-databind before versions 2.13.4.1 and 2.12.17.1, resource exhaustion can occur because of a lack of a check in primitive value deserializers to avoid deep wrapper array nesting, when the UNWRAP_SINGLE_VALUE_ARRAYS feature is enabled.
+aliases: GHSA-jjjh-jjxp-wpff
+
+### advisory quote (verbatim excerpt)
+In FasterXML jackson-databind 2.4.0-rc1 until 2.12.7.1 and in 2.13.x before 2.13.4.2 resource exhaustion can occur because of a lack of a check in primitive value deserializers to avoid deep wrapper array nesting, when the UNWRAP_SINGLE_VALUE_ARRAYS feature is enabled. This was patched in 2.12.7.1, 2.13.4.2, and 2.14.0.  Commits that introduced vulnerable code are  https://github.com/FasterXML/jackson-databind/commit
+
+### machine-readable affected ranges
+- [unusable-for-version-comparison: GIT commit range] introduced=0, fixed=ea6f3d4b05dde564a1a5013dd34467d676072afa, introduced=70c5dfbd52410d99d36181072711125ac5240a15, fixed=19e6b6fbcfd4105dc6365928ebc2f07da61e78c5, fixed=d78d00ee7b5245b93103fef3187f70543d67ca33
+- None/None explicit versions: jackson-databind-2.13.4, jackson-databind-2.12.7, jackson-databind-2.13.3, jackson-databind-2.13.2.2, jackson-databind-2.12.6.1, jackson-databind-2.13.2.1, jackson-databind-2.13.2, jackson-databind-2.13.1, jackson-databind-2.12.6, jackson-databind-2.13.0, jackson-databind-2.12.5, jackson-databind-2.12.4 ...
+- [unusable-for-version-comparison: GIT commit range] introduced=0, fixed=8bd0e96a4f1d24691e4bf6a9987fcfab3757ae63
+
+### references (upstream only)
+- WEB https://bugs.chromium.org/p/oss-fuzz/issues/detail?id=51020
+- ADVISORY https://github.com/CVEProject/cvelistV5/tree/main/cves/2022/42xxx/CVE-2022-42003.json
+- ADVISORY https://nvd.nist.gov/vuln/detail/CVE-2022-42003
+- ADVISORY https://security.gentoo.org/glsa/202210-21
+- ADVISORY https://security.netapp.com/advisory/ntap-20221124-0004/
+- ADVISORY https://www.debian.org/security/2022/dsa-5283
+- REPORT https://github.com/FasterXML/jackson-databind/issues/3590
+- FIX https://github.com/FasterXML/jackson-databind/commit/d78d00ee7b5245b93103fef3187f70543d67ca33
+- ARTICLE https://lists.debian.org/debian-lts-announce/2022/11/msg00035.html

@@ -1,0 +1,221 @@
+{
+ "task": "seatunnel-graphql-java-20.0",
+ "cve": "CVE-2023-28867",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目构建解析到的 com.graphql-java:graphql-java 版本小于 20.1（如 20.0、19.x、18.x、17.x 等受影响版本）。",
+   "upstream_quote": ">= 20.0, < 20.1",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "com.graphql-java:graphql-java",
+    "enumerates": "项目构建文件与依赖锁定文件中该坐标最终解析出的版本号",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把 GraphQL 查询文档字符串交给 graphql-java 解析或执行的调用点（如 GraphQL.parse、GraphQL.execute、ExecutionInput 等入口）。",
+   "upstream_quote": "an attacker can send a crafted GraphQL query that causes stack consumption",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "GraphQL\\.parse|GraphQL\\.execute|ExecutionInput|newGraphQL|executeAsync",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目内全部 .java/.kt 源码文件中对 graphql-java 公开解析与执行入口的调用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "precondition",
+   "decisive": false,
+   "text": "项目源码中确实构造并使用 graphql-java 的 GraphQL/GraphQLSchema 对象（而不仅仅是在依赖声明里出现该库）。",
+   "upstream_quote": "GraphQL Java (aka graphql-java)",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "GraphQLSchema|RuntimeWiring|SchemaGenerator|newGraphQL|GraphQL\\.Builder",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目内全部 .java/.kt 源码文件中对 graphql-java schema 与 GraphQL 构建 API 的使用",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码中不存在对交给 graphql-java 的查询做递归深度上限校验或配置上游深度限制 instrumentation 的逻辑。",
+   "upstream_quote": "causes stack consumption",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "MaxQueryDepthInstrumentation|MaxQueryComplexityInstrumentation|maxDepth|depthLimit|MaxDepth",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目内全部 .java/.kt 源码文件中出现的查询深度/复杂度限制符号或配置键",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在把 GraphQL 查询字符串交给该库自身解析/执行入口（GraphQL 实例的解析与执行 API）的调用点。",
+   "upstream_quote": "an attacker can send a crafted GraphQL query that causes stack consumption.",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "GraphQL|graphql-java",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目全部 .java / .kt 源文件的文本内容",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "guard",
+   "decisive": true,
+   "text": "项目源码中不存在对该库查询深度或复杂度施加上限的守卫（例如 MaxQueryDepth / QueryComplexity / DepthLimit / maxDepth 之类的配置项或 Instrumentation）。",
+   "upstream_quote": "causes stack consumption",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "MaxQueryDepth|MaxQueryComplexity|QueryComplexity|DepthLimit|maxDepth",
+    "exts": [
+     ".java",
+     ".kt"
+    ],
+    "enumerates": "项目全部 .java / .kt 源文件与配置文件中出现的上述守卫符号",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c7",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目解析到的该库版本不等于任一修复版本（20.1、19.4、18.4、17.5），即未被修复版本覆盖。",
+   "upstream_quote": "The fixed versions are 20.1, 19.4, 18.4, 17.5",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "com.graphql-java:graphql-java",
+    "enumerates": "项目的依赖声明与依赖锁定文件中对该坐标解析出的版本号",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 70.9,
+   "usage": {
+    "completion_tokens": 7196,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6269,
+     "text_tokens": 927
+    },
+    "prompt_tokens": 1577,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "text_tokens": 1577
+    },
+    "total_tokens": 8773
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能把一段嵌套极深的 GraphQL 查询文档字符串送进 graphql-java 的解析/执行入口，让库自身的解析器递归过深从而耗尽调用栈。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"com.graphql-java:graphql-java\",\n    \"symbols\": [\"GraphQL\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目构建解析到的 com.graphql-java:graphql-java 版本小于 20.1（如 20.0、19.x、18.x、17.x 等受影响版本）。\",\n      \"upstream_quote\": \">= 20.0, < 20.1\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"com.graphql-java:graphql-java\",\n        \"enumerates\": \"项目构建文件与依赖锁定文件中该坐标最终解析出的版本号\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目源码中存在把 GraphQL 查询文档字符串交给 graphql-java",
+   "shape": "攻击者必须能把一段嵌套极深的 GraphQL 查询文档字符串送进 graphql-java 的解析/执行入口，让库自身的解析器递归过深从而耗尽调用栈。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 58.6,
+   "usage": {
+    "completion_tokens": 5540,
+    "completion_tokens_details": {
+     "reasoning_tokens": 4635,
+     "text_tokens": 904
+    },
+    "prompt_tokens": 1577,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "text_tokens": 1577
+    },
+    "total_tokens": 7117
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须能让上游库接收到一段由外部构造、深层嵌套的 GraphQL 查询文本，并经由该库自身的查询解析/执行入口处理，从而耗尽调用栈。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"graphql-java\",\n    \"symbols\": [\"graphql-java\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析（构建文件或依赖锁定文件）到的 com.graphql-java:graphql-java 版本落在已记录受影响区间 >= 20.0, < 20.1 之内。\",\n      \"upstream_quote\": \">= 20.0, < 20.1\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"com.graphql-java:graphql-java\",\n        \"enumerates\": \"项目的依赖声明与依赖锁定文件（如 pom.xml / build.gradle / gradle.lockfile / *.lock）中对该坐标解析出的版本号\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"项目",
+   "shape": "攻击者必须能让上游库接收到一段由外部构造、深层嵌套的 GraphQL 查询文本，并经由该库自身的查询解析/执行入口处理，从而耗尽调用栈。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 7196,
+   "completion_tokens_details": {
+    "reasoning_tokens": 6269,
+    "text_tokens": 927
+   },
+   "prompt_tokens": 1577,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "text_tokens": 1577
+   },
+   "total_tokens": 8773
+  },
+  {
+   "completion_tokens": 5540,
+   "completion_tokens_details": {
+    "reasoning_tokens": 4635,
+    "text_tokens": 904
+   },
+   "prompt_tokens": 1577,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "text_tokens": 1577
+   },
+   "total_tokens": 7117
+  }
+ ]
+}

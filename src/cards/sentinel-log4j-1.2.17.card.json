@@ -1,0 +1,214 @@
+{
+ "task": "sentinel-log4j-1.2.17",
+ "cve": "CVE-2019-17571",
+ "engine": "deepseek-v4.1-flash",
+ "k_ok": 2,
+ "k_expected": 2,
+ "conditions": [
+  {
+   "id": "c1",
+   "class": "precondition",
+   "decisive": true,
+   "text": "项目的依赖解析结果包含坐标 log4j:log4j（Log4j 1.x 构件）。",
+   "upstream_quote": "component: log4j:log4j",
+   "gauge": {
+    "channel": "dep_version",
+    "artifact": "log4j:log4j",
+    "enumerates": "项目构建文件与依赖解析结果中出现的构件坐标",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 3,
+   "iso": []
+  },
+  {
+   "id": "c2",
+   "class": "entry",
+   "decisive": true,
+   "text": "项目源码中存在引用 SocketServer（含 SimpleSocketServer）的调用点或入口。",
+   "upstream_quote": "is a SocketServer class",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "SocketServer",
+    "exts": [
+     ".java"
+    ],
+    "enumerates": "项目全部 .java 源码文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 2,
+   "iso": []
+  },
+  {
+   "id": "c3",
+   "class": "guard",
+   "decisive": false,
+   "text": "项目源码与配置中不存在针对该反序列化路径的过滤或白名单（如 ObjectInputFilter、jdk.serialFilter、resolveClass 覆写）。",
+   "upstream_quote": "deserialization of untrusted data",
+   "gauge": {
+    "channel": "grep_absent",
+    "pattern": "ObjectInputFilter|jdk\\.serialFilter|resolveClass|ValidatingObjectInputStream",
+    "exts": [
+     ".java",
+     ".properties",
+     ".yml",
+     ".yaml",
+     ".xml",
+     ".gradle",
+     ".kts"
+    ],
+    "enumerates": "项目全部源码与配置文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c4",
+   "class": "secondary",
+   "decisive": false,
+   "text": "项目的非源码配置或启动脚本中直接声明或启动 log4j SocketServer 监听。",
+   "upstream_quote": "when listening to untrusted network traffic for log data",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "SocketServer",
+    "exts": [
+     ".xml",
+     ".properties",
+     ".yml",
+     ".yaml",
+     ".conf",
+     ".sh",
+     ".bat",
+     ".cmd"
+    ],
+    "enumerates": "项目配置与启动脚本文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c5",
+   "class": "control_point",
+   "decisive": true,
+   "text": "源码中存在让 SocketServer 监听网络端口并接收日志数据的启动逻辑（构造实例、调用 main/start 或配置监听端口）。",
+   "upstream_quote": "when listening to untrusted network traffic for log data",
+   "gauge": {
+    "channel": "grep_present",
+    "pattern": "new\\s+SocketServer|SocketServer\\.(main|start|run)\\s*\\(|SocketServer\\s*\\(",
+    "exts": [
+     ".java"
+    ],
+    "artifact": "",
+    "enumerates": "源码根下所有 .java 文件",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  },
+  {
+   "id": "c6",
+   "class": "secondary",
+   "decisive": false,
+   "text": "依赖解析得到的 log4j:log4j jar 内包含 SocketServer 类。",
+   "upstream_quote": "Included in Log4j 1.2 is a SocketServer class",
+   "gauge": {
+    "channel": "bytecode",
+    "pattern": "org/apache/log4j/net/SocketServer.class",
+    "exts": [
+     ".class"
+    ],
+    "artifact": "log4j:log4j",
+    "enumerates": "解析到的 log4j:log4j jar 内所有 .class 条目",
+    "closed_enumeration": true
+   },
+   "grounded": true,
+   "probe_problems": [],
+   "agreement": 1,
+   "iso": []
+  }
+ ],
+ "isolation_violations": [],
+ "runs": [
+  {
+   "k": 0,
+   "secs": 47.6,
+   "usage": {
+    "completion_tokens": 4785,
+    "completion_tokens_details": {
+     "reasoning_tokens": 3828,
+     "text_tokens": 957
+    },
+    "prompt_tokens": 1884,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "text_tokens": 1884
+    },
+    "total_tokens": 6669
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"攻击者必须让使用 log4j 1.x 的应用在网络上监听日志端口，使该库的 SocketServer 收到攻击者构造的序列化数据，从而触发反序列化。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"log4j:log4j\",\n    \"symbols\": [\"SocketServer\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目的依赖解析结果包含坐标 log4j:log4j（Log4j 1.x 构件）。\",\n      \"upstream_quote\": \"component: log4j:log4j\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"artifact\": \"log4j:log4j\",\n        \"enumerates\": \"项目构建文件与依赖解析结果中出现的构件坐标\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"项目解析到的 log4j:log4j 版本号落在受影响区间内（不高于 1.2.17）。\",\n      \"upstream_quote\": \"This affects Log4j versions up",
+   "shape": "攻击者必须让使用 log4j 1.x 的应用在网络上监听日志端口，使该库的 SocketServer 收到攻击者构造的序列化数据，从而触发反序列化。",
+   "attacker_position": "remote"
+  },
+  {
+   "k": 1,
+   "secs": 61.5,
+   "usage": {
+    "completion_tokens": 6937,
+    "completion_tokens_details": {
+     "reasoning_tokens": 6053,
+     "text_tokens": 883
+    },
+    "prompt_tokens": 1884,
+    "prompt_tokens_details": {
+     "cached_tokens": 1792,
+     "text_tokens": 1884
+    },
+    "total_tokens": 8821
+   },
+   "ok": true,
+   "raw_head": "{\n  \"vulnerability_shape\": \"上游库的 SocketServer 在监听网络日志流量并对接收到的对象做反序列化时，攻击者若能向该端口发送恶意序列化数据，即可触发远程代码执行。\",\n  \"attacker_position\": \"remote\",\n  \"sink\": {\n    \"library\": \"log4j:log4j\",\n    \"symbols\": [\"SocketServer\"]\n  },\n  \"conditions\": [\n    {\n      \"id\": \"c1\",\n      \"class\": \"precondition\",\n      \"decisive\": true,\n      \"text\": \"依赖解析结果中的 log4j:log4j 版本不高于 1.2.17（落在受影响区间内）。\",\n      \"upstream_quote\": \"This affects Log4j versions up to 1.2 up to 1.2.17.\",\n      \"gauge\": {\n        \"channel\": \"dep_version\",\n        \"pattern\": \"\",\n        \"exts\": [],\n        \"artifact\": \"log4j:log4j\",\n        \"enumerates\": \"构建文件与依赖锁定文件中声明的 log4j:log4j 版本\",\n        \"closed_enumeration\": true\n      }\n    },\n    {\n      \"id\": \"c2\",\n      \"class\": \"entry\",\n      \"decisive\": true,\n      \"text\": \"源码中存在对 SocketServer 的引用（导",
+   "shape": "上游库的 SocketServer 在监听网络日志流量并对接收到的对象做反序列化时，攻击者若能向该端口发送恶意序列化数据，即可触发远程代码执行。",
+   "attacker_position": "remote"
+  }
+ ],
+ "usage": [
+  {
+   "completion_tokens": 4785,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3828,
+    "text_tokens": 957
+   },
+   "prompt_tokens": 1884,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "text_tokens": 1884
+   },
+   "total_tokens": 6669
+  },
+  {
+   "completion_tokens": 6937,
+   "completion_tokens_details": {
+    "reasoning_tokens": 6053,
+    "text_tokens": 883
+   },
+   "prompt_tokens": 1884,
+   "prompt_tokens_details": {
+    "cached_tokens": 1792,
+    "text_tokens": 1884
+   },
+   "total_tokens": 8821
+  }
+ ]
+}

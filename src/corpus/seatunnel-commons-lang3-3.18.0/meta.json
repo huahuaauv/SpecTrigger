@@ -1,0 +1,10 @@
+{
+ "id": "seatunnel-commons-lang3-3.18.0",
+ "cve": "CVE-2025-48924",
+ "osv_source": "local:D:\\4\\c3v3\\dataset\\osv\\CVE-2025-48924.json",
+ "osv_present": true,
+ "isolation_redactions": [
+  "project token 'seatunnel'"
+ ],
+ "chars": 2204
+}

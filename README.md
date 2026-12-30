@@ -72,23 +72,23 @@ The corpus contains **90 real-world downstream cases** across **34 open-source p
 
 ```text
 SpecTrigger/
-├── figures/                  # paper figures: motivation, framework, dataset
+├── figures/                 # paper figures: motivation, framework, dataset
 ├── src/
-│   ├── manifest.json         # index of all 90 cases (project, snapshot, component, CVE, versions, label)
-│   ├── corpus/               # per-case frozen upstream material: meta.json + upstream.txt
-│   ├── cards/                # trigger condition cards from Module A
-│   ├── obs/                  # static observations collected by the probes
-│   ├── verdicts/             # per-condition three-valued verdicts
-│   ├── gate.json             # exit-gate routing output
-│   ├── dyn_tasks.json        # dynamic validation task list
-│   ├── dyn/                  # runs of the project's existing harness, where one exists
-│   ├── dyn_summary.json      # parsed harness results
-│   ├── s3b_llm/              # generated reproduction attempts and grading records
-│   ├── diff.json             # vulnerable-versus-fixed comparison results
-│   ├── report/               # final_table.json (per case) and final_report.json (aggregates)
-│   ├── run_all.py            # drives the pipeline end to end
-│   └── s2_*.py … s12_*.py    # scan, resolve, judge, gate, tasks, harness, reproduction, diff, report
-└── api/                      # placeholder; the model client for LLM stages is supplied externally
+│   ├── manifest.json        # index of all 90 cases (project, CVE, version, label)
+│   ├── corpus/              # per-case frozen upstream material (meta, upstream.txt)
+│   ├── cards/               # trigger condition cards from Module A
+│   ├── obs/                 # static observations collected by the probes
+│   ├── verdicts/            # three-valued verdicts per condition
+│   ├── gate.json            # exit-gate routing output
+│   ├── dyn_tasks.json       # dynamic validation task list
+│   ├── dyn/                 # runs of the project's own harness, where one exists
+│   ├── dyn_summary.json     # parsed harness results
+│   ├── s3b_llm/             # generated reproduction attempts and grading
+│   ├── diff.json            # vulnerable-versus-fixed comparison results
+│   ├── report/              # final_table.json (per case), final_report.json
+│   ├── run_all.py           # drives the pipeline end to end
+│   └── s2_*.py … s12_*.py   # scan, resolve, judge, gate, tasks, harness, ...
+└── api/                     # placeholder; external model client goes here
 ```
 
 ## Requirements
